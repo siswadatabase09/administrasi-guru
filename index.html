@@ -395,6 +395,151 @@
       to { stroke-dashoffset: 0; }
     }
 
+  
+    /* Auto-collapse Sidebar Navigation — Ultra-Smooth Silky Motion */
+    @media (min-width: 768px) {
+      aside.glass-rail {
+        width: 16rem;
+        padding-left: 0.625rem;
+        padding-right: 0.625rem;
+        overflow: hidden;
+        transition: width 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                    box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: width;
+      }
+      aside.glass-rail .nav-header-row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 2.25rem;
+        padding-left: 0.625rem;
+        padding-right: 0.625rem;
+        overflow: hidden;
+      }
+      aside.glass-rail .nav-header-title,
+      aside.glass-rail #railActiveLabel {
+        opacity: 1;
+        transform: translateX(0);
+        transition: opacity 0.42s ease 0.16s, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+        white-space: nowrap;
+      }
+      aside.glass-rail .nav-collapse-indicator {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(0.82);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.1rem;
+        height: 2.1rem;
+        border-radius: 0.75rem;
+        color: #3B3E8C;
+        background: rgba(159, 161, 255, 0.16);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      /* Keep icon X-position anchored smoothly — zero justify-content snapping! */
+      aside.glass-rail .nav-rail-btn {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start !important;
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
+        gap: 0.625rem;
+        white-space: nowrap;
+        overflow: hidden;
+        transition: background-color 0.25s ease,
+                    color 0.25s ease,
+                    box-shadow 0.3s ease,
+                    border-color 0.28s ease,
+                    padding-left 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                    padding-right 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      aside.glass-rail .nav-rail-btn > span.flex {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start !important;
+        gap: 0.625rem;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      aside.glass-rail .nav-rail-btn svg,
+      aside.glass-rail .nav-rail-btn i[data-lucide] {
+        flex-shrink: 0;
+      }
+      aside.glass-rail .nav-rail-btn > span:not(.flex),
+      aside.glass-rail .nav-rail-btn > span.flex > span,
+      aside.glass-rail .nav-chevron {
+        opacity: 1;
+        transform: translateX(0);
+        transition: opacity 0.44s ease 0.14s,
+                    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+        white-space: nowrap;
+      }
+      aside.glass-rail [id^="subMenu"] {
+        max-height: 420px;
+        opacity: 1;
+        transform: translateY(0);
+        overflow: hidden;
+        transition: max-height 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+                    opacity 0.25s ease 0.08s,
+                    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                    margin 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                    padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Collapsed state */
+      aside.glass-rail.nav-collapsed {
+        width: 4.25rem !important;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(59, 62, 140, 0.08);
+      }
+      aside.glass-rail.nav-collapsed .nav-header-title,
+      aside.glass-rail.nav-collapsed #railActiveLabel {
+        opacity: 0 !important;
+        transform: translateX(-8px) !important;
+        pointer-events: none !important;
+        transition: opacity 0.28s ease, transform 0.42s ease;
+      }
+      aside.glass-rail.nav-collapsed .nav-collapse-indicator {
+        opacity: 1 !important;
+        transform: translate(-50%, -50%) scale(1) !important;
+        transition: opacity 0.45s ease 0.2s, transform 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+      }
+      aside.glass-rail.nav-collapsed .nav-rail-btn {
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
+      }
+      aside.glass-rail.nav-collapsed .nav-rail-btn > span:not(.flex),
+      aside.glass-rail.nav-collapsed .nav-rail-btn > span.flex > span,
+      aside.glass-rail.nav-collapsed .nav-chevron {
+        opacity: 0 !important;
+        transform: translateX(-6px) !important;
+        pointer-events: none !important;
+        transition: opacity 0.26s ease, transform 0.42s ease;
+      }
+      aside.glass-rail.nav-collapsed .nav-parent-active {
+        border-left-color: transparent !important;
+        background: rgba(123, 126, 255, 0.15) !important;
+        box-shadow: inset 0 0 0 1.5px rgba(123, 126, 255, 0.42);
+      }
+      aside.glass-rail.nav-collapsed [id^="subMenu"] {
+        max-height: 0 !important;
+        opacity: 0 !important;
+        transform: translateY(-6px) !important;
+        margin-top: 0 !important;
+        padding-bottom: 0 !important;
+        pointer-events: none !important;
+        transition: max-height 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+                    opacity 0.24s ease,
+                    transform 0.42s ease,
+                    margin 0.32s ease,
+                    padding 0.32s ease;
+      }
+    }
   </style>
 </head>
 <body class="btn-anim-on min-h-screen p-2 sm:p-4 lg:p-5">
@@ -443,10 +588,13 @@
     <div class="flex flex-col md:flex-row gap-4">
 
       <!-- Left Floating Icon Rail -->
-      <aside class="glass-rail flex flex-col gap-1 p-2.5 rounded-2xl shrink-0 md:w-64">
-        <div class="flex items-center justify-between px-2.5 pt-1 pb-2.5 mb-1 border-b border-black/8">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#3B3E8C]">Menu Navigasi</span>
-          <span id="railActiveLabel" class="text-[11px] font-bold text-[#374151]">Dashboard</span>
+      <aside id="navSidebarRail" class="glass-rail flex flex-col gap-1 p-2.5 rounded-2xl shrink-0 md:w-64">
+        <div class="nav-header-row flex items-center justify-between px-2.5 pt-1 pb-2.5 mb-1 border-b border-black/8" title="Klik untuk membuka/menutup Menu Navigasi">
+          <span class="nav-header-title text-[11px] font-extrabold uppercase tracking-wider text-[#3B3E8C] whitespace-nowrap">Menu Navigasi</span>
+          <span id="railActiveLabel" class="text-[11px] font-bold text-[#374151] whitespace-nowrap">Dashboard</span>
+          <span class="nav-collapse-indicator" aria-hidden="true">
+            <i data-lucide="panel-left-open" class="w-4 h-4"></i>
+          </span>
         </div>
 
         <nav class="flex flex-col gap-1">
@@ -1035,7 +1183,13 @@
                   <span>Hapus Semua Nilai</span>
                 </button>
               </div>
-              <button type="button" onclick="switchTab('pengolahan')" class="px-3 py-1.5 rounded-xl bg-[#9FA1FF] hover:bg-[#B5BAFF] text-white text-[11px] font-bold transition">Buka Sistem Pengolahan Nilai →</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button id="addSumatifColBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#3B3E8C] hover:bg-[#7B7EFF] text-white text-xs font-bold shadow-xs transition">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                <span>Tambah Nilai Sumatif</span>
+              </button>
+              <span id="sumatifColCountHint" class="text-[11px] font-semibold text-[#374151]"></span>
             </div>
             <div class="overflow-x-auto border border-black/8 rounded-2xl bg-white/85 max-h-[620px] overflow-y-auto">
               <table class="rekap-table w-max min-w-full text-xs border-collapse">
@@ -2522,15 +2676,31 @@
     async function callExternalGasApi(fnName, args) {
       const apiUrl = getExternalApiUrl();
       if (!apiUrl) throw new Error('URL API Google Apps Script belum diatur di Pengaturan.');
-      const res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // Simple request: hindari preflight CORS OPTIONS di GAS
-        body: JSON.stringify({
-          action: fnName,
-          args: args || [],
-          apiKey: getExternalApiToken()
-        })
-      });
+      const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 25000) : null;
+      let res;
+      try {
+        res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // Simple request: hindari preflight CORS OPTIONS di GAS
+          body: JSON.stringify({
+            action: fnName,
+            args: args || [],
+            apiKey: getExternalApiToken()
+          }),
+          signal: controller ? controller.signal : undefined
+        });
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          throw new Error('Koneksi ke Google Apps Script melebihi batas waktu (25 detik).');
+        }
+        throw err;
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+      }
+      if (!res.ok) {
+        throw new Error(`Server API merespons HTTP ${res.status}.`);
+      }
       const text = await res.text();
       let data = null;
       try { data = JSON.parse(text); } catch (_) {
@@ -3020,15 +3190,89 @@
 
       if (typeof Chart !== 'undefined') {
         const dCanvas = document.getElementById('kpiNilaiDonutChart');
+        // After Effects Easy-Ease Radial Sweep + Track Ring + Live % Count-Up Plugin
+        const makeAeRingPlugin = (centerLabel, centerTargetPct, centerColor) => ({
+          id: 'aeRingFx',
+          beforeDatasetsDraw(chart) {
+            const meta = chart.getDatasetMeta(0);
+            if (!meta || !meta.data || !meta.data.length) return;
+            const arc0 = meta.data[0];
+            const ctx = chart.ctx;
+            const x = arc0.x, y = arc0.y;
+            const r = (arc0.outerRadius + arc0.innerRadius) / 2;
+            const lw = Math.max(2, arc0.outerRadius - arc0.innerRadius);
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(17, 24, 39, 0.06)';
+            ctx.lineWidth = lw;
+            ctx.stroke();
+            ctx.restore();
+          },
+          afterDraw(chart) {
+            if (!centerLabel) return;
+            const meta = chart.getDatasetMeta(0);
+            if (!meta || !meta.data || !meta.data.length) return;
+            const arc0 = meta.data[0];
+            const prog = (typeof chart._aeProg === 'number') ? chart._aeProg : 1;
+            const currentPct = Math.round(centerTargetPct * prog);
+            const ctx = chart.ctx;
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = centerColor || '#111827';
+            const fontSize = Math.max(18, Math.round(arc0.innerRadius * 0.44));
+            ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", system-ui, sans-serif`;
+            ctx.fillText(`${currentPct}%`, arc0.x, arc0.y - Math.round(fontSize * 0.24));
+            ctx.fillStyle = '#374151';
+            ctx.font = `700 ${Math.max(9, Math.round(fontSize * 0.32))}px "Plus Jakarta Sans", system-ui, sans-serif`;
+            ctx.fillText(centerLabel.toUpperCase(), arc0.x, arc0.y + Math.round(fontSize * 0.46));
+            ctx.restore();
+          }
+        });
+        const makeAeSweepAnim = (domElId, targetPct) => ({
+          duration: 2100,
+          easing: 'easeInOutCubic',
+          animateRotate: true,
+          animateScale: false,
+          onProgress(anim) {
+            const total = anim.numSteps || 1;
+            const p = Math.min(1, Math.max(0, anim.currentStep / total));
+            // Match easeInOutCubic for smooth synchronized count-up
+            const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+            anim.chart._aeProg = eased;
+            if (domElId) {
+              const el = document.getElementById(domElId);
+              if (el) el.textContent = `${Math.round(targetPct * eased)}%`;
+            }
+          },
+          onComplete(anim) {
+            anim.chart._aeProg = 1;
+            if (domElId) {
+              const el = document.getElementById(domElId);
+              if (el) el.textContent = `${Math.round(targetPct)}%`;
+            }
+          }
+        });
+
         if (dCanvas) {
           if (kpiNilaiDonutInst) kpiNilaiDonutInst.destroy();
+          const _belumPct = (belum + sudah) > 0 ? Math.round((belum / (belum + sudah)) * 100) : 0;
           kpiNilaiDonutInst = new Chart(dCanvas, {
             type: 'doughnut',
             data: {
               labels: ['Belum Lengkap', 'Sudah Lengkap'],
-              datasets: [{ data: [belum, sudah || (belum === 0 ? 1 : 0)], backgroundColor: ['#F43F5E', '#10B981'], borderWidth: 0 }]
+              datasets: [{ data: [belum, sudah || (belum === 0 ? 1 : 0)], backgroundColor: ['#F43F5E', '#10B981'], borderWidth: 0, borderRadius: 20, spacing: 3, hoverOffset: 4 }]
             },
-            options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { display: false } } }
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              rotation: -90,
+              cutout: '76%',
+              animation: makeAeSweepAnim('kpiNilaiDonutPct', _belumPct),
+              plugins: { legend: { display: false } }
+            },
+            plugins: [makeAeRingPlugin(null, _belumPct, '#E11D48')]
           });
         }
 
@@ -3051,13 +3295,22 @@
         const ovCanvas = document.getElementById('kpiAttendanceOverallChart');
         if (ovCanvas) {
           if (kpiOverallChartInst) kpiOverallChartInst.destroy();
+          const _hadirPct = ovTot > 0 ? Math.round((ovData[0] / ovTot) * 100) : 0;
           kpiOverallChartInst = new Chart(ovCanvas, {
             type: 'doughnut',
             data: {
               labels: ['Hadir', 'Sakit', 'Izin', 'Alpha'],
-              datasets: [{ data: ovData, backgroundColor: ['#10B981', '#F59E0B', '#38BDF8', '#F43F5E'], borderWidth: 0 }]
+              datasets: [{ data: ovData, backgroundColor: ['#10B981', '#F59E0B', '#38BDF8', '#F43F5E'], borderWidth: 0, borderRadius: 20, spacing: 3, hoverOffset: 5 }]
             },
-            options: { responsive: true, maintainAspectRatio: false, cutout: '64%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              rotation: -90,
+              cutout: '72%',
+              animation: makeAeSweepAnim(null, _hadirPct),
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, pointStyle: 'circle', font: { size: 11, weight: '600' } } } }
+            },
+            plugins: [makeAeRingPlugin('Hadir', _hadirPct, '#059669')]
           });
         }
         const pillHtml = (arr, t) => {
@@ -3509,11 +3762,38 @@
         <span class="px-2 py-0.5 rounded-lg bg-[#F3E8FF] text-[#8E32E9]">Rata-rata Akhir: ${avgAkhir}</span>
       `;
 
+      // Tampilkan kolom Sumatif yang terisi + 1 kolom kosong (+ slot tambahan jika klik Tambah Nilai Sumatif)
+      const manualExtra = Math.max(1, Number(cfg.manualEmptySlots || 1));
+      const visibleSumatifCols = [];
+      let emptyShown = 0;
+      for (let i = 1; i <= SUMATIF_COUNT; i++) {
+        const hasTopic = String(cfg.topics[i - 1] || '').trim() !== '';
+        const hasScore = rows.some(r => r.sumatifArr[i - 1] !== '' && r.sumatifArr[i - 1] !== null && r.sumatifArr[i - 1] !== undefined);
+        if (hasScore || hasTopic) {
+          visibleSumatifCols.push(i);
+        } else if (emptyShown < manualExtra) {
+          visibleSumatifCols.push(i);
+          emptyShown++;
+        }
+      }
+      if (visibleSumatifCols.length === 0) visibleSumatifCols.push(1);
+
+      const hintEl = document.getElementById('sumatifColCountHint');
+      if (hintEl) hintEl.textContent = `Menampilkan ${visibleSumatifCols.length} dari ${SUMATIF_COUNT} kolom Sumatif`;
+
+      // Sinkronkan opsi dropdown Hapus Kolom dengan kolom Sumatif yang tampil
+      const delSel = document.getElementById('delSumatifColSelect');
+      if (delSel) {
+        const prevVal = Number(delSel.value || visibleSumatifCols[0]);
+        delSel.innerHTML = visibleSumatifCols.map(c => `<option value="${c}">Sumatif ${c}</option>`).join('');
+        delSel.value = visibleSumatifCols.includes(prevVal) ? String(prevVal) : String(visibleSumatifCols[0]);
+      }
+
       // Render Table Header (Row 6 + Row 7 Materi / Topik)
       const thead = document.getElementById('nilaiTableHead');
       let sumatifHeaders = '';
       let topicInputs = '';
-      for (let i = 1; i <= SUMATIF_COUNT; i++) {
+      for (const i of visibleSumatifCols) {
         sumatifHeaders += `<th class="bg-[#9FA1FF] text-white font-bold px-2 py-2.5 text-center whitespace-nowrap min-w-[76px]">Sumatif ${i}</th>`;
         topicInputs += `<th class="bg-[#AEE2FF]/25 font-normal italic p-1 min-w-[92px]">
           <input type="text" value="${escapeHtml(cfg.topics[i - 1] || '')}" placeholder="Topik S${i}..."
@@ -3545,7 +3825,7 @@
 
       const tbody = document.getElementById('nilaiTableBody');
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${6 + SUMATIF_COUNT}" class="p-6 text-center text-[#111827]">Tidak ada siswa aktif di kelas ${escapeHtml(kelas || '-')}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${6 + visibleSumatifCols.length}" class="p-6 text-center text-[#111827]">Tidak ada siswa aktif di kelas ${escapeHtml(kelas || '-')}.</td></tr>`;
         return;
       }
 
@@ -3556,12 +3836,13 @@
         const safeKey = escapeHtml(r.key).replace(/'/g, "\\'");
 
         let sumatifCells = '';
-        for (let i = 0; i < SUMATIF_COUNT; i++) {
+        for (const colNum of visibleSumatifCols) {
+          const i = colNum - 1;
           const val = r.sumatifArr[i];
           const isLow = val !== '' && val < kkm;
           sumatifCells += `<td class="p-0.5 text-center ${isLow ? 'nilai-below-kkm' : ''}">
             <input type="number" min="0" max="100" step="any" value="${val}"
-              onchange="updateSumatifCell('${safeKey}', ${i + 1}, this.value)"
+              onchange="updateSumatifCell('${safeKey}', ${colNum}, this.value)"
               class="rekap-num-input ${isLow ? 'text-[#991B1B] font-bold' : ''}" />
           </td>`;
         }
@@ -3628,6 +3909,7 @@
       const cfg = getRekapConfig(`${mapel}|${kelas}`, mapel);
       cfg.topics[idx] = String(val || '').trim();
       saveState();
+      renderNilai();
     }
 
     function clearSasOverridesForCurrentClass(mapel, kelas) {
@@ -4565,6 +4847,40 @@
         const c2 = document.getElementById('pnChartStatus');
         if (c2) {
           if (pnChartStatus) pnChartStatus.destroy();
+          const _pnTot = predCounts.A + predCounts.B + predCounts.C + predCounts.D + predCounts.Empty;
+          const _pnTuntasPct = _pnTot > 0 ? Math.round(((predCounts.A + predCounts.B + predCounts.C) / _pnTot) * 100) : 0;
+          const _pnAePlugin = {
+            id: 'pnAeRingFx',
+            beforeDatasetsDraw(chart) {
+              const meta = chart.getDatasetMeta(0);
+              if (!meta || !meta.data || !meta.data.length) return;
+              const a = meta.data[0], ctx = chart.ctx;
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(a.x, a.y, (a.outerRadius + a.innerRadius) / 2, 0, Math.PI * 2);
+              ctx.strokeStyle = 'rgba(17, 24, 39, 0.06)';
+              ctx.lineWidth = Math.max(2, a.outerRadius - a.innerRadius);
+              ctx.stroke();
+              ctx.restore();
+            },
+            afterDraw(chart) {
+              const meta = chart.getDatasetMeta(0);
+              if (!meta || !meta.data || !meta.data.length) return;
+              const a = meta.data[0], ctx = chart.ctx;
+              const prog = (typeof chart._aeProg === 'number') ? chart._aeProg : 1;
+              const fs = Math.max(18, Math.round(a.innerRadius * 0.44));
+              ctx.save();
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = '#3B3E8C';
+              ctx.font = `800 ${fs}px "Plus Jakarta Sans", system-ui, sans-serif`;
+              ctx.fillText(`${Math.round(_pnTuntasPct * prog)}%`, a.x, a.y - Math.round(fs * 0.24));
+              ctx.fillStyle = '#374151';
+              ctx.font = `700 ${Math.max(9, Math.round(fs * 0.32))}px "Plus Jakarta Sans", system-ui, sans-serif`;
+              ctx.fillText('TUNTAS', a.x, a.y + Math.round(fs * 0.46));
+              ctx.restore();
+            }
+          };
           pnChartStatus = new Chart(c2.getContext('2d'), {
             type: 'doughnut',
             data: {
@@ -4573,14 +4889,31 @@
                 data: [predCounts.A, predCounts.B, predCounts.C, predCounts.D, predCounts.Empty],
                 backgroundColor: ['#6EDB9B', '#7CCBF2', '#9FA1FF', '#FF4D6B', '#CBD5E1'],
                 borderColor: '#FFFFFF',
-                borderWidth: 2
+                borderWidth: 0,
+                borderRadius: 20,
+                spacing: 3,
+                hoverOffset: 5
               }]
             },
             options: {
               responsive: true,
               maintainAspectRatio: false,
-              plugins: { legend: { position: 'bottom', labels: { color: '#111827', font: { weight: 'bold', size: 11 } } } }
-            }
+              rotation: -90,
+              cutout: '72%',
+              animation: {
+                duration: 2100,
+                easing: 'easeInOutCubic',
+                animateRotate: true,
+                animateScale: false,
+                onProgress(anim) {
+                  const p = Math.min(1, Math.max(0, anim.currentStep / (anim.numSteps || 1)));
+                  anim.chart._aeProg = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+                },
+                onComplete(anim) { anim.chart._aeProg = 1; }
+              },
+              plugins: { legend: { position: 'bottom', labels: { color: '#111827', usePointStyle: true, pointStyle: 'circle', boxWidth: 10, font: { weight: 'bold', size: 11 } } } }
+            },
+            plugins: [_pnAePlugin]
           });
         }
       }
@@ -6477,9 +6810,60 @@
           }
         }
         state.savedTasks.unshift(taskObj);
+        let autoAddedCol = null;
+        if (materiTugas) {
+          const cfg = getRekapConfig(mapel);
+          const kelasRows = buildGradeRows().filter(r => r.st.kelas === kelas && r.mapel === mapel);
+          let targetIdx = -1;
+          for (let i = 0; i < SUMATIF_COUNT; i++) {
+            const hasTopic = String(cfg.topics[i] || '').trim() !== '';
+            const hasScore = kelasRows.some(r => r.sumatifArr[i] !== '' && r.sumatifArr[i] !== null && r.sumatifArr[i] !== undefined);
+            if (!hasTopic && !hasScore) { targetIdx = i; break; }
+          }
+          if (targetIdx !== -1) {
+            cfg.topics[targetIdx] = materiTugas;
+            cfg.manualEmptySlots = 1;
+            autoAddedCol = targetIdx + 1;
+          }
+        }
         saveState();
         renderNilai();
-        showToast('Tugas berhasil disimpan.');
+        if (autoAddedCol) {
+          showToast(`Tugas disimpan & Sumatif ${autoAddedCol} otomatis ditambahkan.`);
+          const wrap = document.querySelector('#tab-nilai .overflow-x-auto');
+          if (wrap) setTimeout(() => { wrap.scrollLeft = wrap.scrollWidth; }, 80);
+        } else {
+          showToast('Tugas berhasil disimpan.');
+        }
+      });
+
+
+      document.getElementById('addSumatifColBtn')?.addEventListener('click', () => {
+        const mapel = document.getElementById('nilaiMapel')?.value;
+        if (!mapel) {
+          showToast('Pilih Mata Pelajaran terlebih dahulu.');
+          return;
+        }
+        const cfg = getRekapConfig(mapel);
+        const kelas = document.getElementById('nilaiKelas')?.value || '';
+        const kelasRows = buildGradeRows().filter(r => r.st.kelas === kelas && r.mapel === mapel);
+        let filledCount = 0;
+        for (let i = 0; i < SUMATIF_COUNT; i++) {
+          const hasTopic = String(cfg.topics[i] || '').trim() !== '';
+          const hasScore = kelasRows.some(r => r.sumatifArr[i] !== '' && r.sumatifArr[i] !== null && r.sumatifArr[i] !== undefined);
+          if (hasTopic || hasScore) filledCount++;
+        }
+        const currentEmpty = Math.max(1, Number(cfg.manualEmptySlots || 1));
+        if (filledCount + currentEmpty >= SUMATIF_COUNT) {
+          showToast(`Maksimal ${SUMATIF_COUNT} kolom Sumatif sudah ditampilkan.`);
+          return;
+        }
+        cfg.manualEmptySlots = currentEmpty + 1;
+        saveState();
+        renderNilai();
+        const wrap = document.querySelector('#tab-nilai .overflow-x-auto');
+        if (wrap) setTimeout(() => { wrap.scrollLeft = wrap.scrollWidth; }, 80);
+        showToast('Kolom Sumatif baru ditambahkan.');
       });
 
       document.getElementById('selectAllTasksCb').addEventListener('change', e => {
@@ -8297,6 +8681,118 @@
         showToast('Koneksi API diputuskan.');
       });
     }
+
+  
+    /* === Smart Sidebar Navigation: Hover Expand + Click Pin (3 detik tanpa interaksi) === */
+    (function initNavAutoCollapse() {
+      const SIDEBAR_IDLE_MS = 3000;
+      let collapseTimer = null;
+      let isPinned = false;
+      let isHovered = false;
+
+      const getRail = () => document.getElementById('navSidebarRail');
+      const isDesktop = () => window.matchMedia && window.matchMedia('(min-width: 768px)').matches;
+
+      function clearCollapseTimer() {
+        if (collapseTimer) {
+          clearTimeout(collapseTimer);
+          collapseTimer = null;
+        }
+      }
+
+      function collapseRail() {
+        const rail = getRail();
+        if (!rail || !isDesktop()) return;
+        isPinned = false;
+        rail.classList.add('nav-collapsed');
+      }
+
+      function expandRail() {
+        const rail = getRail();
+        if (!rail || !isDesktop()) return;
+        rail.classList.remove('nav-collapsed');
+      }
+
+      function startPinTimer() {
+        clearCollapseTimer();
+        if (!isDesktop()) return;
+        collapseTimer = setTimeout(() => {
+          if (!isHovered) {
+            collapseRail();
+          } else {
+            // If cursor is still hovering after 3s, unpin so it collapses when cursor leaves
+            isPinned = false;
+          }
+        }, SIDEBAR_IDLE_MS);
+      }
+
+      function attach() {
+        const rail = getRail();
+        if (!rail) return;
+
+        // Default desktop state: mulai dalam keadaan mengecil (ikon ramping)
+        if (isDesktop()) {
+          rail.classList.add('nav-collapsed');
+        }
+
+        let hoverLeaveTimer = null;
+        // Hover: membesar saat kursor masuk, mengecil saat kursor keluar (jika tidak sedang di-pin klik)
+        rail.addEventListener('mouseenter', () => {
+          if (!isDesktop()) return;
+          if (hoverLeaveTimer) { clearTimeout(hoverLeaveTimer); hoverLeaveTimer = null; }
+          isHovered = true;
+          clearCollapseTimer();
+          expandRail();
+        });
+        rail.addEventListener('mouseleave', () => {
+          if (!isDesktop()) return;
+          isHovered = false;
+          if (isPinned) {
+            startPinTimer();
+          } else {
+            if (hoverLeaveTimer) clearTimeout(hoverLeaveTimer);
+            hoverLeaveTimer = setTimeout(() => {
+              if (!isHovered && !isPinned) collapseRail();
+            }, 120);
+          }
+        });
+
+        // Klik di dalam navigasi: tahan ukuran asli selama 3 detik tanpa interaksi
+        rail.addEventListener('click', () => {
+          if (!isDesktop()) return;
+          isPinned = true;
+          expandRail();
+          startPinTimer();
+        });
+
+        // Interaksi keyboard/scroll di dalam navigasi saat pinned mereset hitung mundur 3 detik
+        ['focusin', 'keydown', 'wheel'].forEach((evtName) => {
+          rail.addEventListener(evtName, () => {
+            if (!isDesktop() || !isPinned) return;
+            startPinTimer();
+          }, { passive: true });
+        });
+
+        window.addEventListener('resize', () => {
+          if (!isDesktop()) {
+            clearCollapseTimer();
+            isPinned = false;
+            isHovered = false;
+            rail.classList.remove('nav-collapsed');
+          } else if (!isHovered && !isPinned) {
+            rail.classList.add('nav-collapsed');
+          }
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attach);
+      } else {
+        attach();
+      }
+    })();
 
   </script>
 </body>
