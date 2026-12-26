@@ -6024,6 +6024,7 @@
       initAbsensiDatePickers();
 
       if (isGasEnv()) {
+        window.hydrateFromGas = hydrateFromGas;
         hydrateFromGas();
       }
 
@@ -8266,7 +8267,13 @@
             const ping = await callExternalGasApi('ping', []);
             if (!ping || ping.ok === false) throw new Error((ping && ping.error) || 'Ping gagal.');
             if (st) st.textContent = `Online (${ping.ts || 'terhubung'}). Menyinkronkan data...`;
-            await hydrateFromGas();
+            if (typeof window.hydrateFromGas === 'function') {
+              await window.hydrateFromGas();
+              if (st) st.textContent = `Online (${ping.ts || 'terhubung'}) — data Google Sheets tersinkron.`;
+            } else {
+              location.reload();
+              return true;
+            }
             showToast('Koneksi API berhasil & data tersinkron!');
             return true;
           } catch (err) {
