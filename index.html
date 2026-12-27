@@ -175,10 +175,42 @@
     }
     .nav-chevron {
       display: inline-block;
-      transition: transform 0.2s ease;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .nav-chevron.is-open {
-      transform: rotate(180deg);
+    /* Calm Ease-In-Out CSS Grid Accordion (0fr <-> 1fr) — 1.0s open / 0.85s close */
+    [id^="subMenu"] {
+      display: grid !important;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.25rem;
+      overflow: hidden;
+      transition: grid-template-rows 1.0s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.75s ease 0.12s,
+                  margin-top 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: grid-template-rows, opacity;
+    }
+    [id^="subMenu"] > .sub-grid-inner {
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+      padding-bottom: 0.25rem;
+      transform: translateY(0);
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    [id^="subMenu"].sub-closed {
+      grid-template-rows: 0fr !important;
+      opacity: 0 !important;
+      margin-top: 0 !important;
+      pointer-events: none !important;
+      transition: grid-template-rows 0.85s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.45s ease,
+                  margin-top 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    [id^="subMenu"].sub-closed > .sub-grid-inner {
+      transform: translateY(-6px);
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     /* Universal Freeze Columns (No, NIS, Nama Siswa, Kelas) */
@@ -527,17 +559,16 @@
         box-shadow: inset 0 0 0 1.5px rgba(123, 126, 255, 0.42);
       }
       aside.glass-rail.nav-collapsed [id^="subMenu"] {
-        max-height: 0 !important;
+        grid-template-rows: 0fr !important;
         opacity: 0 !important;
-        transform: translateY(-6px) !important;
         margin-top: 0 !important;
-        padding-bottom: 0 !important;
         pointer-events: none !important;
-        transition: max-height 0.58s cubic-bezier(0.16, 1, 0.3, 1),
-                    opacity 0.24s ease,
-                    transform 0.42s ease,
-                    margin 0.32s ease,
-                    padding 0.32s ease;
+        transition: grid-template-rows 0.85s cubic-bezier(0.4, 0, 0.2, 1),
+                    opacity 0.45s ease,
+                    margin-top 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      aside.glass-rail.nav-collapsed [id^="subMenu"] > .sub-grid-inner {
+        transform: translateY(-6px);
       }
     }
   </style>
@@ -608,9 +639,12 @@
               <span id="dashSubChevron" class="nav-chevron is-open text-[11px] font-bold leading-none select-none">&#9662;</span>
             </button>
             <div id="subMenuDashboard" class="flex flex-col gap-0.5 mt-1 pb-1">
+              <div class="sub-grid-inner">
               <button type="button" data-sub-parent="dashboard" data-sub-target="dashTodoAnchor" class="nav-sub-item active">To-Do List</button>
               <button type="button" data-sub-parent="dashboard" data-sub-target="dashKpiAnchor" class="nav-sub-item">KPI</button>
               <button type="button" data-sub-parent="dashboard" data-sub-target="dashAnalyticsAnchor" class="nav-sub-item">Ringkasan &amp; Analisis Pengolahan Nilai</button>
+            
+              </div>
             </div>
           </div>
 
@@ -631,9 +665,12 @@
               </span>
               <span id="siswaSubChevron" class="nav-chevron text-[11px] font-bold leading-none select-none">&#9662;</span>
             </button>
-            <div id="subMenuSiswa" class="hidden flex flex-col gap-0.5 mt-1 pb-1">
+            <div id="subMenuSiswa" class="sub-closed flex flex-col gap-0.5 mt-1 pb-1">
+              <div class="sub-grid-inner">
               <button type="button" data-sub-parent="siswa" data-sub-target="siswaDataAnchor" class="nav-sub-item active">Data Siswa</button>
               <button type="button" data-sub-parent="siswa" data-sub-target="siswaMutasiAnchor" class="nav-sub-item">Mutasi Kelas / Naik Kelas</button>
+            
+              </div>
             </div>
           </div>
           <button type="button" data-tab="administrasi" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="5. Administrasi Guru">
@@ -653,11 +690,14 @@
               </span>
               <span id="ljkSubChevron" class="nav-chevron text-[11px] font-bold leading-none select-none">&#9662;</span>
             </button>
-            <div id="subMenuLjk" class="hidden flex flex-col gap-0.5 mt-1 pb-1">
+            <div id="subMenuLjk" class="sub-closed flex flex-col gap-0.5 mt-1 pb-1">
+              <div class="sub-grid-inner">
               <button type="button" data-sub-parent="ljk" data-sub-target="ljkScanAnchor" class="nav-sub-item active">Pemindaian &amp; Penilaian</button>
               <button type="button" data-sub-parent="ljk" data-sub-target="ljkKeyAnchor" class="nav-sub-item">Kunci &amp; Pengaturan Skor</button>
               <button type="button" data-sub-parent="ljk" data-sub-target="ljkRekapAnchor" class="nav-sub-item">Rekap Nilai Siswa</button>
               <button type="button" data-sub-parent="ljk" data-sub-target="ljkTemplateAnchor" class="nav-sub-item">Template LJK</button>
+            
+              </div>
             </div>
           </div>
 
@@ -670,10 +710,13 @@
               </span>
               <span id="kompresSubChevron" class="nav-chevron text-[11px] font-bold leading-none select-none">&#9662;</span>
             </button>
-            <div id="subMenuKompres" class="hidden flex flex-col gap-0.5 mt-1 pb-1">
+            <div id="subMenuKompres" class="sub-closed flex flex-col gap-0.5 mt-1 pb-1">
+              <div class="sub-grid-inner">
               <button type="button" data-sub-parent="kompres" data-sub-target="kompresPdfAnchor" class="nav-sub-item active">PDF</button>
               <button type="button" data-sub-parent="kompres" data-sub-target="kompresFotoAnchor" class="nav-sub-item">Foto</button>
               <button type="button" data-sub-parent="kompres" data-sub-target="kompresMergeAnchor" class="nav-sub-item">Gabung PDF</button>
+            
+              </div>
             </div>
           </div>
 
@@ -2787,7 +2830,7 @@
         const menuEl = btn.dataset.subMenu ? document.getElementById(btn.dataset.subMenu) : null;
         const chevEl = btn.dataset.subChevron ? document.getElementById(btn.dataset.subChevron) : null;
         const shouldOpen = t === exceptTab;
-        if (menuEl) menuEl.classList.toggle('hidden', !shouldOpen);
+        if (menuEl) { menuEl.classList.remove('hidden'); menuEl.classList.toggle('sub-closed', !shouldOpen); }
         if (chevEl) chevEl.classList.toggle('is-open', shouldOpen);
       });
       openSubTab = exceptTab;
