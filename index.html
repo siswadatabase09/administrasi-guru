@@ -571,9 +571,171 @@
         transform: translateY(-6px);
       }
     }
+
+    /* === Web UI Polish, Responsive Mobile Tables & Scroll Animations === */
+    html {
+      scroll-behavior: smooth;
+    }
+    ::selection {
+      background: #9FA1FF;
+      color: #111827;
+    }
+    :focus-visible {
+      outline: 2px solid #3B3E8C;
+      outline-offset: 2px;
+    }
+
+    /* Scroll Pattern 1: Top Reading/Scroll Progress Bar */
+    #uiScrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 9990;
+      background: linear-gradient(90deg, #3B3E8C 0%, #9FA1FF 55%, #AEE2FF 100%);
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* Scroll Pattern 2: Fade Up + Stagger Reveal (.scroll-reveal) */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll Pattern 3: Smart Back-to-Top (> 30% scroll, thumb-friendly 48x48) */
+    #smartBackToTop {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 9980;
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(159, 161, 255, 0.55);
+      background: #3B3E8C;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(59, 62, 140, 0.28);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(16px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease;
+    }
+    #smartBackToTop.is-shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    #smartBackToTop:hover {
+      background: #5C60D6;
+    }
+
+    /* Smooth horizontal table scrolling everywhere + edge shadow cue */
+    .overflow-x-auto {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(59, 62, 140, 0.28) transparent;
+    }
+
+    /* Mobile Responsive Tables & Thumb-Friendly Touch Targets (<= 640px) */
+    @media (max-width: 640px) {
+      .bento-card {
+        border-radius: 1.25rem !important;
+        padding: 0.95rem !important;
+      }
+      /* Prevent 4 frozen columns from eating entire 390px phone screen */
+      .fz-cell.fz-no { display: none !important; }
+      .fz-cell.fz-nis { display: none !important; }
+      .fz-cell.fz-nama {
+        left: 0 !important;
+        min-width: 136px !important;
+        max-width: 155px !important;
+        white-space: normal !important;
+        line-height: 1.25 !important;
+        box-shadow: 4px 0 12px -6px rgba(17, 24, 39, 0.16);
+      }
+      .fz-cell.fz-kelas {
+        position: static !important;
+        box-shadow: none !important;
+      }
+      /* Sticky first column for standard tables inside horizontal wrappers */
+      .overflow-x-auto > table:not(.rekap-table) th:first-child,
+      .overflow-x-auto > table:not(.rekap-table) td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 8;
+        background: #FFFFFF;
+        box-shadow: 3px 0 8px -5px rgba(17, 24, 39, 0.16);
+      }
+      .overflow-x-auto > table:not(.rekap-table) thead th:first-child {
+        z-index: 15;
+        background: inherit;
+      }
+      /* Thumb-friendly >= 44px touch targets on primary interactive controls */
+      .nav-rail-btn,
+      .nav-sub-item,
+      button.btn-morph,
+      #addSumatifColBtn,
+      #saveExtApiBtn,
+      #clearExtApiBtn,
+      #saveTugasBtn,
+      #delNilaiKolomBtn,
+      #delNilaiMapelBtn,
+      #delNilaiSemuaBtn {
+        min-height: 44px;
+      }
+      input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+      }
+      /* Clear mobile scroll cue gradient hint on wide tables */
+      .overflow-x-auto {
+        background-image:
+          linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0)),
+          linear-gradient(to left, rgba(255,255,255,0.95), rgba(255,255,255,0)),
+          linear-gradient(to right, rgba(59,62,140,0.08), rgba(59,62,140,0)),
+          linear-gradient(to left, rgba(59,62,140,0.08), rgba(59,62,140,0));
+        background-position: left center, right center, left center, right center;
+        background-repeat: no-repeat;
+        background-size: 20px 100%, 20px 100%, 10px 100%, 10px 100%;
+        background-attachment: local, local, scroll, scroll;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      #uiScrollProgress,
+      #smartBackToTop {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="btn-anim-on min-h-screen p-2 sm:p-4 lg:p-5">
+  <div id="uiScrollProgress" aria-hidden="true"></div>
+  <button id="smartBackToTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
 
   <!-- Initial Skeleton Shimmer Overlay -->
   <div id="skeletonOverlay" class="fixed inset-0 z-50 bg-[#D9F9DF] p-4 lg:p-6 flex items-center justify-center transition-opacity duration-300">
@@ -8835,6 +8997,74 @@
       } else {
         attach();
       }
+    })();
+
+  
+    /* === UI Polish: Scroll Progress, Smart Back-to-Top (>30%) & Fade-Up Stagger === */
+    (function initUiScrollPolish() {
+      const progressEl = document.getElementById('uiScrollProgress');
+      const backBtn = document.getElementById('smartBackToTop');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function updateScrollUi() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const y = window.scrollY || doc.scrollTop || 0;
+        const pct = Math.min(100, Math.max(0, (y / maxScroll) * 100));
+        if (progressEl) progressEl.style.width = pct.toFixed(1) + '%';
+        if (backBtn) backBtn.classList.toggle('is-shown', pct > 30);
+      }
+
+      window.addEventListener('scroll', updateScrollUi, { passive: true });
+      window.addEventListener('resize', updateScrollUi, { passive: true });
+      updateScrollUi();
+
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+        });
+      }
+
+      if (reduced || typeof IntersectionObserver === 'undefined') return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+      function registerRevealCards() {
+        const activePanel = document.querySelector('.tab-panel:not(.hidden)');
+        if (!activePanel) return;
+        const cards = activePanel.querySelectorAll('.bento-card');
+        cards.forEach((card, idx) => {
+          if (card.dataset.revealBound === '1') {
+            // Ensure cards already visible stay visible on tab revisit
+            card.classList.add('is-visible');
+            return;
+          }
+          card.dataset.revealBound = '1';
+          card.classList.add('scroll-reveal');
+          card.style.transitionDelay = Math.min(idx * 55, 220) + 'ms';
+          observer.observe(card);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', registerRevealCards);
+      } else {
+        registerRevealCards();
+      }
+      // Re-run cleanly whenever user switches tabs
+      document.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('[data-tab], [data-sub-target]')) {
+          setTimeout(registerRevealCards, 80);
+          setTimeout(updateScrollUi, 200);
+        }
+      });
     })();
 
   </script>
