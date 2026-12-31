@@ -19,6 +19,7 @@
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg-canvas: #D9F9DF;
@@ -728,6 +729,606 @@
         transition: none !important;
       }
     }
+  
+    /* === Grouped Menu Sidebar (TERORGANISIR 02/05) === */
+    .nav-search-wrap {
+      position: relative;
+      padding: 0 2px 6px;
+    }
+    .nav-search-input {
+      width: 100%;
+      padding: 8px 46px 8px 30px;
+      border-radius: 12px;
+      border: 1px solid rgba(17, 24, 39, 0.10);
+      background: rgba(255, 255, 255, 0.78);
+      color: #111827;
+      font-size: 11.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-search-input:focus {
+      background: #FFFFFF;
+      border-color: #9FA1FF;
+      box-shadow: 0 0 0 3px rgba(159, 161, 255, 0.22);
+    }
+    .nav-search-input::placeholder { color: rgba(17, 24, 39, 0.45); font-weight: 500; }
+    .nav-search-kbd {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-60%);
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(17, 24, 39, 0.48);
+      background: rgba(17, 24, 39, 0.06);
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      border-radius: 6px;
+      padding: 1px 5px;
+      pointer-events: none;
+      line-height: 1.3;
+    }
+    .nav-group-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(17, 24, 39, 0.46);
+      padding: 10px 10px 4px;
+      user-select: none;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: opacity 0.25s ease, max-height 0.35s ease, padding 0.35s ease;
+    }
+    .nav-group-block.is-search-hidden,
+    .nav-filter-hidden {
+      display: none !important;
+    }
+    .nav-profile-card {
+      margin-top: auto;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: background-color 0.2s ease, padding 0.35s ease;
+    }
+    .nav-profile-card:hover { background: rgba(255, 255, 255, 0.94); }
+    .nav-profile-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #9FA1FF, #6366F1);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    /* Hide search, group labels & profile text cleanly when desktop rail is collapsed */
+    #navSidebarRail.is-collapsed .nav-search-wrap,
+    #navSidebarRail.is-collapsed .nav-group-label,
+    #navSidebarRail.is-collapsed .nav-profile-meta,
+    #navSidebarRail.is-collapsed .nav-profile-action {
+      display: none;
+    }
+    #navSidebarRail.is-collapsed .nav-profile-card {
+      padding: 6px;
+      justify-content: center;
+      background: transparent;
+      border-color: transparent;
+    }
+    @media (max-width: 767px) {
+      .nav-search-kbd { display: none; }
+    }
+
+  
+    /* ============================================================
+       AUTH WAVE TRANSITION (Login <-> Register Split-Screen Card)
+       ============================================================ */
+    .ag-auth-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: #D9F9DF;
+      background-image:
+        radial-gradient(at 10% 12%, rgba(159, 161, 255, 0.58) 0px, transparent 50%),
+        radial-gradient(at 90% 14%, rgba(181, 186, 255, 0.55) 0px, transparent 48%),
+        radial-gradient(at 84% 88%, rgba(174, 226, 255, 0.68) 0px, transparent 50%),
+        radial-gradient(at 14% 88%, rgba(217, 249, 223, 0.85) 0px, transparent 52%);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.38s ease, visibility 0.38s ease;
+    }
+    .ag-auth-backdrop.is-unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .ag-auth-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 920px;
+      min-height: 556px;
+      border-radius: 28px;
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 28px 72px -18px rgba(42, 45, 100, 0.28), 0 0 0 1px rgba(59, 62, 140, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      animation: agCardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes agCardEnter {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes agGradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes agOrbFloatA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%      { transform: translate(-14px, 18px) scale(1.1); }
+    }
+    @keyframes agOrbFloatB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%      { transform: translate(16px, -16px) scale(1.12); }
+    }
+    @keyframes agIllustFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-7px); }
+    }
+    @keyframes agWaveBreathe {
+      0%, 100% { transform: scaleX(1); }
+      50%      { transform: scaleX(1.16); }
+    }
+    .ag-auth-mobile-header {
+      display: none;
+    }
+    .ag-auth-form-panel {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 44px;
+      background: #FFFFFF;
+      transition: opacity 0.32s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ag-auth-panel-login {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: 0.22s;
+    }
+    .ag-auth-panel-register {
+      opacity: 0;
+      transform: translateX(22px);
+      pointer-events: none;
+      transition-delay: 0s;
+    }
+    .ag-auth-card.is-register .ag-auth-panel-login {
+      opacity: 0;
+      transform: translateX(-22px);
+      pointer-events: none;
+      transition-delay: 0s;
+    }
+    .ag-auth-card.is-register .ag-auth-panel-register {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      transition-delay: 0.24s;
+    }
+    /* Liquid SVG Wave Curtain Overlay */
+    .ag-auth-wave-overlay {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 50%;
+      z-index: 10;
+      background: linear-gradient(145deg, #3B3E8C 0%, #585BD1 42%, #7E82F7 75%, #4F52B8 100%);
+      background-size: 200% 200%;
+      animation: agGradientShift 10s ease-in-out infinite;
+      color: #FFFFFF;
+      transform: translateX(100%);
+      transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      box-shadow: -12px 0 36px -12px rgba(42, 45, 100, 0.28);
+    }
+    .ag-auth-card.is-register .ag-auth-wave-overlay {
+      transform: translateX(0%);
+      box-shadow: 12px 0 36px -12px rgba(42, 45, 100, 0.28);
+    }
+    .ag-auth-wave-overlay::before,
+    .ag-auth-wave-overlay::after {
+      content: "";
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+    .ag-auth-wave-overlay::before {
+      width: 240px;
+      height: 240px;
+      top: -64px;
+      right: -52px;
+      background: radial-gradient(circle, rgba(174, 226, 255, 0.40) 0%, transparent 70%);
+      animation: agOrbFloatA 7s ease-in-out infinite;
+    }
+    .ag-auth-wave-overlay::after {
+      width: 260px;
+      height: 260px;
+      bottom: -80px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(217, 249, 223, 0.34) 0%, transparent 72%);
+      animation: agOrbFloatB 8.5s ease-in-out infinite;
+    }
+    .ag-wave-edge {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 68px;
+      pointer-events: none;
+      z-index: 9;
+      transition: opacity 0.45s ease;
+    }
+    .ag-wave-edge-left {
+      left: -66px;
+      opacity: 1;
+      transform-origin: right center;
+      animation: agWaveBreathe 5.2s ease-in-out infinite;
+    }
+    .ag-wave-edge-right {
+      right: -66px;
+      opacity: 0;
+      transform-origin: left center;
+      animation: agWaveBreathe 5.2s ease-in-out infinite;
+    }
+    .ag-wave-illust {
+      animation: agIllustFloat 4.2s ease-in-out infinite;
+    }
+    .ag-auth-card.is-register .ag-wave-edge-left {
+      opacity: 0;
+    }
+    .ag-auth-card.is-register .ag-wave-edge-right {
+      opacity: 1;
+    }
+    @keyframes agLiquidStretch {
+      0%   { transform: scaleX(1); }
+      45%  { transform: scaleX(1.52); }
+      100% { transform: scaleX(1); }
+    }
+    .ag-auth-wave-overlay.is-sweeping .ag-wave-edge-left {
+      transform-origin: right center;
+      animation: agLiquidStretch 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .ag-auth-wave-overlay.is-sweeping .ag-wave-edge-right {
+      transform-origin: left center;
+      animation: agLiquidStretch 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .ag-wave-stage {
+      position: relative;
+      z-index: 12;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 38px;
+    }
+    .ag-wave-copy {
+      position: absolute;
+      inset: 36px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: opacity 0.32s ease, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ag-wave-copy-login {
+      opacity: 1;
+      transform: translateX(0);
+      transition-delay: 0.2s;
+    }
+    .ag-wave-copy-register {
+      opacity: 0;
+      transform: translateX(-20px);
+      pointer-events: none;
+      transition-delay: 0s;
+    }
+    .ag-auth-card.is-register .ag-wave-copy-login {
+      opacity: 0;
+      transform: translateX(20px);
+      pointer-events: none;
+      transition-delay: 0s;
+    }
+    .ag-auth-card.is-register .ag-wave-copy-register {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      transition-delay: 0.24s;
+    }
+    .ag-auth-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(17, 24, 39, 0.14);
+      background: #F8FAFF;
+      color: #111827;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .ag-auth-input::placeholder {
+      color: rgba(17, 24, 39, 0.42);
+    }
+    .ag-auth-input:focus {
+      background: #FFFFFF;
+      border-color: #6366D9;
+      box-shadow: 0 0 0 3px rgba(159, 161, 255, 0.36);
+    }
+    .ag-auth-pw-wrap {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(17, 24, 39, 0.14);
+      background: #F8FAFF;
+      padding: 0 4px 0 0;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .ag-auth-pw-wrap:focus-within {
+      background: #FFFFFF;
+      border-color: #6366D9;
+      box-shadow: 0 0 0 3px rgba(159, 161, 255, 0.36);
+    }
+    .ag-pw-hint {
+      display: none;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #E11D48;
+    }
+    .ag-pw-hint.is-visible {
+      display: block;
+    }
+    .ag-pw-hint.is-strong {
+      color: #047857;
+    }
+    .ag-auth-pw-wrap .ag-auth-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 10px 6px 10px 14px;
+      min-height: 42px;
+    }
+    body.btn-anim-on .ag-auth-pw-toggle,
+    .ag-auth-pw-toggle {
+      position: static !important;
+      transform: none !important;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(17, 24, 39, 0.52);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    body.btn-anim-on .ag-auth-pw-toggle:hover,
+    .ag-auth-pw-toggle:hover {
+      background: rgba(99, 102, 217, 0.10);
+      color: #3B3E8C;
+      transform: none !important;
+    }
+    body.btn-anim-on .ag-auth-pw-toggle:active,
+    .ag-auth-pw-toggle:active {
+      transform: scale(0.92) !important;
+    }
+    .ag-auth-btn-primary {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 14px;
+      background: #3B3E8C;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 22px -10px rgba(59, 62, 140, 0.65);
+    }
+    .ag-auth-btn-primary:hover {
+      background: #4E51AD;
+      transform: translateY(-1px);
+    }
+    .ag-auth-btn-primary:active {
+      transform: translateY(0);
+    }
+    .ag-auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(17, 24, 39, 0.45);
+    }
+    .ag-auth-divider::before,
+    .ag-auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(17, 24, 39, 0.12);
+    }
+    .ag-auth-btn-google {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: #111827;
+      border: 1px solid rgba(17, 24, 39, 0.16);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ag-auth-btn-google:hover {
+      background: #F8FAFF;
+      border-color: #6366D9;
+      box-shadow: 0 6px 16px -10px rgba(59, 62, 140, 0.35);
+      transform: translateY(-1px);
+    }
+    .ag-auth-btn-ghost {
+      min-height: 44px;
+      padding: 0 28px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color 0.2s ease, transform 0.18s ease, color 0.2s ease;
+    }
+    .ag-auth-btn-ghost:hover {
+      background: #FFFFFF;
+      color: #3B3E8C;
+      transform: translateY(-1px);
+    }
+    .ag-auth-msg {
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .ag-auth-msg.is-error {
+      background: #FFF1F2;
+      color: #BE123C;
+      border: 1px solid #FECDD3;
+    }
+    .ag-auth-msg.is-success {
+      background: #ECFDF5;
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+    /* Mobile stacked fallback (<= 768px) */
+    @media (max-width: 768px) {
+      .ag-auth-backdrop {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding: 18px 14px;
+      }
+      .ag-auth-card {
+        display: block;
+        max-width: 440px;
+        min-height: auto;
+        border-radius: 24px;
+      }
+      .ag-auth-wave-overlay {
+        display: none;
+      }
+      .ag-auth-mobile-header {
+        display: block;
+        padding: 22px 22px 16px;
+        background: linear-gradient(145deg, #3B3E8C 0%, #585BD1 65%, #7E82F7 100%);
+        color: #FFFFFF;
+      }
+      .ag-auth-mobile-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-top: 14px;
+        padding: 4px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+      .ag-auth-mobile-tab {
+        min-height: 44px;
+        border-radius: 10px;
+        border: none;
+        font-size: 13px;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.88);
+        background: transparent;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      .ag-auth-mobile-tab.is-active {
+        background: #FFFFFF;
+        color: #3B3E8C;
+      }
+      .ag-auth-form-panel {
+        padding: 24px 22px 28px;
+      }
+      .ag-auth-panel-login {
+        display: flex;
+        opacity: 1;
+        transform: none;
+      }
+      .ag-auth-panel-register {
+        display: none;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+      .ag-auth-card.is-register .ag-auth-panel-login {
+        display: none;
+      }
+      .ag-auth-card.is-register .ag-auth-panel-register {
+        display: flex;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ag-auth-backdrop,
+      .ag-auth-form-panel,
+      .ag-auth-wave-overlay,
+      .ag-wave-edge,
+      .ag-wave-copy,
+      .ag-auth-btn-primary,
+      .ag-auth-btn-ghost,
+      .ag-auth-card,
+      .ag-auth-wave-overlay::before,
+      .ag-auth-wave-overlay::after,
+      .ag-wave-illust {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body class="btn-anim-on min-h-screen p-2 sm:p-4 lg:p-5">
@@ -736,6 +1337,179 @@
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
+
+  
+  <!-- Auth Wave Transition Overlay (Login <-> Register) -->
+  <div id="authWaveOverlay" class="ag-auth-backdrop is-unlocked" role="dialog" aria-modal="true" aria-labelledby="agLoginTitle">
+    <div id="agAuthCard" class="ag-auth-card">
+      <!-- Mobile Header & Compact Segmented Toggle -->
+      <div class="ag-auth-mobile-header">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0 overflow-hidden">
+            <img data-ag-brand-logo-img src="" alt="Logo Web" class="w-full h-full object-cover hidden" />
+            <i data-ag-brand-logo-icon data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <p data-ag-brand-name class="text-sm font-extrabold leading-tight truncate">Administrasi Guru</p>
+            <p class="text-[11px] text-white/80 leading-tight">Welcome Back</p>
+          </div>
+        </div>
+        <div class="ag-auth-mobile-tabs" role="tablist" aria-label="Pilih mode autentikasi">
+          <button id="agMobTabLogin" type="button" role="tab" aria-selected="true" class="ag-auth-mobile-tab is-active">Masuk</button>
+          <button id="agMobTabRegister" type="button" role="tab" aria-selected="false" class="ag-auth-mobile-tab">Daftar</button>
+        </div>
+      </div>
+
+      <!-- Left Column: LOGIN FORM -->
+      <div id="agPanelLogin" class="ag-auth-form-panel ag-auth-panel-login" aria-hidden="false">
+        <div class="mb-6">
+          <h2 id="agLoginTitle" class="text-2xl font-extrabold text-[#111827] tracking-tight">Masuk Akun</h2>
+        </div>
+
+        <form id="agLoginForm" class="space-y-3.5" novalidate>
+          <div>
+            <label for="agLoginEmail" class="block text-[11px] font-bold text-[#111827] mb-1">Email atau Nama Pengguna</label>
+            <input id="agLoginEmail" type="text" autocomplete="username" placeholder="guru@gmail.com" class="ag-auth-input" required />
+          </div>
+          <div>
+            <label for="agLoginPassword" class="block text-[11px] font-bold text-[#111827] mb-1">Kata Sandi</label>
+            <div class="ag-auth-pw-wrap">
+              <input id="agLoginPassword" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" class="ag-auth-input" required />
+              <button type="button" class="ag-auth-pw-toggle" data-pw-target="agLoginPassword" aria-label="Tampilkan atau sembunyikan kata sandi">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p id="agLoginPwHint" class="ag-pw-hint" aria-live="polite">
+              Ketentuan: min. 6 karakter, kombinasi huruf besar, huruf kecil, angka, dan simbol.<br />
+              Contoh: <span class="font-extrabold">Guru@2026</span>
+            </p>
+          </div>
+
+          <div id="agLoginMsg" class="ag-auth-msg hidden" role="alert"></div>
+
+          <button id="agLoginSubmitBtn" type="submit" class="ag-auth-btn-primary">Masuk ke Dashboard</button>
+
+          <div class="ag-auth-divider">atau</div>
+
+          <button id="agGoogleSignInBtn" type="button" class="ag-auth-btn-google">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.654 32.657 29.239 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+              <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+              <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.217 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+              <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+            </svg>
+            <span>Masuk dengan Google</span>
+          </button>
+
+          <div class="flex items-center justify-end pt-1 text-[11px] font-semibold text-[#374151] md:hidden">
+            <button type="button" data-auth-switch="register" class="text-[#3B3E8C] font-bold hover:underline">Buat akun baru</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: REGISTER FORM -->
+      <div id="agPanelRegister" class="ag-auth-form-panel ag-auth-panel-register" aria-hidden="true" inert>
+        <div class="mb-4">
+          <div class="inline-flex items-center gap-2 mb-2">
+            <span class="w-8 h-8 rounded-xl bg-[#D9F9DF] text-[#111827] flex items-center justify-center">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+            </span>
+            <span class="text-[11px] font-extrabold tracking-wide uppercase text-[#3B3E8C]">Registrasi Lokal</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-[#111827] tracking-tight">Buat Akun Guru</h2>
+          <p class="text-xs font-medium text-[#374151] mt-1">Profil otomatis terpasang pada kartu sidebar aplikasi.</p>
+        </div>
+
+        <form id="agRegisterForm" class="space-y-3" novalidate>
+          <div>
+            <label for="agRegName" class="block text-[11px] font-bold text-[#111827] mb-1">Nama Lengkap Guru</label>
+            <input id="agRegName" type="text" autocomplete="name" placeholder="Contoh: Budi Santoso, S.Pd." class="ag-auth-input" required />
+          </div>
+          <div>
+            <label for="agRegSchool" class="block text-[11px] font-bold text-[#111827] mb-1">Nama Sekolah / Instansi</label>
+            <input id="agRegSchool" type="text" placeholder="Contoh: SMP Negeri 1" class="ag-auth-input" />
+          </div>
+          <div>
+            <label for="agRegEmail" class="block text-[11px] font-bold text-[#111827] mb-1">Email atau Nama Pengguna</label>
+            <input id="agRegEmail" type="text" autocomplete="username" placeholder="guru@gmail.com" class="ag-auth-input" required />
+          </div>
+          <div>
+            <label for="agRegPassword" class="block text-[11px] font-bold text-[#111827] mb-1">Kata Sandi (min. 6 karakter)</label>
+            <div class="ag-auth-pw-wrap">
+              <input id="agRegPassword" type="password" autocomplete="new-password" placeholder="Buat kata sandi" class="ag-auth-input" required minlength="6" />
+              <button type="button" class="ag-auth-pw-toggle" data-pw-target="agRegPassword" aria-label="Tampilkan atau sembunyikan kata sandi">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p id="agRegPwHint" class="ag-pw-hint" aria-live="polite">
+              Ketentuan: min. 6 karakter, kombinasi huruf besar, huruf kecil, angka, dan simbol.<br />
+              Contoh: <span class="font-extrabold">Guru@2026</span>
+            </p>
+          </div>
+
+          <div id="agRegMsg" class="ag-auth-msg hidden" role="alert"></div>
+
+          <button id="agRegSubmitBtn" type="submit" class="ag-auth-btn-primary">Daftar &amp; Mulai</button>
+        </form>
+      </div>
+
+      <!-- Organic Liquid SVG Wave Curtain Overlay -->
+      <div id="agWaveOverlay" class="ag-auth-wave-overlay" aria-live="polite">
+        <!-- Left Curved Wave Edge (visible in Login mode) -->
+        <svg class="ag-wave-edge ag-wave-edge-left" viewBox="0 0 68 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M68,0 L30,0 C4,95 60,190 22,295 C-10,385 56,485 22,600 L68,600 Z" fill="#3B3E8C">
+            <animate attributeName="d" dur="6.5s" repeatCount="indefinite"
+              values="M68,0 L30,0 C4,95 60,190 22,295 C-10,385 56,485 22,600 L68,600 Z;
+                      M68,0 L22,0 C56,110 -8,215 36,310 C64,395 6,490 32,600 L68,600 Z;
+                      M68,0 L30,0 C4,95 60,190 22,295 C-10,385 56,485 22,600 L68,600 Z" />
+          </path>
+        </svg>
+        <!-- Right Curved Wave Edge (visible in Register mode) -->
+        <svg class="ag-wave-edge ag-wave-edge-right" viewBox="0 0 68 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L38,0 C64,95 8,190 46,295 C78,385 12,485 46,600 L0,600 Z" fill="#7E82F7">
+            <animate attributeName="d" dur="6.5s" repeatCount="indefinite"
+              values="M0,0 L38,0 C64,95 8,190 46,295 C78,385 12,485 46,600 L0,600 Z;
+                      M0,0 L46,0 C12,110 76,215 32,310 C4,395 62,490 36,600 L0,600 Z;
+                      M0,0 L38,0 C64,95 8,190 46,295 C78,385 12,485 46,600 L0,600 Z" />
+          </path>
+        </svg>
+
+        <div class="ag-wave-stage">
+          <!-- Copy shown when LOGIN is active (synced with Identitas Web: Logo & Nama Web) -->
+          <div class="ag-wave-copy ag-wave-copy-login">
+            <div class="w-20 h-20 rounded-3xl bg-white/18 border border-white/35 flex items-center justify-center mb-6 shadow-xl overflow-hidden ag-wave-illust">
+              <img data-ag-brand-logo-img src="" alt="Logo Web" class="w-full h-full object-cover hidden" />
+              <i data-ag-brand-logo-icon data-lucide="graduation-cap" class="w-9 h-9 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold tracking-tight leading-snug">
+              Welcome Back<br />
+              <span data-ag-brand-name class="text-white/95">Administrasi Guru</span>
+            </h3>
+            <button type="button" data-auth-switch="register" class="ag-auth-btn-ghost mt-7">Daftar Akun</button>
+          </div>
+
+          <!-- Copy shown when REGISTER is active (invites switching back to Login) -->
+          <div class="ag-wave-copy ag-wave-copy-register">
+            <div class="w-18 h-18 w-20 h-20 rounded-3xl bg-white/18 border border-white/35 flex items-center justify-center mb-5 shadow-xl overflow-hidden ag-wave-illust">
+              <img data-ag-brand-logo-img src="" alt="Logo Web" class="w-full h-full object-cover hidden" />
+              <i data-ag-brand-logo-icon data-lucide="book-open-check" class="w-9 h-9 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold tracking-tight leading-snug">Sudah punya akun?</h3>
+            <p class="text-xs font-medium text-white/85 mt-2.5 max-w-[260px] leading-relaxed">
+              Masuk kembali untuk mengakses dashboard, absensi kelas, rekap nilai, dan pengolahan rapor RDM.
+            </p>
+            <svg viewBox="0 0 180 72" class="w-40 h-16 my-5 opacity-90 ag-wave-illust" fill="none" aria-hidden="true">
+              <circle cx="90" cy="36" r="26" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.48)" stroke-width="1.5"/>
+              <path d="M78 37l8 8 17-18" stroke="#D9F9DF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="42" cy="48" r="5" fill="rgba(174,226,255,0.65)"/>
+              <circle cx="138" cy="24" r="6" fill="rgba(217,249,223,0.65)"/>
+            </svg>
+            <button type="button" data-auth-switch="login" class="ag-auth-btn-ghost">Masuk</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Initial Skeleton Shimmer Overlay -->
   <div id="skeletonOverlay" class="fixed inset-0 z-50 bg-[#D9F9DF] p-4 lg:p-6 flex items-center justify-center transition-opacity duration-300">
@@ -790,108 +1564,150 @@
           </span>
         </div>
 
-        <nav class="flex flex-col gap-1">
-          <!-- 1. Dashboard (with collapsible sub-tabs) -->
-          <div class="rounded-xl overflow-hidden">
-            <button type="button" data-tab="dashboard" data-has-sub="true" data-sub-menu="subMenuDashboard" data-sub-chevron="dashSubChevron" class="nav-rail-btn nav-parent-active w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs font-extrabold transition-all" title="1. Dashboard">
-              <span class="flex items-center gap-2.5 min-w-0">
-                <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
-                <span class="truncate">Dashboard</span>
-              </span>
-              <span id="dashSubChevron" class="nav-chevron is-open text-[11px] font-bold leading-none select-none">&#9662;</span>
+        <!-- 1. Pencarian cepat menu (Ctrl+K / /) -->
+        <div class="nav-search-wrap">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-[#111827]/45 absolute left-3 top-1/2 -translate-y-[60%] pointer-events-none"></i>
+          <input id="navQuickSearch" type="text" class="nav-search-input" placeholder="Cari menu..." aria-label="Cari menu navigasi" autocomplete="off">
+          <span class="nav-search-kbd" aria-hidden="true">/</span>
+        </div>
+
+        <nav id="navGroupedMenu" class="flex flex-col gap-1 flex-1">
+          <!-- GRUP 1: MENU UTAMA -->
+          <div class="nav-group-block" data-nav-group="menu">
+            <div class="nav-group-label">Menu</div>
+
+            <!-- 1. Dashboard (with collapsible sub-tabs) -->
+            <div class="nav-menu-item rounded-xl overflow-hidden" data-nav-keywords="dashboard to-do list todo kpi ringkasan analisis pengolahan nilai beranda">
+              <button type="button" data-tab="dashboard" data-has-sub="true" data-sub-menu="subMenuDashboard" data-sub-chevron="dashSubChevron" class="nav-rail-btn nav-parent-active w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs font-extrabold transition-all" title="1. Dashboard">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">Dashboard</span>
+                </span>
+                <span id="dashSubChevron" class="nav-chevron is-open text-[11px] font-bold leading-none select-none">&#9662;</span>
+              </button>
+              <div id="subMenuDashboard" class="flex flex-col gap-0.5 mt-1 pb-1">
+                <div class="sub-grid-inner">
+                  <button type="button" data-sub-parent="dashboard" data-sub-target="dashTodoAnchor" class="nav-sub-item active">To-Do List</button>
+                  <button type="button" data-sub-parent="dashboard" data-sub-target="dashKpiAnchor" class="nav-sub-item">KPI</button>
+                  <button type="button" data-sub-parent="dashboard" data-sub-target="dashAnalyticsAnchor" class="nav-sub-item">Ringkasan &amp; Analisis Pengolahan Nilai</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" data-tab="absensi" data-nav-keywords="absensi kelas hadir izin sakit alpa kehadiran" class="nav-menu-item nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="2. Absensi Kelas">
+              <i data-lucide="calendar-check" class="w-4 h-4 shrink-0"></i>
+              <span>Absensi Kelas</span>
             </button>
-            <div id="subMenuDashboard" class="flex flex-col gap-0.5 mt-1 pb-1">
-              <div class="sub-grid-inner">
-              <button type="button" data-sub-parent="dashboard" data-sub-target="dashTodoAnchor" class="nav-sub-item active">To-Do List</button>
-              <button type="button" data-sub-parent="dashboard" data-sub-target="dashKpiAnchor" class="nav-sub-item">KPI</button>
-              <button type="button" data-sub-parent="dashboard" data-sub-target="dashAnalyticsAnchor" class="nav-sub-item">Ringkasan &amp; Analisis Pengolahan Nilai</button>
-            
+
+            <button type="button" data-tab="nilai" data-nav-keywords="rekap nilai sumatif sas tugas rapor" class="nav-menu-item nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="3. Rekap Nilai">
+              <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
+              <span>Rekap Nilai</span>
+            </button>
+
+            <!-- 4. Daftar Siswa (with collapsible sub-tabs) -->
+            <div class="nav-menu-item rounded-xl overflow-hidden" data-nav-keywords="daftar siswa data mutasi naik kelas">
+              <button type="button" data-tab="siswa" data-has-sub="true" data-sub-menu="subMenuSiswa" data-sub-chevron="siswaSubChevron" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold transition-all" title="4. Daftar Siswa">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">Daftar Siswa</span>
+                </span>
+                <span id="siswaSubChevron" class="nav-chevron text-[11px] font-bold leading-none select-none">&#9662;</span>
+              </button>
+              <div id="subMenuSiswa" class="sub-closed flex flex-col gap-0.5 mt-1 pb-1">
+                <div class="sub-grid-inner">
+                  <button type="button" data-sub-parent="siswa" data-sub-target="siswaDataAnchor" class="nav-sub-item active">Data Siswa</button>
+                  <button type="button" data-sub-parent="siswa" data-sub-target="siswaMutasiAnchor" class="nav-sub-item">Mutasi Kelas / Naik Kelas</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <button type="button" data-tab="absensi" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="2. Absensi Kelas">
-            <i data-lucide="calendar-check" class="w-4 h-4 shrink-0"></i>
-            <span>Absensi Kelas</span>
-          </button>
-          <button type="button" data-tab="nilai" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="3. Rekap Nilai">
-            <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
-            <span>Rekap Nilai</span>
-          </button>
-          <!-- 4. Daftar Siswa (with collapsible sub-tabs) -->
-          <div class="rounded-xl overflow-hidden">
-            <button type="button" data-tab="siswa" data-has-sub="true" data-sub-menu="subMenuSiswa" data-sub-chevron="siswaSubChevron" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold transition-all" title="4. Daftar Siswa">
-              <span class="flex items-center gap-2.5 min-w-0">
-                <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
-                <span class="truncate">Daftar Siswa</span>
-              </span>
-              <span id="siswaSubChevron" class="nav-chevron text-[11px] font-bold leading-none select-none">&#9662;</span>
-            </button>
-            <div id="subMenuSiswa" class="sub-closed flex flex-col gap-0.5 mt-1 pb-1">
-              <div class="sub-grid-inner">
-              <button type="button" data-sub-parent="siswa" data-sub-target="siswaDataAnchor" class="nav-sub-item active">Data Siswa</button>
-              <button type="button" data-sub-parent="siswa" data-sub-target="siswaMutasiAnchor" class="nav-sub-item">Mutasi Kelas / Naik Kelas</button>
-            
-              </div>
-            </div>
-          </div>
-          <button type="button" data-tab="administrasi" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="5. Administrasi Guru">
-            <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i>
-            <span>Administrasi Guru</span>
-          </button>
-          <button type="button" data-tab="pengolahan" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="6. Sistem Pengolahan Nilai">
-            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
-            <span>Sistem Pengolahan Nilai</span>
-          </button>
-          <!-- 7. Penilaian Lembar Jawaban (LJK) with 4 collapsible sub-tabs -->
-          <div class="rounded-xl overflow-hidden">
-            <button type="button" data-tab="ljk" data-has-sub="true" data-sub-menu="subMenuLjk" data-sub-chevron="ljkSubChevron" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold transition-all" title="7. Penilaian Lembar Jawaban">
-              <span class="flex items-center gap-2.5 min-w-0">
-                <i data-lucide="scan-line" class="w-4 h-4 shrink-0"></i>
-                <span class="truncate">Penilaian Lembar Jawaban</span>
-              </span>
-              <span id="ljkSubChevron" class="nav-chevron text-[11px] font-bold leading-none select-none">&#9662;</span>
-            </button>
-            <div id="subMenuLjk" class="sub-closed flex flex-col gap-0.5 mt-1 pb-1">
-              <div class="sub-grid-inner">
-              <button type="button" data-sub-parent="ljk" data-sub-target="ljkScanAnchor" class="nav-sub-item active">Pemindaian &amp; Penilaian</button>
-              <button type="button" data-sub-parent="ljk" data-sub-target="ljkKeyAnchor" class="nav-sub-item">Kunci &amp; Pengaturan Skor</button>
-              <button type="button" data-sub-parent="ljk" data-sub-target="ljkRekapAnchor" class="nav-sub-item">Rekap Nilai Siswa</button>
-              <button type="button" data-sub-parent="ljk" data-sub-target="ljkTemplateAnchor" class="nav-sub-item">Template LJK</button>
-            
-              </div>
-            </div>
-          </div>
+          <!-- GRUP 2: WORKSPACE / AKADEMIK & ALAT -->
+          <div class="nav-group-block" data-nav-group="workspace">
+            <div class="nav-group-label">Workspace</div>
 
-          <!-- 8. Kompres (with 2 collapsible sub-tabs: PDF & Foto) -->
-          <div class="rounded-xl overflow-hidden">
-            <button type="button" data-tab="kompres" data-has-sub="true" data-sub-menu="subMenuKompres" data-sub-chevron="kompresSubChevron" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold transition-all" title="8. Kompres">
-              <span class="flex items-center gap-2.5 min-w-0">
-                <i data-lucide="minimize-2" class="w-4 h-4 shrink-0"></i>
-                <span class="truncate">Kompres</span>
-              </span>
-              <span id="kompresSubChevron" class="nav-chevron text-[11px] font-bold leading-none select-none">&#9662;</span>
+            <button type="button" data-tab="administrasi" data-nav-keywords="administrasi guru modul ajar rpp prota prosem dokumen" class="nav-menu-item nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="5. Administrasi Guru">
+              <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i>
+              <span>Administrasi Guru</span>
             </button>
-            <div id="subMenuKompres" class="sub-closed flex flex-col gap-0.5 mt-1 pb-1">
-              <div class="sub-grid-inner">
-              <button type="button" data-sub-parent="kompres" data-sub-target="kompresPdfAnchor" class="nav-sub-item active">PDF</button>
-              <button type="button" data-sub-parent="kompres" data-sub-target="kompresFotoAnchor" class="nav-sub-item">Foto</button>
-              <button type="button" data-sub-parent="kompres" data-sub-target="kompresMergeAnchor" class="nav-sub-item">Gabung PDF</button>
-            
+
+            <button type="button" data-tab="pengolahan" data-nav-keywords="sistem pengolahan nilai bobot kkm predikat" class="nav-menu-item nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="6. Sistem Pengolahan Nilai">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+              <span>Sistem Pengolahan Nilai</span>
+            </button>
+
+            <!-- 7. Penilaian Lembar Jawaban (LJK) -->
+            <div class="nav-menu-item rounded-xl overflow-hidden" data-nav-keywords="penilaian lembar jawaban ljk scan pemindaian kunci skor rekap template">
+              <button type="button" data-tab="ljk" data-has-sub="true" data-sub-menu="subMenuLjk" data-sub-chevron="ljkSubChevron" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold transition-all" title="7. Penilaian Lembar Jawaban">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="scan-line" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">Penilaian Lembar Jawaban</span>
+                </span>
+                <span id="ljkSubChevron" class="nav-chevron text-[11px] font-bold leading-none select-none">&#9662;</span>
+              </button>
+              <div id="subMenuLjk" class="sub-closed flex flex-col gap-0.5 mt-1 pb-1">
+                <div class="sub-grid-inner">
+                  <button type="button" data-sub-parent="ljk" data-sub-target="ljkScanAnchor" class="nav-sub-item active">Pemindaian &amp; Penilaian</button>
+                  <button type="button" data-sub-parent="ljk" data-sub-target="ljkKeyAnchor" class="nav-sub-item">Kunci &amp; Pengaturan Skor</button>
+                  <button type="button" data-sub-parent="ljk" data-sub-target="ljkRekapAnchor" class="nav-sub-item">Rekap Nilai Siswa</button>
+                  <button type="button" data-sub-parent="ljk" data-sub-target="ljkTemplateAnchor" class="nav-sub-item">Template LJK</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8. Kompres (PDF, Foto, Gabung PDF) -->
+            <div class="nav-menu-item rounded-xl overflow-hidden" data-nav-keywords="kompres pdf foto gambar gabung merge">
+              <button type="button" data-tab="kompres" data-has-sub="true" data-sub-menu="subMenuKompres" data-sub-chevron="kompresSubChevron" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold transition-all" title="8. Kompres">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="minimize-2" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">Kompres</span>
+                </span>
+                <span id="kompresSubChevron" class="nav-chevron text-[11px] font-bold leading-none select-none">&#9662;</span>
+              </button>
+              <div id="subMenuKompres" class="sub-closed flex flex-col gap-0.5 mt-1 pb-1">
+                <div class="sub-grid-inner">
+                  <button type="button" data-sub-parent="kompres" data-sub-target="kompresPdfAnchor" class="nav-sub-item active">PDF</button>
+                  <button type="button" data-sub-parent="kompres" data-sub-target="kompresFotoAnchor" class="nav-sub-item">Foto</button>
+                  <button type="button" data-sub-parent="kompres" data-sub-target="kompresMergeAnchor" class="nav-sub-item">Gabung PDF</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <button type="button" data-tab="rdm" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="9. RDM">
-            <i data-lucide="file-check-2" class="w-4 h-4 shrink-0"></i>
-            <span>RDM</span>
-          </button>
+          <!-- GRUP 3: SISTEM -->
+          <div class="nav-group-block" data-nav-group="sistem">
+            <div class="nav-group-label">Sistem</div>
 
-          <button type="button" data-tab="pengaturan" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="10. Pengaturan">
-            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
-            <span>Pengaturan</span>
-          </button>
+            <button type="button" data-tab="rdm" data-nav-keywords="rdm rapor digital madrasah ekspor excel" class="nav-menu-item nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="9. RDM">
+              <i data-lucide="file-check-2" class="w-4 h-4 shrink-0"></i>
+              <span>RDM</span>
+            </button>
+
+            <button type="button" data-tab="pengaturan" data-nav-keywords="pengaturan profil sekolah api token koneksi" class="nav-menu-item nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="10. Pengaturan">
+              <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+              <span>Pengaturan</span>
+            </button>
+          </div>
+
+          <p id="navSearchEmpty" class="hidden text-[11px] text-[#111827]/50 text-center py-4">Menu tidak ditemukan.</p>
         </nav>
+
+        <!-- 3. Profil di dasar sidebar -->
+        <div class="nav-profile-card" title="Profil Guru & Pengaturan Cepat">
+          <div id="sidebarProfileAvatar" class="nav-profile-avatar">GR</div>
+          <div class="nav-profile-meta min-w-0 flex-1">
+            <p id="sidebarProfileName" class="text-xs font-extrabold text-[#111827] truncate leading-tight">Guru</p>
+            <p id="sidebarProfileSub" class="text-[10.5px] font-medium text-[#111827]/55 truncate leading-tight">Administrasi Guru</p>
+          </div>
+          <div class="flex items-center gap-0.5 shrink-0 nav-profile-action">
+            <button type="button" data-tab="pengaturan" class="p-1.5 rounded-lg text-[#111827]/55 hover:text-[#111827] hover:bg-black/5 transition" title="Buka Pengaturan" aria-label="Buka Pengaturan Profil">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            </button>
+            <button id="btnLockApp" type="button" class="p-1.5 rounded-lg text-[#111827]/55 hover:text-rose-600 hover:bg-rose-50 transition" title="Kunci Layar / Keluar" aria-label="Kunci Layar dan Buka Login">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
       </aside>
 
       <!-- Content Area -->
@@ -2630,6 +3446,23 @@
         if (pIcon) pIcon.classList.remove('hidden');
         if (statusEl) statusEl.textContent = 'Logo saat ini: Ikon default. Nama web langsung berubah saat diketik.';
       }
+
+      // Sync Auth Wave Transition branding (Welcome Back + custom Web Name & Logo)
+      document.querySelectorAll('[data-ag-brand-name]').forEach(el => {
+        el.textContent = webName;
+      });
+      document.querySelectorAll('[data-ag-brand-logo-img]').forEach(img => {
+        if (logoUrl) {
+          img.src = logoUrl;
+          img.classList.remove('hidden');
+        } else {
+          img.src = '';
+          img.classList.add('hidden');
+        }
+      });
+      document.querySelectorAll('[data-ag-brand-logo-icon]').forEach(ico => {
+        ico.classList.toggle('hidden', !!logoUrl);
+      });
     }
 
     async function processWebLogoFile(file) {
@@ -2891,7 +3724,8 @@
           body: JSON.stringify({
             action: fnName,
             args: args || [],
-            apiKey: getExternalApiToken()
+            apiKey: getExternalApiToken(),
+            sessionToken: (typeof agGetSessionToken === 'function') ? agGetSessionToken() : ''
           }),
           signal: controller ? controller.signal : undefined
         });
@@ -9066,6 +9900,708 @@
         }
       });
     })();
+
+  
+    // === Grouped Menu Search & Bottom Profile Card (TERORGANISIR 02/05) ===
+    function syncSidebarProfileCard() {
+      const nameEl = document.getElementById('sidebarProfileName');
+      const subEl = document.getElementById('sidebarProfileSub');
+      const avatarEl = document.getElementById('sidebarProfileAvatar');
+      if (!nameEl || !subEl || !avatarEl) return;
+      const teacher = (typeof state !== 'undefined' && state.settings && (state.settings.teacherName || state.settings.guruNama || state.settings.namaGuru)) || 'Guru';
+      const school = (typeof state !== 'undefined' && state.settings && (state.settings.schoolName || state.settings.namaSekolah || state.settings.subject || state.settings.mapel)) || 'Administrasi Guru';
+      nameEl.textContent = teacher;
+      subEl.textContent = school;
+      const initials = String(teacher).trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'GR';
+      avatarEl.textContent = initials;
+    }
+
+    function initGroupedNavSearch() {
+      const inp = document.getElementById('navQuickSearch');
+      const emptyEl = document.getElementById('navSearchEmpty');
+      if (!inp) return;
+      const applyFilter = () => {
+        const q = inp.value.trim().toLowerCase();
+        let totalVisible = 0;
+        document.querySelectorAll('#navGroupedMenu .nav-group-block').forEach(grp => {
+          let grpVisible = 0;
+          grp.querySelectorAll('.nav-menu-item').forEach(item => {
+            const hay = ((item.textContent || '') + ' ' + (item.dataset.navKeywords || '')).toLowerCase();
+            const match = !q || hay.includes(q);
+            item.classList.toggle('nav-filter-hidden', !match);
+            if (match) { grpVisible++; totalVisible++; }
+          });
+          grp.classList.toggle('is-search-hidden', grpVisible === 0);
+        });
+        if (emptyEl) emptyEl.classList.toggle('hidden', totalVisible > 0);
+      };
+      inp.addEventListener('input', applyFilter);
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { inp.value = ''; applyFilter(); inp.blur(); }
+      });
+      document.addEventListener('keydown', e => {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (document.activeElement && document.activeElement.isContentEditable);
+        if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !isTyping)) {
+          const rail = document.getElementById('navSidebarRail');
+          if (rail && rail.classList.contains('is-collapsed')) return;
+          e.preventDefault();
+          inp.focus();
+          inp.select();
+        }
+      });
+      syncSidebarProfileCard();
+    }
+
+    // ============================================================
+    // AUTH WAVE TRANSITION (Local Login <-> Register Gate)
+    // ============================================================
+    const AG_AUTH_ACCOUNTS_KEY = 'ag_auth_accounts_v1';
+    const AG_AUTH_SESSION_KEY = 'ag_auth_session_v1';
+    const AG_AUTH_TOKEN_KEY = 'ag_auth_session_token_v1';
+
+    function agGetSessionToken() {
+      try { return localStorage.getItem(AG_AUTH_TOKEN_KEY) || ''; } catch (_) { return ''; }
+    }
+    function agSetSessionToken(tok) {
+      try {
+        if (tok) localStorage.setItem(AG_AUTH_TOKEN_KEY, String(tok));
+        else localStorage.removeItem(AG_AUTH_TOKEN_KEY);
+      } catch (_) {}
+    }
+    function agRefreshAuthServerBadge() {
+      const badge = document.getElementById('agAuthServerBadge');
+      if (!badge) return;
+      if (typeof hasExternalApi === 'function' && hasExternalApi()) {
+        badge.textContent = 'Server GAS Aktif';
+        badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#D9F9DF] text-[#111827] whitespace-nowrap';
+      } else {
+        badge.textContent = 'Mode Lokal';
+        badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#AEE2FF]/60 text-[#111827] whitespace-nowrap';
+      }
+    }
+    let agAuthSweepTimer = null;
+    let agAuthFocusTimer = null;
+
+    async function agHashSecret(text) {
+      const val = String(text || '');
+      try {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode('ag_v1::' + val));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (_) {}
+      // Lightweight fallback for restricted file:// environments
+      let h = 2166136261;
+      for (let i = 0; i < val.length; i++) {
+        h ^= val.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    function agLoadAccounts() {
+      try {
+        const raw = localStorage.getItem(AG_AUTH_ACCOUNTS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function agSaveAccounts(list) {
+      try { localStorage.setItem(AG_AUTH_ACCOUNTS_KEY, JSON.stringify(list)); } catch (_) {}
+    }
+
+    function agGetSession() {
+      try {
+        const raw = localStorage.getItem(AG_AUTH_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function agSetSession(sessionObj) {
+      try {
+        if (sessionObj) localStorage.setItem(AG_AUTH_SESSION_KEY, JSON.stringify(sessionObj));
+        else localStorage.removeItem(AG_AUTH_SESSION_KEY);
+      } catch (_) {}
+    }
+
+    function agShowAuthMessage(elId, text, type) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!text) {
+        el.textContent = '';
+        el.className = 'ag-auth-msg hidden';
+        return;
+      }
+      el.textContent = text;
+      el.className = 'ag-auth-msg ' + (type === 'success' ? 'is-success' : 'is-error');
+    }
+
+    function agSetAuthMode(mode, moveFocus) {
+      const card = document.getElementById('agAuthCard');
+      const wave = document.getElementById('agWaveOverlay');
+      const pLogin = document.getElementById('agPanelLogin');
+      const pReg = document.getElementById('agPanelRegister');
+      const tabLogin = document.getElementById('agMobTabLogin');
+      const tabReg = document.getElementById('agMobTabRegister');
+      if (!card || !pLogin || !pReg) return;
+
+      const isReg = mode === 'register';
+      const changed = card.classList.contains('is-register') !== isReg;
+      card.classList.toggle('is-register', isReg);
+
+      if (changed && wave) {
+        wave.classList.remove('is-sweeping');
+        void wave.offsetWidth;
+        wave.classList.add('is-sweeping');
+        clearTimeout(agAuthSweepTimer);
+        agAuthSweepTimer = setTimeout(() => wave.classList.remove('is-sweeping'), 880);
+      }
+
+      if (isReg) {
+        pLogin.setAttribute('aria-hidden', 'true');
+        pLogin.setAttribute('inert', '');
+        pReg.setAttribute('aria-hidden', 'false');
+        pReg.removeAttribute('inert');
+      } else {
+        pReg.setAttribute('aria-hidden', 'true');
+        pReg.setAttribute('inert', '');
+        pLogin.setAttribute('aria-hidden', 'false');
+        pLogin.removeAttribute('inert');
+      }
+
+      if (tabLogin && tabReg) {
+        tabLogin.classList.toggle('is-active', !isReg);
+        tabLogin.setAttribute('aria-selected', String(!isReg));
+        tabReg.classList.toggle('is-active', isReg);
+        tabReg.setAttribute('aria-selected', String(isReg));
+      }
+
+      agShowAuthMessage('agLoginMsg', '');
+      agShowAuthMessage('agRegMsg', '');
+
+      if (moveFocus) {
+        clearTimeout(agAuthFocusTimer);
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        agAuthFocusTimer = setTimeout(() => {
+          const target = document.getElementById(isReg ? 'agRegName' : 'agLoginEmail');
+          if (target) target.focus({ preventScroll: true });
+        }, reduceMotion ? 20 : 480);
+      }
+    }
+
+    function agOpenAuthOverlay(mode) {
+      const ov = document.getElementById('authWaveOverlay');
+      if (!ov) return;
+      if (typeof applyWebBrand === 'function') applyWebBrand();
+      agSetAuthMode(mode || 'login', true);
+      ov.classList.remove('is-unlocked');
+      const cardEl = document.getElementById('agAuthCard');
+      if (cardEl) {
+        cardEl.style.animation = 'none';
+        void cardEl.offsetWidth;
+        cardEl.style.animation = '';
+      }
+      document.body.style.overflow = 'hidden';
+      if (window.lucide && typeof lucide.createIcons === 'function') {
+        lucide.createIcons({ root: ov });
+      }
+    }
+
+    function agCloseAuthOverlay() {
+      const ov = document.getElementById('authWaveOverlay');
+      if (!ov) return;
+      ov.classList.add('is-unlocked');
+      document.body.style.overflow = '';
+    }
+
+
+    // ============================================================
+    // GOOGLE OAUTH 2.0 + PER-USER GOOGLE DRIVE AUTO-LOAD/AUTO-SAVE
+    // (Tanpa Client Secret — token disimpan HANYA di memori JS)
+    // ============================================================
+    const GOOGLE_OAUTH_CLIENT_ID = ''; // Tempel OAuth 2.0 Client ID (Web Application) dari Google Cloud Console
+    const GOOGLE_DRIVE_SCOPE = 'openid email profile https://www.googleapis.com/auth/drive.file';
+    const GOOGLE_DRIVE_FOLDER_NAME = 'Administrasi Guru - Database';
+    const GOOGLE_DRIVE_DB_FILENAME = 'administrasi_guru_data.json';
+
+    let agGoogleAccessToken = null;
+    let agGoogleTokenExpiresAt = 0;
+    let agGoogleTokenClient = null;
+    let agUserDriveFolderId = null;
+    let agUserDriveDbFileId = null;
+    let agDriveAutoSaveTimer = null;
+    let agDriveSyncBusy = false;
+
+    function agHasValidGoogleToken() {
+      return !!(agGoogleAccessToken && Date.now() < agGoogleTokenExpiresAt - 30000);
+    }
+
+    function agDriveHeaders(extra) {
+      return Object.assign({ Authorization: 'Bearer ' + agGoogleAccessToken }, extra || {});
+    }
+
+    async function agDriveFetchJson(url, options) {
+      const res = await fetch(url, options || {});
+      if (res.status === 401) {
+        agGoogleAccessToken = null;
+        agGoogleTokenExpiresAt = 0;
+        throw new Error('Sesi Google Drive berakhir. Silakan Masuk dengan Google kembali.');
+      }
+      if (!res.ok) {
+        const txt = await res.text().catch(() => '');
+        throw new Error('Google Drive API error (' + res.status + '): ' + (txt.slice(0, 140) || res.statusText));
+      }
+      return res.json();
+    }
+
+    async function agDriveFindOrCreateFolder(folderName, parentId) {
+      const safeName = String(folderName || GOOGLE_DRIVE_FOLDER_NAME).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      let q = `name = '${safeName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
+      if (parentId) q += ` and '${parentId}' in parents`;
+      const data = await agDriveFetchJson(
+        'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(q) + '&fields=files(id,name)&pageSize=5',
+        { headers: agDriveHeaders() }
+      );
+      if (data.files && data.files.length > 0) return data.files[0].id;
+      const meta = { name: folderName || GOOGLE_DRIVE_FOLDER_NAME, mimeType: 'application/vnd.google-apps.folder' };
+      if (parentId) meta.parents = [parentId];
+      const created = await agDriveFetchJson('https://www.googleapis.com/drive/v3/files?fields=id,name', {
+        method: 'POST',
+        headers: agDriveHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(meta)
+      });
+      return created.id;
+    }
+
+    async function agDriveFindDbFile(folderId) {
+      const safeName = GOOGLE_DRIVE_DB_FILENAME.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      const q = `name = '${safeName}' and '${folderId}' in parents and trashed = false`;
+      const data = await agDriveFetchJson(
+        'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(q) + '&fields=files(id,name,modifiedTime)&pageSize=5',
+        { headers: agDriveHeaders() }
+      );
+      return (data.files && data.files.length > 0) ? data.files[0] : null;
+    }
+
+    async function agDriveSaveStateNow() {
+      if (!agHasValidGoogleToken() || agDriveSyncBusy) return false;
+      agDriveSyncBusy = true;
+      try {
+        if (!agUserDriveFolderId) {
+          agUserDriveFolderId = await agDriveFindOrCreateFolder(GOOGLE_DRIVE_FOLDER_NAME);
+        }
+        const payloadJson = JSON.stringify(state);
+        const boundary = 'ag_drive_boundary_' + Date.now();
+        const metadata = agUserDriveDbFileId
+          ? { name: GOOGLE_DRIVE_DB_FILENAME, mimeType: 'application/json' }
+          : { name: GOOGLE_DRIVE_DB_FILENAME, mimeType: 'application/json', parents: [agUserDriveFolderId] };
+        const multipartBody =
+          `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
+          `--${boundary}\r\nContent-Type: application/json\r\n\r\n${payloadJson}\r\n` +
+          `--${boundary}--`;
+        const uploadUrl = agUserDriveDbFileId
+          ? `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(agUserDriveDbFileId)}?uploadType=multipart&fields=id,modifiedTime`
+          : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime';
+        const method = agUserDriveDbFileId ? 'PATCH' : 'POST';
+        const saved = await agDriveFetchJson(uploadUrl, {
+          method: method,
+          headers: agDriveHeaders({ 'Content-Type': `multipart/related; boundary=${boundary}` }),
+          body: multipartBody
+        });
+        if (saved && saved.id) agUserDriveDbFileId = saved.id;
+        return true;
+      } catch (err) {
+        console.warn('[AG Drive Auto-Save]', err);
+        return false;
+      } finally {
+        agDriveSyncBusy = false;
+      }
+    }
+
+    function agScheduleDriveAutoSave() {
+      if (!agHasValidGoogleToken()) return;
+      clearTimeout(agDriveAutoSaveTimer);
+      agDriveAutoSaveTimer = setTimeout(() => { agDriveSaveStateNow(); }, 1800);
+    }
+
+    async function agDriveLoadStateOnSignIn() {
+      agUserDriveFolderId = await agDriveFindOrCreateFolder(GOOGLE_DRIVE_FOLDER_NAME);
+      const dbFile = await agDriveFindDbFile(agUserDriveFolderId);
+      if (!dbFile) {
+        // Akun baru: buat file database pertama di Drive pribadi guru
+        await agDriveSaveStateNow();
+        return { restored: false, created: true };
+      }
+      agUserDriveDbFileId = dbFile.id;
+      const res = await fetch(
+        `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(dbFile.id)}?alt=media`,
+        { headers: agDriveHeaders() }
+      );
+      if (!res.ok) throw new Error('Gagal membaca file data dari Google Drive pribadi.');
+      const remote = await res.json();
+      if (remote && typeof remote === 'object') {
+        state = { ...state, ...remote };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        if (typeof applyWebBrand === 'function') applyWebBrand();
+        if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
+        if (typeof renderAll === 'function') {
+          try { renderAll(); } catch (_) {}
+        }
+        if (typeof renderDashboard === 'function') {
+          try { renderDashboard(); } catch (_) {}
+        }
+      }
+      return { restored: true, modifiedTime: dbFile.modifiedTime || '' };
+    }
+
+    window.agDriveUploadUserFile = async function (file, subfolderName) {
+      if (!agHasValidGoogleToken()) throw new Error('Silakan Masuk dengan Google terlebih dahulu.');
+      if (!agUserDriveFolderId) agUserDriveFolderId = await agDriveFindOrCreateFolder(GOOGLE_DRIVE_FOLDER_NAME);
+      const targetParent = subfolderName
+        ? await agDriveFindOrCreateFolder(subfolderName, agUserDriveFolderId)
+        : agUserDriveFolderId;
+      const form = new FormData();
+      form.append('metadata', new Blob([JSON.stringify({ name: file.name, parents: [targetParent] })], { type: 'application/json' }));
+      form.append('file', file);
+      return agDriveFetchJson('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink', {
+        method: 'POST',
+        headers: agDriveHeaders(),
+        body: form
+      });
+    };
+
+    function agTriggerGoogleOAuthSignIn() {
+      if (!GOOGLE_OAUTH_CLIENT_ID || !GOOGLE_OAUTH_CLIENT_ID.trim()) {
+        agShowAuthMessage(
+          'agLoginMsg',
+          'Isi GOOGLE_OAUTH_CLIENT_ID di dalam index.html (dari Google Cloud Console) untuk mengaktifkan Masuk dengan Google & sinkron Drive pribadi.',
+          'error'
+        );
+        return;
+      }
+      if (!(window.google && google.accounts && google.accounts.oauth2)) {
+        agShowAuthMessage('agLoginMsg', 'Layanan Google belum selesai dimuat. Coba klik lagi sebentar.', 'error');
+        return;
+      }
+      if (!agGoogleTokenClient) {
+        agGoogleTokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: GOOGLE_OAUTH_CLIENT_ID.trim(),
+          scope: GOOGLE_DRIVE_SCOPE,
+          callback: async (tokenResp) => {
+            if (!tokenResp || tokenResp.error || !tokenResp.access_token) {
+              agShowAuthMessage('agLoginMsg', 'Login Google dibatalkan atau ditolak.', 'error');
+              return;
+            }
+            agGoogleAccessToken = tokenResp.access_token;
+            agGoogleTokenExpiresAt = Date.now() + ((Number(tokenResp.expires_in) || 3600) * 1000);
+            try {
+              const profile = await agDriveFetchJson('https://www.googleapis.com/oauth2/v3/userinfo', {
+                headers: agDriveHeaders()
+              });
+              const email = String(profile.email || '').trim().toLowerCase();
+              const name = String(profile.name || email || 'Guru').trim();
+              if (typeof state !== 'undefined' && state && state.settings && name) {
+                state.settings.teacherName = name;
+              }
+              agShowAuthMessage('agLoginMsg', 'Memuat database dari Google Drive pribadi...', 'success');
+              const syncInfo = await agDriveLoadStateOnSignIn();
+              agSetSession({ email, name, mode: 'google_drive', ts: Date.now() });
+              if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
+              agCloseAuthOverlay();
+              if (typeof showToast === 'function') {
+                showToast(
+                  syncInfo.restored
+                    ? `Data dipulihkan otomatis dari Google Drive (${email}).`
+                    : `Folder Drive pribadi siap digunakan (${email}).`,
+                  'success'
+                );
+              }
+            } catch (err) {
+              agShowAuthMessage('agLoginMsg', 'Gagal memuat Drive pribadi: ' + (err.message || err), 'error');
+            }
+          }
+        });
+      }
+      agGoogleTokenClient.requestAccessToken({ prompt: '' });
+    }
+
+    // Revoke token on lock/logout
+    function agRevokeGoogleSession() {
+      if (agGoogleAccessToken && window.google && google.accounts && google.accounts.oauth2) {
+        try { google.accounts.oauth2.revoke(agGoogleAccessToken, () => {}); } catch (_) {}
+      }
+      agGoogleAccessToken = null;
+      agGoogleTokenExpiresAt = 0;
+      agUserDriveFolderId = null;
+      agUserDriveDbFileId = null;
+      clearTimeout(agDriveAutoSaveTimer);
+    }
+
+    // Hook saveState() for automatic cloud-first Drive sync
+    (function agWrapSaveStateForDrive() {
+      if (typeof saveState === 'function' && !saveState._agDriveWrapped) {
+        const origSave = saveState;
+        saveState = function () {
+          const out = origSave.apply(this, arguments);
+          agScheduleDriveAutoSave();
+          return out;
+        };
+        saveState._agDriveWrapped = true;
+      }
+    })();
+
+    function initAuthWaveTransition() {
+      const ov = document.getElementById('authWaveOverlay');
+      if (!ov) return;
+
+      // Switch triggers (wave buttons & mobile links)
+      ov.querySelectorAll('[data-auth-switch]').forEach(btn => {
+        btn.addEventListener('click', () => agSetAuthMode(btn.getAttribute('data-auth-switch'), true));
+      });
+      const mobLogin = document.getElementById('agMobTabLogin');
+      const mobReg = document.getElementById('agMobTabRegister');
+      if (mobLogin) mobLogin.addEventListener('click', () => agSetAuthMode('login', true));
+      if (mobReg) mobReg.addEventListener('click', () => agSetAuthMode('register', true));
+
+      // Password rules hint (tampil merah saat mulai mengetik / fokus)
+      [
+        ['agLoginPassword', 'agLoginPwHint'],
+        ['agRegPassword', 'agRegPwHint']
+      ].forEach(([inpId, hintId]) => {
+        const inp = document.getElementById(inpId);
+        const hint = document.getElementById(hintId);
+        if (!inp || !hint) return;
+        const evalPw = () => {
+          const v = inp.value || '';
+          const blocked = ['guru@2026', 'guru2026', 'password', 'password123', 'admin123', 'admin@123', '12345678', 'qwerty123'];
+          const isExampleOrWeak = blocked.includes(v.trim().toLowerCase());
+          const strong = !isExampleOrWeak && v.length >= 6 && /[A-Z]/.test(v) && /[a-z]/.test(v) && /[0-9]/.test(v) && /[^A-Za-z0-9]/.test(v);
+          hint.classList.add('is-visible');
+          hint.classList.toggle('is-strong', strong);
+          if (isExampleOrWeak && inpId === 'agRegPassword') {
+            hint.innerHTML = 'Jangan gunakan contoh sandi sebagai kata sandi akun Anda.';
+          } else if (strong) {
+            hint.innerHTML = 'Sandi kuat — seluruh ketentuan terpenuhi.';
+          } else {
+            hint.innerHTML = 'Ketentuan: min. 6 karakter, kombinasi huruf besar, huruf kecil, angka, dan simbol.<br />Contoh: <span class="font-extrabold">Guru@2026</span> (jangan dipakai langsung)';
+          }
+        };
+        inp.addEventListener('focus', evalPw);
+        inp.addEventListener('input', evalPw);
+        inp.addEventListener('blur', () => {
+          if (!inp.value) hint.classList.remove('is-visible');
+        });
+      });
+
+      // Password eye toggles
+      ov.querySelectorAll('[data-pw-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById(btn.getAttribute('data-pw-target'));
+          if (!inp) return;
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          btn.innerHTML = show
+            ? '<i data-lucide="eye-off" class="w-4 h-4"></i>'
+            : '<i data-lucide="eye" class="w-4 h-4"></i>';
+          if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons({ root: btn });
+        });
+      });
+
+      // Sidebar lock button
+      const lockBtn = document.getElementById('btnLockApp');
+      const gBtn = document.getElementById('agGoogleSignInBtn');
+      if (gBtn) {
+        gBtn.addEventListener('click', () => agTriggerGoogleOAuthSignIn());
+      }
+
+      if (lockBtn) {
+        lockBtn.addEventListener('click', () => {
+          agRevokeGoogleSession();
+          agSetSession(null);
+          agSetSessionToken('');
+          agOpenAuthOverlay('login');
+        });
+      }
+
+      // Register form submission
+      const regForm = document.getElementById('agRegisterForm');
+      if (regForm) {
+        regForm.addEventListener('submit', async e => {
+          e.preventDefault();
+          const name = (document.getElementById('agRegName').value || '').trim();
+          const school = (document.getElementById('agRegSchool').value || '').trim();
+          const email = (document.getElementById('agRegEmail').value || '').trim().toLowerCase();
+          const pw = document.getElementById('agRegPassword').value || '';
+
+          if (name.length < 2) return agShowAuthMessage('agRegMsg', 'Masukkan nama lengkap guru.', 'error');
+          const emailRe = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}$/i;
+          if (/^[=+\-@]/.test(name) || /<|>|--|'/.test(name)) return agShowAuthMessage('agRegMsg', 'Nama mengandung karakter yang tidak diizinkan.', 'error');
+          if (!emailRe.test(email)) return agShowAuthMessage('agRegMsg', 'Format email tidak valid (contoh: nama@gmail.com).', 'error');
+          const blockedWeak = ['guru@2026', 'guru2026', 'password', 'password123', 'admin123', 'admin@123', '12345678', 'qwerty123'];
+          if (blockedWeak.includes(pw.trim().toLowerCase())) return agShowAuthMessage('agRegMsg', 'Jangan gunakan contoh sandi atau kata sandi yang terlalu umum.', 'error');
+          if (pw.length < 6 || !/[A-Z]/.test(pw) || !/[a-z]/.test(pw) || !/[0-9]/.test(pw) || !/[^A-Za-z0-9]/.test(pw)) {
+            return agShowAuthMessage('agRegMsg', 'Kata sandi wajib kombinasi huruf besar, huruf kecil, angka, dan simbol (min. 6 karakter).', 'error');
+          }
+
+          const regBtn = document.getElementById('agRegSubmitBtn');
+          if (typeof hasExternalApi === 'function' && hasExternalApi()) {
+            try {
+              if (regBtn) { regBtn.disabled = true; regBtn.textContent = 'Mendaftarkan ke server...'; }
+              const res = await callExternalGasApi('authRegister', [name, school, email, pw]);
+              if (!res || !res.ok) {
+                return agShowAuthMessage('agRegMsg', (res && res.error) || 'Gagal mendaftar di server.', 'error');
+              }
+              agSetSessionToken(res.sessionToken || '');
+              agSetSession({ ...(res.user || { email, name, school }), mode: 'server', ts: Date.now() });
+              if (typeof state !== 'undefined' && state && state.settings) {
+                state.settings.teacherName = name;
+                if (school) state.settings.schoolName = school;
+                if (typeof saveState === 'function') saveState();
+              }
+              if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
+              agShowAuthMessage('agRegMsg', 'Akun terdaftar di server Google Sheets. Membuka dashboard...', 'success');
+              setTimeout(async () => {
+                agCloseAuthOverlay();
+                if (typeof window.hydrateFromGas === 'function') {
+                  try { await window.hydrateFromGas(); } catch (_) {}
+                }
+                if (typeof showToast === 'function') showToast('Selamat datang, ' + name + '!', 'success');
+              }, 420);
+              return;
+            } catch (err) {
+              return agShowAuthMessage('agRegMsg', 'Gagal menghubungi server: ' + (err.message || err), 'error');
+            } finally {
+              if (regBtn) { regBtn.disabled = false; regBtn.textContent = 'Daftar & Mulai'; }
+            }
+          }
+
+          // Fallback mode lokal bila API GAS belum dihubungkan
+          const accounts = agLoadAccounts();
+          if (accounts.some(a => a.email === email)) {
+            return agShowAuthMessage('agRegMsg', 'Akun tersebut sudah terdaftar. Silakan pindah ke Masuk.', 'error');
+          }
+          const hash = await agHashSecret(pw);
+          accounts.push({ name, school, email, hash, createdAt: new Date().toISOString() });
+          agSaveAccounts(accounts);
+          if (typeof state !== 'undefined' && state && state.settings) {
+            state.settings.teacherName = name;
+            if (school) state.settings.schoolName = school;
+            if (typeof saveState === 'function') saveState();
+          }
+          if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
+          agSetSession({ email, name, school, mode: 'local', ts: Date.now() });
+          agShowAuthMessage('agRegMsg', 'Akun lokal dibuat. Membuka dashboard...', 'success');
+          setTimeout(() => {
+            agCloseAuthOverlay();
+            if (typeof showToast === 'function') showToast('Selamat datang, ' + name + '!', 'success');
+          }, 420);
+        });
+      }
+
+      // Login form submission
+      const loginForm = document.getElementById('agLoginForm');
+      if (loginForm) {
+        loginForm.addEventListener('submit', async e => {
+          e.preventDefault();
+          const email = (document.getElementById('agLoginEmail').value || '').trim().toLowerCase();
+          const pw = document.getElementById('agLoginPassword').value || '';
+          const emailRe = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}$/i;
+          if (!email || !pw) return agShowAuthMessage('agLoginMsg', 'Lengkapi email dan kata sandi.', 'error');
+          if (!emailRe.test(email)) return agShowAuthMessage('agLoginMsg', 'Masukkan alamat email yang valid.', 'error');
+          const loginBtn = document.getElementById('agLoginSubmitBtn');
+          if (typeof hasExternalApi === 'function' && hasExternalApi()) {
+            try {
+              if (loginBtn) { loginBtn.disabled = true; loginBtn.textContent = 'Memverifikasi server...'; }
+              const res = await callExternalGasApi('authLogin', [email, pw]);
+              if (!res || !res.ok) {
+                return agShowAuthMessage('agLoginMsg', (res && res.error) || 'Login server gagal.', 'error');
+              }
+              const user = res.user || { email, name: 'Guru', school: '' };
+              agSetSessionToken(res.sessionToken || '');
+              agSetSession({ ...user, mode: 'server', ts: Date.now() });
+              if (typeof state !== 'undefined' && state && state.settings) {
+                if (user.name) state.settings.teacherName = user.name;
+                if (user.school) state.settings.schoolName = user.school;
+              }
+              if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
+              agShowAuthMessage('agLoginMsg', 'Login server berhasil. Memuat data...', 'success');
+              setTimeout(async () => {
+                agCloseAuthOverlay();
+                if (typeof window.hydrateFromGas === 'function') {
+                  try { await window.hydrateFromGas(); } catch (_) {}
+                }
+                if (typeof showToast === 'function') showToast('Halo, ' + (user.name || 'Guru') + '!', 'success');
+              }, 340);
+              return;
+            } catch (err) {
+              return agShowAuthMessage('agLoginMsg', 'Gagal menghubungi server: ' + (err.message || err), 'error');
+            } finally {
+              if (loginBtn) { loginBtn.disabled = false; loginBtn.textContent = 'Masuk ke Dashboard'; }
+            }
+          }
+
+          // Fallback mode lokal bila API GAS belum dihubungkan
+          const accounts = agLoadAccounts();
+          if (accounts.length === 0) {
+            return agShowAuthMessage('agLoginMsg', 'Belum ada akun terdaftar. Klik "Daftar Akun" untuk membuat profil baru.', 'error');
+          }
+          const found = accounts.find(a => a.email === email);
+          const hash = await agHashSecret(pw);
+          if (!found || found.hash !== hash) {
+            return agShowAuthMessage('agLoginMsg', 'Email/nama pengguna atau kata sandi tidak cocok.', 'error');
+          }
+          if (typeof state !== 'undefined' && state && state.settings) {
+            if (found.name) state.settings.teacherName = found.name;
+            if (found.school) state.settings.schoolName = found.school;
+          }
+          if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
+          agSetSession({ email: found.email, name: found.name, school: found.school, mode: 'local', ts: Date.now() });
+          agShowAuthMessage('agLoginMsg', 'Berhasil masuk. Memuat ruang kerja...', 'success');
+          setTimeout(() => {
+            agCloseAuthOverlay();
+            if (typeof showToast === 'function') showToast('Halo, ' + (found.name || 'Guru') + '!', 'success');
+          }, 340);
+        });
+      }
+
+      agRefreshAuthServerBadge();
+      const session = agGetSession();
+      const savedToken = agGetSessionToken();
+      if (typeof hasExternalApi === 'function' && hasExternalApi()) {
+        if (!session || !savedToken) {
+          agOpenAuthOverlay('login');
+        } else {
+          // Verify token against Code_API.gs
+          callExternalGasApi('authVerifySession', [savedToken]).then(res => {
+            if (!res || !res.ok) {
+              agSetSession(null);
+              agSetSessionToken('');
+              agOpenAuthOverlay('login');
+              agShowAuthMessage('agLoginMsg', 'Sesi Anda telah berakhir. Silakan masuk kembali.', 'error');
+            } else {
+              agCloseAuthOverlay();
+            }
+          }).catch(() => {
+            agOpenAuthOverlay('login');
+          });
+        }
+      } else {
+        if (!session) agOpenAuthOverlay('login');
+        else agCloseAuthOverlay();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initGroupedNavSearch();
+      initAuthWaveTransition();
+      setTimeout(syncSidebarProfileCard, 1000);
+    });
 
   </script>
 </body>
