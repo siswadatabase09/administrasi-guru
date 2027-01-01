@@ -6,20 +6,74 @@
   <title>Administrasi Guru — Sistem Terpadu Pembelajaran & Nilai</title>
   <meta name="description" content="Administrasi Guru adalah aplikasi web gratis bagi guru untuk mengelola absensi harian, penilaian, jurnal mengajar, dan perangkat kelas secara aman di Google Drive pribadi." />
   <meta name="theme-color" content="#D9F9DF" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    // Lazy-loader pustaka berat agar RAM & CPU awal tetap ringan tanpa menghapus fitur apa pun
+    (function () {
+      const ALLOWED_HOSTS = new Set(['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com']);
+      const cache = new Map();
+      const loadOne = (url) => {
+        try {
+          const parsed = new URL(url);
+          if (parsed.protocol !== 'https:' || !ALLOWED_HOSTS.has(parsed.hostname)) {
+            return Promise.reject(new Error('Sumber skrip tidak diizinkan'));
+          }
+        } catch (e) {
+          return Promise.reject(new Error('URL skrip tidak valid'));
+        }
+        if (cache.has(url)) return cache.get(url);
+        const p = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          s.referrerPolicy = 'no-referrer';
+          s.onload = () => resolve(true);
+          s.onerror = () => { cache.delete(url); reject(new Error('Gagal memuat pustaka')); };
+          document.head.appendChild(s);
+        });
+        cache.set(url, p);
+        return p;
+      };
+      const MAP = {
+        xlsx: () => window.XLSX ? Promise.resolve() : loadOne('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'),
+        exceljs: () => window.ExcelJS ? Promise.resolve() : loadOne('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'),
+        jspdf: async () => {
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            await loadOne('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+          }
+          if (!window.jspdf?.jsPDF?.API?.autoTable) {
+            await loadOne('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+          }
+        },
+        jszip: () => window.JSZip ? Promise.resolve() : loadOne('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'),
+        pdfjs: async () => {
+          if (!window.pdfjsLib) {
+            await loadOne('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+          }
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          }
+        },
+        pdflib: () => window.PDFLib ? Promise.resolve() : loadOne('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js')
+      };
+      document.addEventListener('visibilitychange', () => {
+        document.documentElement.classList.toggle('ag-tab-hidden', document.hidden);
+      }, { passive: true });
+      window.agEnsureLib = function (names) {
+        const list = Array.isArray(names) ? names : [names];
+        return Promise.all(list.map(n => MAP[n] ? MAP[n]() : Promise.resolve()));
+      };
+    })();
+  </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
@@ -36,32 +90,39 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       letter-spacing: -0.015em;
       background-color: #D9F9DF;
+      color: var(--ink-main);
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #D9F9DF;
       background-image:
         radial-gradient(at 8% 10%, rgba(159, 161, 255, 0.42) 0px, transparent 48%),
         radial-gradient(at 88% 12%, rgba(181, 186, 255, 0.46) 0px, transparent 48%),
         radial-gradient(at 82% 88%, rgba(174, 226, 255, 0.55) 0px, transparent 48%),
         radial-gradient(at 12% 86%, rgba(217, 249, 223, 0.72) 0px, transparent 50%);
-      background-attachment: fixed;
-      color: var(--ink-main);
-      margin: 0;
-      -webkit-font-smoothing: antialiased;
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
     /* Glassy Dashboard Shell & Frosted Cards */
     .bento-shell {
-      background: rgba(255, 255, 255, 0.80);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
       border: 1px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 24px 64px -18px rgba(42, 45, 100, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
     .bento-card {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(18px) saturate(155%);
-      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.95);
       box-shadow: 0 10px 30px -12px rgba(42, 45, 100, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.80);
+      contain: layout style;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
     }
     .bento-card:hover {
@@ -70,10 +131,8 @@
       border-color: rgba(255, 255, 255, 0.92);
     }
     .kpi-tile {
-      background: rgba(174, 226, 255, 0.48);
-      backdrop-filter: blur(14px) saturate(145%);
-      -webkit-backdrop-filter: blur(14px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.62);
+      background: rgba(174, 226, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.68);
       box-shadow: 0 6px 20px -8px rgba(42, 45, 100, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.68);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease;
     }
@@ -84,9 +143,7 @@
       box-shadow: 0 12px 26px -8px rgba(42, 45, 100, 0.14);
     }
     aside.glass-rail {
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(16px) saturate(150%);
-      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.95);
     }
     .nav-rail-btn {
@@ -1094,6 +1151,15 @@
     }
     .ag-wave-illust {
       animation: agIllustFloat 4.2s ease-in-out infinite;
+    }
+    .hidden .ag-auth-wave-overlay::before,
+    .hidden .ag-auth-wave-overlay::after,
+    .hidden .ag-wave-illust,
+    #authWaveOverlay.hidden *,
+    .ag-tab-hidden *,
+    .ag-tab-hidden *::before,
+    .ag-tab-hidden *::after {
+      animation-play-state: paused !important;
     }
     .ag-auth-card.is-register .ag-wave-edge-left {
       opacity: 0;
@@ -3745,6 +3811,7 @@
     }
 
     async function renderPdfIntoModal(dataUrl, containerId) {
+      await window.agEnsureLib('pdfjs');
       const container = document.getElementById(containerId);
       if (!container) return;
       try {
@@ -3915,6 +3982,7 @@
     }
 
     async function processWebLogoFile(file) {
+      await window.agEnsureLib('pdfjs');
       const statusEl = document.getElementById('webLogoStatus');
       if (!file) return;
       const ext = (file.name.split('.').pop() || '').toLowerCase();
@@ -5428,6 +5496,7 @@
     }
 
     async function exportNilaiExcel() {
+      await window.agEnsureLib('exceljs');
       const mapel = document.getElementById('nilaiMapel').value;
       const kelas = document.getElementById('nilaiKelas').value;
       const students = state.students.filter(s => s.status === 'Aktif' && s.kelas === kelas);
@@ -5670,7 +5739,8 @@
       showToast(`Excel Template Sumatif (${mapel} - ${kelas}) berhasil diunduh.`);
     }
 
-    function exportNilaiPdf() {
+    async function exportNilaiPdf() {
+      await window.agEnsureLib('jspdf');
       const mapel = document.getElementById('nilaiMapel').value;
       const kelas = document.getElementById('nilaiKelas').value;
       const students = state.students.filter(s => s.status === 'Aktif' && s.kelas === kelas);
@@ -5850,6 +5920,7 @@
     }
 
     async function importNilaiExcel(file) {
+      await window.agEnsureLib('xlsx');
       try {
         const buf = await file.arrayBuffer();
         const wb = XLSX.read(buf, { type: 'array' });
@@ -6161,6 +6232,7 @@
     }
 
     async function extractPdfTextFromArrayBuffer(buf) {
+      await window.agEnsureLib('pdfjs');
       if (typeof pdfjsLib === 'undefined') return '';
       const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
       let text = '';
@@ -6415,7 +6487,8 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    function exportPnRekapExcel() {
+    async function exportPnRekapExcel() {
+      await window.agEnsureLib('xlsx');
       const { mapel, kelasFilter, rows } = getPnFilteredData();
       if (!rows.length) return showToast('Tidak ada data untuk diekspor.');
       if (typeof XLSX === 'undefined') return showToast('Pustaka Excel (XLSX) belum termuat.');
@@ -6453,16 +6526,19 @@
       });
       const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      const csvUrl = URL.createObjectURL(blob);
+      a.href = csvUrl;
       const tag = kelasFilter === 'ALL' ? 'Semua_Kelas' : kelasFilter.replace(/\s+/g, '_');
       a.download = `Rekap_Nilai_Akhir_${tag}_${mapel.replace(/\s+/g, '_')}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
+      setTimeout(() => URL.revokeObjectURL(csvUrl), 1500);
       showToast('File CSV Rekap Nilai Akhir berhasil diunduh.');
     }
 
-    function exportPnRekapPdf() {
+    async function exportPnRekapPdf() {
+      await window.agEnsureLib('jspdf');
       const { mapel, kelasFilter, rows } = getPnFilteredData();
       if (!rows.length) return showToast('Tidak ada data untuk dicetak.');
       if (!window.jspdf || !window.jspdf.jsPDF) return showToast('Pustaka jsPDF belum termuat.');
@@ -6539,6 +6615,7 @@
     }
 
     async function compressPdfToTargetBytes(file, targetBytes = LJK_PDF_TARGET_BYTES, onProgress) {
+      await window.agEnsureLib(['pdfjs', 'jspdf']);
       const origBuf = await file.arrayBuffer();
       const originalSize = origBuf.byteLength;
 
@@ -6695,6 +6772,7 @@
     }
 
     async function runKompresPdf() {
+      await window.agEnsureLib(['pdfjs', 'jspdf']);
       const file = kompresState.pdfFile;
       if (!file) return;
       if (typeof pdfjsLib === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
@@ -6843,6 +6921,7 @@
     }
 
     async function extractPdfTextPages(file) {
+      await window.agEnsureLib('pdfjs');
       if (typeof pdfjsLib === 'undefined') return [];
       const buf = await file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
@@ -7364,7 +7443,8 @@
       showToast(`Skor LJK (${r.skor}) berhasil dikirim ke SAS Asli Tab 6!`);
     }
 
-    function downloadLjkTemplatePdf() {
+    async function downloadLjkTemplatePdf() {
+      await window.agEnsureLib('jspdf');
       if (!window.jspdf || !window.jspdf.jsPDF) return showToast('Pustaka jsPDF belum termuat.');
       const mapel = document.getElementById('ljkMapelSelect').value || 'Mata Pelajaran';
       const kelas = document.getElementById('ljkKelasSelect').value || '-';
@@ -8695,7 +8775,8 @@
           const lower = file.name.toLowerCase();
           if (lower.endsWith('.zip')) {
             try {
-              const zip = await JSZip.loadAsync(await file.arrayBuffer());
+              await window.agEnsureLib('jszip');
+          const zip = await JSZip.loadAsync(await file.arrayBuffer());
               const entries = Object.values(zip.files).filter(f => !f.dir && !f.name.startsWith('__MACOSX') && !f.name.split('/').pop().startsWith('.'));
               if (entries.length === 0) {
                 errors.push(`${file.name}: arsip ZIP kosong.`);
@@ -9227,6 +9308,7 @@
     }
 
     async function buildMergedPdfAndPreview() {
+      await window.agEnsureLib(['pdflib', 'pdfjs', 'jspdf']);
       const files = mergePdfState.files;
       const st = document.getElementById('kMergeStatus');
       const pInfo = document.getElementById('kMergePageInfo');
@@ -9333,6 +9415,7 @@
     }
 
     async function compressMergedPdfPreview() {
+      await window.agEnsureLib(['pdfjs', 'jspdf']);
       if (!mergePdfState.mergedBlob) return;
       if (typeof pdfjsLib === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) return;
       const myRun = ++mergePdfState.runId;
@@ -9887,6 +9970,7 @@
     }
 
     async function patchRdmXlsxPureXml(arrayBuffer, mode, lookup, kkm) {
+      await window.agEnsureLib('jszip');
       if (typeof JSZip === 'undefined') {
         throw new Error('Library JSZip belum siap. Periksa koneksi internet.');
       }
@@ -10010,6 +10094,7 @@
     }
 
     async function exportRdmSumatifExcel() {
+      await window.agEnsureLib('exceljs');
       const ctx = getRdmContextData();
       if (!ctx.hasSasAsli || !ctx.hasSasKatrol) {
         showToast('Nilai SAS Asli dan SAS Hasil Katrol harus sudah terisi.');
@@ -10033,6 +10118,7 @@
     }
 
     async function exportRdmSasExcel() {
+      await window.agEnsureLib('exceljs');
       const ctx = getRdmContextData();
       if (!ctx.hasSasKatrol) {
         showToast('Nilai SAS Hasil Katrol harus sudah terisi.');
@@ -12204,6 +12290,7 @@
     }
 
     async function downloadKbcRppWord() {
+      await window.agEnsureLib('jszip');
       const cfg = getKbcConfig();
       if (!cfg.refMeta || cfg.refMeta.length === 0) {
         return showToast('Unggah minimal 1 file acuan dasar KBC (PDF/ZIP/RAR) terlebih dahulu!', 'error');
