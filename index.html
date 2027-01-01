@@ -1507,7 +1507,7 @@
   <!-- Auth Wave Transition Overlay (Login <-> Register) -->
   <main id="authWaveOverlay" class="ag-auth-backdrop is-unlocked" aria-labelledby="agLoginTitle">
     <div id="agAuthCard" class="ag-auth-card">
-      <!-- Mobile Header & Compact Segmented Toggle -->
+      <!-- Mobile Header -->
       <div class="ag-auth-mobile-header">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center shrink-0 overflow-hidden">
@@ -1516,50 +1516,26 @@
           </div>
           <div class="min-w-0">
             <p data-ag-brand-name class="text-sm font-extrabold leading-tight truncate">Administrasi Guru</p>
-            <p class="text-[11px] text-white/80 leading-tight">Welcome Back</p>
+            <p class="text-[11px] text-white/80 leading-tight">Masuk dengan Akun Google</p>
           </div>
-        </div>
-        <div class="ag-auth-mobile-tabs" role="tablist" aria-label="Pilih mode autentikasi">
-          <button id="agMobTabLogin" type="button" role="tab" aria-selected="true" class="ag-auth-mobile-tab is-active">Masuk</button>
-          <button id="agMobTabRegister" type="button" role="tab" aria-selected="false" class="ag-auth-mobile-tab">Daftar</button>
         </div>
       </div>
 
-      <!-- Left Column: LOGIN FORM -->
-      <div id="agPanelLogin" class="ag-auth-form-panel ag-auth-panel-login" aria-hidden="false">
-        <div class="mb-6">
+      <!-- Left Column: GOOGLE-ONLY SIGN-IN -->
+      <div id="agPanelLogin" class="ag-auth-form-panel ag-auth-panel-login flex flex-col justify-center" aria-hidden="false">
+        <div class="mb-5">
           <h2 id="agLoginTitle" class="text-2xl font-extrabold text-[#111827] tracking-tight">Masuk Akun</h2>
+          <p class="text-xs text-[#4B5563] mt-1.5 leading-relaxed">
+            Akses dashboard menggunakan <strong>akun Google</strong> Anda agar data otomatis tersinkron aman ke Google Drive pribadi.
+          </p>
         </div>
 
-        <form id="agLoginForm" class="space-y-3.5" method="post" autocomplete="on" novalidate>
-          <div>
-            <label for="agLoginEmail" class="block text-[11px] font-bold text-[#111827] mb-1">Email atau Nama Pengguna</label>
-            <input id="agLoginEmail" name="username" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="guru@gmail.com" class="ag-auth-input" required />
+        <div class="space-y-3.5">
+          <div id="agOfflineNotice" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-[11px] font-semibold text-amber-800 leading-relaxed" role="status">
+            Koneksi internet sedang terputus. Sambungkan internet terlebih dahulu untuk masuk dengan Google dan mengambil data dari Drive.
           </div>
-          <div>
-            <label for="agLoginPassword" class="block text-[11px] font-bold text-[#111827] mb-1">Kata Sandi</label>
-            <div class="ag-auth-pw-wrap">
-              <input id="agLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" class="ag-auth-input" required />
-              <button type="button" class="ag-auth-pw-toggle" data-pw-target="agLoginPassword" aria-label="Tampilkan atau sembunyikan kata sandi">
-                <i data-lucide="eye" class="w-4 h-4"></i>
-              </button>
-            </div>
-            <p id="agLoginPwHint" class="ag-pw-hint" aria-live="polite">
-              Ketentuan: min. 6 karakter, kombinasi huruf besar, huruf kecil, angka, dan simbol.<br />
-              Contoh: <span class="font-extrabold">Guru@2026</span>
-            </p>
-          </div>
-
-          <label for="agRememberEmail" class="flex items-center gap-2 text-[11px] font-semibold text-[#374151] cursor-pointer select-none pt-0.5">
-            <input id="agRememberEmail" type="checkbox" class="w-3.5 h-3.5 rounded border-gray-300 accent-[#3B3E8C] cursor-pointer" />
-            <span>Ingat email saya di perangkat ini (tanpa password)</span>
-          </label>
 
           <div id="agLoginMsg" class="ag-auth-msg hidden" role="alert"></div>
-
-          <button id="agLoginSubmitBtn" type="submit" class="ag-auth-btn-primary">Masuk ke Dashboard</button>
-
-          <div class="ag-auth-divider">atau</div>
 
           <button id="agGoogleSignInBtn" type="button" class="ag-auth-btn-google">
             <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
@@ -1568,54 +1544,23 @@
               <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.217 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
               <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
             </svg>
-            <span>Masuk dengan Google</span>
+            <span id="agGoogleSignInLabel">Masuk dengan Google</span>
           </button>
 
-          <div class="flex items-center justify-end pt-1 text-[11px] font-semibold text-[#374151] md:hidden">
-            <button type="button" data-auth-switch="register" class="text-[#3B3E8C] font-bold hover:underline">Buat akun baru</button>
+          <div class="rounded-xl bg-[#F3F4F6]/80 border border-black/5 px-3.5 py-2.5 text-[10.5px] leading-relaxed text-[#4B5563]">
+            <p class="font-bold text-[#111827] mb-0.5">Keamanan &amp; Privasi Data</p>
+            <p>Tanpa kata sandi lokal. Token akses Google hanya disimpan sementara di RAM dan langsung dicabut saat keluar.</p>
           </div>
 
-          <p class="pt-2 text-center text-[10.5px] leading-relaxed text-[#374151]/85">
-            Administrasi Guru mengelola absensi, nilai, dan dokumen kelas langsung di Google Drive pribadi Anda.
-            <a href="https://administrasi-guru-yanuris.netlify.app/privacy.html" class="font-bold text-[#3B3E8C] underline underline-offset-2 hover:text-[#4E51AD]">Kebijakan Privasi</a>
+          <p class="pt-1 text-center text-[10.5px] leading-relaxed text-[#374151]/85">
+            Data absensi, nilai, dan dokumen kelas tersimpan langsung di Google Drive pribadi Anda.
+            <a href="./privacy.html" class="font-bold text-[#3B3E8C] underline underline-offset-2 hover:text-[#4E51AD]">Kebijakan Privasi</a>
           </p>
-        </form>
-      </div>
-
-      <!-- Right Column: REGISTER FORM -->
-      <div id="agPanelRegister" class="ag-auth-form-panel ag-auth-panel-register" aria-hidden="true" inert>
-        <div class="mb-6">
-          <h2 class="text-2xl font-extrabold text-[#111827] tracking-tight">Buat Akun Guru</h2>
         </div>
-
-        <form id="agRegisterForm" class="space-y-3.5" method="post" autocomplete="on" novalidate>
-          <div>
-            <label for="agRegEmail" class="block text-[11px] font-bold text-[#111827] mb-1">Email atau Nama Pengguna</label>
-            <input id="agRegEmail" name="username" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="guru@gmail.com" class="ag-auth-input" required />
-          </div>
-          <div>
-            <label for="agRegPassword" class="block text-[11px] font-bold text-[#111827] mb-1">Kata Sandi (min. 6 karakter)</label>
-            <div class="ag-auth-pw-wrap">
-              <input id="agRegPassword" name="password" type="password" autocomplete="new-password" placeholder="Buat kata sandi" class="ag-auth-input" required minlength="6" />
-              <button type="button" class="ag-auth-pw-toggle" data-pw-target="agRegPassword" aria-label="Tampilkan atau sembunyikan kata sandi">
-                <i data-lucide="eye" class="w-4 h-4"></i>
-              </button>
-            </div>
-            <p id="agRegPwHint" class="ag-pw-hint" aria-live="polite">
-              Ketentuan: min. 6 karakter, kombinasi huruf besar, huruf kecil, angka, dan simbol.<br />
-              Contoh: <span class="font-extrabold">Guru@2026</span>
-            </p>
-          </div>
-
-          <div id="agRegMsg" class="ag-auth-msg hidden" role="alert"></div>
-
-          <button id="agRegSubmitBtn" type="submit" class="ag-auth-btn-primary">Daftar &amp; Mulai</button>
-        </form>
       </div>
 
-      <!-- Organic Liquid SVG Wave Curtain Overlay -->
+      <!-- Organic Liquid SVG Wave Curtain Overlay (Google-Only) -->
       <div id="agWaveOverlay" class="ag-auth-wave-overlay" aria-live="polite">
-        <!-- Unified Full-Panel Wave Backdrop (Login mode: gentle 26px left wave + full right panel in ONE path) -->
         <svg class="ag-wave-edge ag-wave-edge-left" viewBox="0 0 486 600" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="agWaveGradLeft" x1="0" y1="0" x2="0.15" y2="1">
@@ -1631,25 +1576,8 @@
                       M486,0 L16,0 C2,110 28,210 12,310 C0,400 26,495 14,600 L486,600 Z" />
           </path>
         </svg>
-        <!-- Unified Full-Panel Wave Backdrop (Register mode: full left panel + gentle 26px right wave in ONE path) -->
-        <svg class="ag-wave-edge ag-wave-edge-right" viewBox="0 0 486 600" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="agWaveGradRight" x1="0" y1="0" x2="0.15" y2="1">
-              <stop offset="0%" stop-color="#3B3E8C"/>
-              <stop offset="52%" stop-color="#585BD1"/>
-              <stop offset="100%" stop-color="#7E82F7"/>
-            </linearGradient>
-          </defs>
-          <path d="M0,0 L470,0 C484,110 458,210 474,310 C486,400 460,495 472,600 L0,600 Z" fill="url(#agWaveGradRight)">
-            <animate attributeName="d" dur="6.5s" repeatCount="indefinite"
-              values="M0,0 L470,0 C484,110 458,210 474,310 C486,400 460,495 472,600 L0,600 Z;
-                      M0,0 L474,0 C460,115 486,220 468,315 C458,405 484,495 470,600 L0,600 Z;
-                      M0,0 L470,0 C484,110 458,210 474,310 C486,400 460,495 472,600 L0,600 Z" />
-          </path>
-        </svg>
 
         <div class="ag-wave-stage">
-          <!-- Copy shown when LOGIN is active (synced with Identitas Web: Logo & Nama Web) -->
           <div class="ag-wave-copy ag-wave-copy-login">
             <div class="w-20 h-20 rounded-3xl bg-white/18 border border-white/35 flex items-center justify-center mb-6 shadow-xl overflow-hidden ag-wave-illust">
               <img data-ag-brand-logo-img src="" alt="Logo Web" class="w-full h-full object-cover hidden" />
@@ -1659,26 +1587,9 @@
               Welcome Back<br />
               <span data-ag-brand-name class="text-white/95">Administrasi Guru</span>
             </h3>
-            <button type="button" data-auth-switch="register" class="ag-auth-btn-ghost mt-7">Daftar Akun</button>
-          </div>
-
-          <!-- Copy shown when REGISTER is active (invites switching back to Login) -->
-          <div class="ag-wave-copy ag-wave-copy-register">
-            <div class="w-18 h-18 w-20 h-20 rounded-3xl bg-white/18 border border-white/35 flex items-center justify-center mb-5 shadow-xl overflow-hidden ag-wave-illust">
-              <img data-ag-brand-logo-img src="" alt="Logo Web" class="w-full h-full object-cover hidden" />
-              <i data-ag-brand-logo-icon data-lucide="book-open-check" class="w-9 h-9 text-white"></i>
-            </div>
-            <h3 class="text-2xl font-extrabold tracking-tight leading-snug">Sudah punya akun?</h3>
-            <p class="text-xs font-medium text-white/85 mt-2.5 max-w-[260px] leading-relaxed">
-              Masuk kembali untuk mengakses dashboard, absensi kelas, rekap nilai, dan pengolahan rapor RDM.
+            <p class="text-xs font-medium text-white/85 mt-3 max-w-[240px] leading-relaxed">
+              Kelola absensi, rekap nilai, dan perangkat KBC langsung dari Google Drive pribadi Anda.
             </p>
-            <svg viewBox="0 0 180 72" class="w-40 h-16 my-5 opacity-90 ag-wave-illust" fill="none" aria-hidden="true">
-              <circle cx="90" cy="36" r="26" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.48)" stroke-width="1.5"/>
-              <path d="M78 37l8 8 17-18" stroke="#D9F9DF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="42" cy="48" r="5" fill="rgba(174,226,255,0.65)"/>
-              <circle cx="138" cy="24" r="6" fill="rgba(217,249,223,0.65)"/>
-            </svg>
-            <button type="button" data-auth-switch="login" class="ag-auth-btn-ghost">Masuk</button>
           </div>
         </div>
       </div>
@@ -10836,36 +10747,66 @@
       });
     };
 
+    let _agGoogleSignInBusy = false;
+    function agSetGoogleBtnBusy(busy, labelText) {
+      _agGoogleSignInBusy = !!busy;
+      const btn = document.getElementById('agGoogleSignInBtn');
+      const lbl = document.getElementById('agGoogleSignInLabel');
+      if (btn) btn.disabled = !!busy || !navigator.onLine;
+      if (lbl) lbl.textContent = labelText || (busy ? 'Menghubungkan ke Google...' : 'Masuk dengan Google');
+    }
+    function agSyncOfflineBanner() {
+      const box = document.getElementById('agOfflineNotice');
+      const btn = document.getElementById('agGoogleSignInBtn');
+      const offline = !navigator.onLine;
+      if (box) box.classList.toggle('hidden', !offline);
+      if (btn && !_agGoogleSignInBusy) btn.disabled = offline;
+    }
+    window.addEventListener('online', agSyncOfflineBanner, { passive: true });
+    window.addEventListener('offline', agSyncOfflineBanner, { passive: true });
+
     function agTriggerGoogleOAuthSignIn() {
+      if (_agGoogleSignInBusy) return;
+      if (!navigator.onLine) {
+        agSyncOfflineBanner();
+        agShowAuthMessage('agLoginMsg', 'Koneksi internet diperlukan untuk masuk dengan Google dan memuat data Drive.', 'error');
+        return;
+      }
       if (!GOOGLE_OAUTH_CLIENT_ID || !GOOGLE_OAUTH_CLIENT_ID.trim()) {
-        agShowAuthMessage(
-          'agLoginMsg',
-          'Isi GOOGLE_OAUTH_CLIENT_ID di dalam index.html (dari Google Cloud Console) untuk mengaktifkan Masuk dengan Google & sinkron Drive pribadi.',
-          'error'
-        );
+        agShowAuthMessage('agLoginMsg', 'Konfigurasi Google OAuth belum tersedia.', 'error');
         return;
       }
       if (!(window.google && google.accounts && google.accounts.oauth2)) {
-        agShowAuthMessage('agLoginMsg', 'Layanan Google belum selesai dimuat. Coba klik lagi sebentar.', 'error');
+        agShowAuthMessage('agLoginMsg', 'Layanan Google belum selesai dimuat. Pastikan koneksi stabil lalu klik kembali.', 'error');
         return;
       }
+      agSetGoogleBtnBusy(true, 'Menunggu izin akun Google...');
       if (!agGoogleTokenClient) {
         agGoogleTokenClient = google.accounts.oauth2.initTokenClient({
           client_id: GOOGLE_OAUTH_CLIENT_ID.trim(),
           scope: GOOGLE_DRIVE_SCOPE,
+          error_callback: () => {
+            agSetGoogleBtnBusy(false);
+            agShowAuthMessage('agLoginMsg', 'Jendela login Google ditutup atau diblokir browser.', 'error');
+          },
           callback: async (tokenResp) => {
             if (!tokenResp || tokenResp.error || !tokenResp.access_token) {
+              agGoogleAccessToken = '';
+              agGoogleTokenExpiresAt = 0;
+              agSetGoogleBtnBusy(false);
               agShowAuthMessage('agLoginMsg', 'Login Google dibatalkan atau ditolak.', 'error');
               return;
             }
             agGoogleAccessToken = tokenResp.access_token;
             agGoogleTokenExpiresAt = Date.now() + ((Number(tokenResp.expires_in) || 3600) * 1000);
             try {
+              agSetGoogleBtnBusy(true, 'Memuat data dari Google Drive...');
               const profile = await agDriveFetchJson('https://www.googleapis.com/oauth2/v3/userinfo', {
                 headers: agDriveHeaders()
               });
               const email = String(profile.email || '').trim().toLowerCase();
               const name = String(profile.name || email || 'Guru').trim();
+              if (!email) throw new Error('Email akun Google tidak ditemukan.');
               if (typeof state !== 'undefined' && state && state.settings && name) {
                 state.settings.teacherName = name;
               }
@@ -10873,6 +10814,7 @@
               const syncInfo = await agDriveLoadStateOnSignIn();
               agSetSession({ email, name, mode: 'google_drive', ts: Date.now() });
               if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
+              agSetGoogleBtnBusy(false);
               agCloseAuthOverlay();
               if (typeof showToast === 'function') {
                 showToast(
@@ -10883,6 +10825,10 @@
                 );
               }
             } catch (err) {
+              agGoogleAccessToken = '';
+              agGoogleTokenExpiresAt = 0;
+              agSetSession(null);
+              agSetGoogleBtnBusy(false);
               agShowAuthMessage('agLoginMsg', 'Gagal memuat Drive pribadi: ' + (err.message || err), 'error');
             }
           }
@@ -11191,8 +11137,17 @@
           });
         }
       } else {
-        if (!session) agOpenAuthOverlay('login');
-        else agCloseAuthOverlay();
+        // Strict Google-Only: clear legacy local auth keys and require valid in-memory Google token
+        try {
+          ['ag_auth_accounts_v1', 'ag_auth_remember_email_v1', 'ag_auth_session_token_v1'].forEach(k => localStorage.removeItem(k));
+        } catch (e) {}
+        if (!session || session.mode !== 'google_drive' || !agHasValidGoogleToken()) {
+          agSetSession(null);
+          agOpenAuthOverlay('login');
+          agSyncOfflineBanner();
+        } else {
+          agCloseAuthOverlay();
+        }
       }
     }
 
