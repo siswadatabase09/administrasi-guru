@@ -63,6 +63,9 @@
         },
         pdflib: () => window.PDFLib ? Promise.resolve() : loadOne('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js')
       };
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') document.getElementById('agPrivacyModal')?.classList.add('hidden');
+      }, { passive: true });
       document.addEventListener('visibilitychange', () => {
         document.documentElement.classList.toggle('ag-tab-hidden', document.hidden);
       }, { passive: true });
@@ -1104,13 +1107,13 @@
       position: absolute;
       top: 0;
       height: 100%;
-      width: calc(100% + 26px);
+      width: calc(100% + 62px);
       pointer-events: none;
       z-index: 8;
       transition: opacity 0.4s ease;
     }
     .ag-wave-edge-left {
-      left: -26px;
+      left: -62px;
       right: 0;
       opacity: 1;
       transform-origin: right center;
@@ -1146,7 +1149,7 @@
       animation: agOrbFloatB 8.5s ease-in-out infinite;
     }
     @media (min-width: 769px) {
-      .ag-auth-panel-login { padding-right: 48px !important; }
+      .ag-auth-panel-login { padding-right: 68px !important; }
       .ag-auth-panel-register { padding-left: 48px !important; }
     }
     .ag-wave-illust {
@@ -1547,33 +1550,57 @@
             <span id="agGoogleSignInLabel">Masuk dengan Google</span>
           </button>
 
-          <div class="rounded-xl bg-[#F3F4F6]/80 border border-black/5 px-3.5 py-2.5 text-[10.5px] leading-relaxed text-[#4B5563]">
-            <p class="font-bold text-[#111827] mb-0.5">Keamanan &amp; Privasi Data</p>
-            <p>Tanpa kata sandi lokal. Token akses Google hanya disimpan sementara di RAM dan langsung dicabut saat keluar.</p>
-          </div>
-
-          <p class="pt-1 text-center text-[10.5px] leading-relaxed text-[#374151]/85">
+          <p class="pt-2 text-center text-[11px] leading-relaxed text-[#374151]/85">
             Data absensi, nilai, dan dokumen kelas tersimpan langsung di Google Drive pribadi Anda.
-            <a href="./privacy.html" class="font-bold text-[#3B3E8C] underline underline-offset-2 hover:text-[#4E51AD]">Kebijakan Privasi</a>
+            <button id="agOpenPrivacyModalBtn" type="button" onclick="document.getElementById('agPrivacyModal')?.classList.remove('hidden')" class="font-bold text-[#3B3E8C] underline underline-offset-2 hover:text-[#4E51AD] cursor-pointer bg-transparent border-0 p-0">Kebijakan Privasi</button>
           </p>
         </div>
       </div>
 
       <!-- Organic Liquid SVG Wave Curtain Overlay (Google-Only) -->
       <div id="agWaveOverlay" class="ag-auth-wave-overlay" aria-live="polite">
-        <svg class="ag-wave-edge ag-wave-edge-left" viewBox="0 0 486 600" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="ag-wave-edge ag-wave-edge-left" viewBox="0 0 522 600" preserveAspectRatio="none" aria-hidden="true">
           <defs>
+            <linearGradient id="agWaveGradBack" x1="0" y1="0" x2="0.2" y2="1">
+              <stop offset="0%" stop-color="#9FA1FF" stop-opacity="0.45"/>
+              <stop offset="55%" stop-color="#AEE2FF" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#7E82F7" stop-opacity="0.42"/>
+            </linearGradient>
+            <linearGradient id="agWaveGradMid" x1="0" y1="0" x2="0.18" y2="1">
+              <stop offset="0%" stop-color="#585BD1" stop-opacity="0.62"/>
+              <stop offset="50%" stop-color="#6F73E8" stop-opacity="0.58"/>
+              <stop offset="100%" stop-color="#9FA1FF" stop-opacity="0.62"/>
+            </linearGradient>
             <linearGradient id="agWaveGradLeft" x1="0" y1="0" x2="0.15" y2="1">
               <stop offset="0%" stop-color="#3B3E8C"/>
               <stop offset="52%" stop-color="#585BD1"/>
               <stop offset="100%" stop-color="#7E82F7"/>
             </linearGradient>
           </defs>
-          <path d="M486,0 L16,0 C2,110 28,210 12,310 C0,400 26,495 14,600 L486,600 Z" fill="url(#agWaveGradLeft)">
-            <animate attributeName="d" dur="6.5s" repeatCount="indefinite"
-              values="M486,0 L16,0 C2,110 28,210 12,310 C0,400 26,495 14,600 L486,600 Z;
-                      M486,0 L12,0 C26,115 0,220 18,315 C28,405 2,495 16,600 L486,600 Z;
-                      M486,0 L16,0 C2,110 28,210 12,310 C0,400 26,495 14,600 L486,600 Z" />
+          <!-- Layer 1: deep trailing liquid swell -->
+          <path d="M522,0 L34,0 C68,125 0,245 48,365 C82,455 12,530 38,600 L522,600 Z" fill="url(#agWaveGradBack)">
+            <animate attributeName="d" dur="7.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1"
+              keySplines="0.45 0 0.55 1; 0.45 0 0.55 1; 0.45 0 0.55 1"
+              values="M522,0 L34,0 C68,125 0,245 48,365 C82,455 12,530 38,600 L522,600 Z;
+                      M522,0 L10,0 C4,140 76,255 24,385 C-6,470 72,535 20,600 L522,600 Z;
+                      M522,0 L56,0 C12,110 74,230 14,350 C-8,440 66,520 48,600 L522,600 Z;
+                      M522,0 L34,0 C68,125 0,245 48,365 C82,455 12,530 38,600 L522,600 Z" />
+          </path>
+          <!-- Layer 2: counter-phase mid wave -->
+          <path d="M522,0 L46,0 C10,130 78,240 28,360 C-2,455 68,530 42,600 L522,600 Z" fill="url(#agWaveGradMid)">
+            <animate attributeName="d" dur="5.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1"
+              keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+              values="M522,0 L46,0 C10,130 78,240 28,360 C-2,455 68,530 42,600 L522,600 Z;
+                      M522,0 L26,0 C76,120 4,260 62,380 C88,465 14,535 54,600 L522,600 Z;
+                      M522,0 L46,0 C10,130 78,240 28,360 C-2,455 68,530 42,600 L522,600 Z" />
+          </path>
+          <!-- Layer 3: bold primary foreground wave -->
+          <path d="M522,0 L56,0 C14,120 82,225 42,340 C8,435 76,515 48,600 L522,600 Z" fill="url(#agWaveGradLeft)">
+            <animate attributeName="d" dur="4.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1"
+              keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"
+              values="M522,0 L56,0 C14,120 82,225 42,340 C8,435 76,515 48,600 L522,600 Z;
+                      M522,0 L38,0 C82,115 12,235 66,355 C90,445 14,520 60,600 L522,600 Z;
+                      M522,0 L56,0 C14,120 82,225 42,340 C8,435 76,515 48,600 L522,600 Z" />
           </path>
         </svg>
 
@@ -1595,52 +1622,55 @@
       </div>
     </div>
 
-    <section class="ag-public-info" aria-label="Informasi Aplikasi Administrasi Guru">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[#3B3E8C]/10">
-        <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#111827]">Administrasi Guru — Sistem Terpadu Pembelajaran &amp; Nilai</h1>
-          <p class="text-xs text-[#374151] mt-1 leading-relaxed">
-            Aplikasi web untuk membantu guru mengelola administrasi kelas secara rapi, cepat, dan aman tanpa server perantara.
-            Seluruh data pembelajaran tersimpan langsung di Google Drive pribadi masing-masing pengguna.
+    <!-- Modal Kebijakan Privasi (hanya tampil saat klik Kebijakan Privasi) -->
+    <div id="agPrivacyModal" class="hidden fixed inset-0 z-[10000] bg-black/45 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="agPrivacyModalTitle" onclick="if(event.target===this)this.classList.add('hidden')">
+      <div class="w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-[24px] bg-white p-5 sm:p-6 shadow-2xl border border-white/80">
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-[#3B3E8C]/10">
+          <div>
+            <h2 id="agPrivacyModalTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-[#111827]">Administrasi Guru — Sistem Terpadu Pembelajaran &amp; Nilai</h2>
+            <p class="text-xs text-[#374151] mt-1 leading-relaxed">
+              Aplikasi web untuk membantu guru mengelola administrasi kelas secara rapi, cepat, dan aman tanpa server perantara.
+              Seluruh data pembelajaran tersimpan langsung di Google Drive pribadi masing-masing pengguna.
+            </p>
+          </div>
+          <button type="button" onclick="document.getElementById('agPrivacyModal')?.classList.add('hidden')" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#F3F4F6] hover:bg-[#E5E7EB] text-[#111827] text-xs font-bold cursor-pointer">
+            Tutup
+          </button>
+        </div>
+
+        <div class="ag-public-grid mt-4">
+          <div class="ag-public-feature">
+            <p class="text-xs font-extrabold text-[#3B3E8C]">Absensi Harian</p>
+            <p class="text-[11px] text-[#374151] mt-1 leading-snug">Catat kehadiran siswa per kelas dan lihat rekap persentase otomatis.</p>
+          </div>
+          <div class="ag-public-feature">
+            <p class="text-xs font-extrabold text-[#3B3E8C]">Nilai &amp; Rapor</p>
+            <p class="text-[11px] text-[#374151] mt-1 leading-snug">Kelola nilai formatif, sumatif, dan olah rapor secara terstruktur.</p>
+          </div>
+          <div class="ag-public-feature">
+            <p class="text-xs font-extrabold text-[#3B3E8C]">Jurnal &amp; Perangkat</p>
+            <p class="text-[11px] text-[#374151] mt-1 leading-snug">Simpan jurnal mengajar, jadwal, dan catatan kelas dalam satu tempat.</p>
+          </div>
+          <div class="ag-public-feature">
+            <p class="text-xs font-extrabold text-[#3B3E8C]">Google Drive Pribadi</p>
+            <p class="text-[11px] text-[#374151] mt-1 leading-snug">Data dicadangkan otomatis di folder khusus milik Anda sendiri.</p>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-[#3B3E8C]/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-[#374151] leading-relaxed">
+          <p>
+            <strong class="text-[#111827]">Transparansi Data Google:</strong>
+            Administrasi Guru hanya meminta izin <code>drive.file</code> untuk membuat dan membaca file datanya sendiri
+            (<code>administrasi_guru_data.json</code>), serta mematuhi kebijakan <em>Google API Services User Data Policy</em> (Limited Use).
+            Data tidak pernah dijual atau dibagikan kepada pihak ketiga.
           </p>
-        </div>
-        <a href="https://administrasi-guru-yanuris.netlify.app/privacy.html" class="inline-flex items-center justify-center shrink-0 px-3.5 py-2 rounded-xl bg-[#3B3E8C] text-white text-xs font-bold hover:bg-[#4E51AD] transition-colors">
-          Kebijakan Privasi
-        </a>
-      </div>
-
-      <div class="ag-public-grid">
-        <div class="ag-public-feature">
-          <p class="text-xs font-extrabold text-[#3B3E8C]">Absensi Harian</p>
-          <p class="text-[11px] text-[#374151] mt-1 leading-snug">Catat kehadiran siswa per kelas dan lihat rekap persentase otomatis.</p>
-        </div>
-        <div class="ag-public-feature">
-          <p class="text-xs font-extrabold text-[#3B3E8C]">Nilai &amp; Rapor</p>
-          <p class="text-[11px] text-[#374151] mt-1 leading-snug">Kelola nilai formatif, sumatif, dan olah rapor secara terstruktur.</p>
-        </div>
-        <div class="ag-public-feature">
-          <p class="text-xs font-extrabold text-[#3B3E8C]">Jurnal &amp; Perangkat</p>
-          <p class="text-[11px] text-[#374151] mt-1 leading-snug">Simpan jurnal mengajar, jadwal, dan catatan kelas dalam satu tempat.</p>
-        </div>
-        <div class="ag-public-feature">
-          <p class="text-xs font-extrabold text-[#3B3E8C]">Google Drive Pribadi</p>
-          <p class="text-[11px] text-[#374151] mt-1 leading-snug">Data dicadangkan otomatis di folder khusus milik Anda sendiri.</p>
+          <div class="flex flex-wrap items-center gap-3 shrink-0 font-bold">
+            <a href="./privacy.html" target="_blank" rel="noopener" class="text-[#3B3E8C] hover:underline">Buka Halaman Lengkap</a>
+            <a href="mailto:siswadatabase09@gmail.com" class="text-[#374151] hover:text-[#111827] hover:underline">siswadatabase09@gmail.com</a>
+          </div>
         </div>
       </div>
-
-      <div class="mt-4 pt-3 border-t border-[#3B3E8C]/10 flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-[11px] text-[#374151] leading-relaxed">
-        <p>
-          <strong class="text-[#111827]">Transparansi Data Google:</strong>
-          Administrasi Guru hanya meminta izin <code>drive.file</code> untuk membuat dan membaca file datanya sendiri
-          (<code>administrasi_guru_data.json</code>), serta mematuhi kebijakan <em>Google API Services User Data Policy</em> (Limited Use).
-          Data tidak pernah dijual atau dibagikan kepada pihak ketiga.
-        </p>
-        <div class="flex flex-wrap items-center gap-3 shrink-0 font-bold">
-          <a href="https://administrasi-guru-yanuris.netlify.app/privacy.html" class="text-[#3B3E8C] hover:underline">Kebijakan Privasi &amp; Ketentuan</a>
-          <a href="mailto:siswadatabase09@gmail.com" class="text-[#374151] hover:text-[#111827] hover:underline">siswadatabase09@gmail.com</a>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <!-- Initial Skeleton Shimmer Overlay -->
@@ -4131,7 +4161,12 @@
     const LS_API_TOKEN_KEY = 'ADMIN_GURU_API_TOKEN';
 
     function getExternalApiUrl() {
-      return String(localStorage.getItem(LS_API_URL_KEY) || DEFAULT_GAS_API_URL || '').trim();
+      const raw = String(localStorage.getItem(LS_API_URL_KEY) || DEFAULT_GAS_API_URL || '').trim();
+      if (raw && !/^https:\/\/script\.google\.com\//i.test(raw)) {
+        try { localStorage.removeItem(LS_API_URL_KEY); } catch (_) {}
+        return '';
+      }
+      return raw;
     }
     function getExternalApiToken() {
       return String(localStorage.getItem(LS_API_TOKEN_KEY) || DEFAULT_GAS_API_TOKEN || '').trim();
@@ -4142,6 +4177,9 @@
     async function callExternalGasApi(fnName, args) {
       const apiUrl = getExternalApiUrl();
       if (!apiUrl) throw new Error('URL API Google Apps Script belum diatur di Pengaturan.');
+      if (!/^https:\/\/script\.google\.com\//i.test(apiUrl)) {
+        throw new Error('URL API tidak diizinkan. Hanya domain https://script.google.com/ yang diperbolehkan.');
+      }
       const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       const timeoutId = controller ? setTimeout(() => controller.abort(), 25000) : null;
       let res;
@@ -5198,21 +5236,21 @@
 
       const tasksList = document.getElementById('savedTasksList');
       if (tasks.length === 0) {
-        tasksList.innerHTML = `<div class="text-xs text-[#111827] italic">Belum ada tugas tersimpan untuk ${mapel} (${kelas}).</div>`;
+        tasksList.innerHTML = `<div class="text-xs text-[#111827] italic">Belum ada tugas tersimpan untuk ${escapeHtml(mapel)} (${escapeHtml(kelas)}).</div>`;
       } else {
         tasksList.innerHTML = tasks.map(t => `
           <div class="bg-white/90 p-2.5 rounded-xl border border-black/6 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-              <input type="checkbox" ${checkedTaskIds.has(t.id) ? 'checked' : ''} onchange="toggleTaskCheck('${t.id}', this.checked)" class="rounded border-black/25 flex-shrink-0" />
+              <input type="checkbox" ${checkedTaskIds.has(t.id) ? 'checked' : ''} onchange="toggleTaskCheck('${escapeHtml(agSafeId(t.id))}', this.checked)" class="rounded border-black/25 flex-shrink-0" />
               <div class="min-w-0">
                 <div class="text-xs font-extrabold text-[#111827] truncate">${escapeHtml(t.materiTugas || 'Tugas Tanpa Judul')}</div>
                 <div class="text-[11px] text-[#111827] truncate">${escapeHtml(t.fileName)}</div>
               </div>
             </div>
             <div class="flex items-center gap-1 flex-shrink-0">
-              <button type="button" onclick="previewSavedTask('${t.id}')" class="px-2 py-1 rounded-lg bg-[#3B3E8C]/10 text-[#111827] text-[11px] font-bold">Lihat</button>
-              <button type="button" onclick="downloadSavedTask('${t.id}')" class="px-2 py-1 rounded-lg bg-[#9FA1FF]/25 text-[#111827] text-[11px] font-bold">Unduh</button>
-              <button type="button" onclick="deleteSavedTask('${t.id}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">Hapus</button>
+              <button type="button" onclick="previewSavedTask('${escapeHtml(agSafeId(t.id))}')" class="px-2 py-1 rounded-lg bg-[#3B3E8C]/10 text-[#111827] text-[11px] font-bold">Lihat</button>
+              <button type="button" onclick="downloadSavedTask('${escapeHtml(agSafeId(t.id))}')" class="px-2 py-1 rounded-lg bg-[#9FA1FF]/25 text-[#111827] text-[11px] font-bold">Unduh</button>
+              <button type="button" onclick="deleteSavedTask('${escapeHtml(agSafeId(t.id))}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">Hapus</button>
             </div>
           </div>
         `).join('');
@@ -5307,7 +5345,7 @@
         const isIncomplete = r.rataSumatif === '';
         const rowBaseBg = isIncomplete ? 'bg-[#ffe4e6]' : (idx % 2 === 0 ? 'bg-white/90' : 'bg-[#F8FAFF]');
         const stickyBg = isIncomplete ? 'bg-[#ffe4e6]' : (idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FAFF]');
-        const safeKey = escapeHtml(r.key).replace(/'/g, "\\'");
+        const safeKey = escapeHtml(String(r.key || '').replace(/[\r\n]/g, '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
 
         let sumatifCells = '';
         for (const colNum of visibleSumatifCols) {
@@ -6024,23 +6062,43 @@
       }
     }
 
+    function agSafeUrl(raw, allowData = false) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (allowData) {
+        if (/^data:(image\/(png|jpeg|jpg|gif|webp|bmp)|application\/pdf);base64,/i.test(s)) return s;
+        if (/^blob:/i.test(s)) return s;
+      }
+      try {
+        const u = new URL(s, window.location.origin);
+        if (u.protocol === 'https:') return u.href;
+      } catch (_) {}
+      return '';
+    }
+
+    function agSafeId(raw) {
+      return String(raw || '').replace(/[^A-Za-z0-9_.:-]/g, '');
+    }
+
     function previewDataUrl(title, fileName, mimeType, dataUrl, driveUrl = '') {
       const lowerName = String(fileName || '').toLowerCase();
       const safeTitle = escapeHtml(title || fileName || 'Pratinjau');
       const safeName = escapeHtml(fileName || 'dokumen');
       const footerBtns = [];
-      if (dataUrl) {
-        footerBtns.push(`<a href="${dataUrl}" download="${safeName}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#9FA1FF] hover:bg-[#B5BAFF] text-white text-xs font-bold">Unduh File</a>`);
+      const safeDataUrl = agSafeUrl(dataUrl, true);
+      const safeDriveUrl = agSafeUrl(driveUrl, false);
+      if (safeDataUrl) {
+        footerBtns.push(`<a href="${escapeHtml(safeDataUrl)}" download="${safeName}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#9FA1FF] hover:bg-[#B5BAFF] text-white text-xs font-bold">Unduh File</a>`);
       }
-      if (driveUrl) {
-        footerBtns.push(`<a href="${driveUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#3B3E8C] hover:bg-[#9FA1FF] text-white text-xs font-bold">Buka di Google Drive</a>`);
+      if (safeDriveUrl) {
+        footerBtns.push(`<a href="${escapeHtml(safeDriveUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#3B3E8C] hover:bg-[#9FA1FF] text-white text-xs font-bold">Buka di Google Drive</a>`);
       }
       footerBtns.push(`<button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-[#AEE2FF] text-[#111827] text-xs font-bold">Tutup</button>`);
       const footerHtml = footerBtns.join('');
 
       // 1) Gambar lokal
-      if (dataUrl && (String(mimeType || '').startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp)$/i.test(lowerName))) {
-        openModal(title, `<div class="flex justify-center"><img src="${dataUrl}" alt="${safeName}" class="max-h-[70vh] w-auto rounded-2xl border border-black/10 bg-white" /></div>`, footerHtml);
+      if (safeDataUrl && (String(mimeType || '').startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp)$/i.test(lowerName))) {
+        openModal(title, `<div class="flex justify-center"><img src="${escapeHtml(safeDataUrl)}" alt="${safeName}" class="max-h-[70vh] w-auto rounded-2xl border border-black/10 bg-white" /></div>`, footerHtml);
         return;
       }
 
@@ -6085,17 +6143,19 @@
       }
 
       // 5) File tersimpan di Google Drive -> sematkan Drive /preview iframe (bisa PDF, Word, Excel, PPT, Gambar!)
-      if (driveUrl) {
-        const previewUrl = getDrivePreviewUrl(driveUrl);
-        openModal(
-          title,
-          `<div class="space-y-2">
-            <iframe src="${previewUrl}" class="w-full h-[68vh] rounded-2xl border border-black/10 bg-white" allow="autoplay"></iframe>
+      if (safeDriveUrl) {
+        const previewUrl = agSafeUrl(getDrivePreviewUrl(safeDriveUrl), false);
+        if (previewUrl) {
+          openModal(
+            title,
+            `<div class="space-y-2">
+              <iframe src="${escapeHtml(previewUrl)}" class="w-full h-[68vh] rounded-2xl border border-black/10 bg-white" allow="autoplay" referrerpolicy="no-referrer"></iframe>
             <p class="text-[11px] text-[#111827] text-center">Jika pratinjau tidak muncul karena kebijakan privasi browser/akun Google, klik <strong>Buka di Google Drive</strong> di bawah.</p>
           </div>`,
-          footerHtml
-        );
-        return;
+            footerHtml
+          );
+          return;
+        }
       }
 
       // 6) Fallback untuk format biner lokal lain (misal .docx / .pptx belum di Drive)
@@ -6211,7 +6271,7 @@
       const subj = state.subjects.find(s => s.name === mapel);
       const availClasses = subj && Array.isArray(subj.classes) && subj.classes.length ? subj.classes : ALL_CLASSES;
       const prevKelas = kelasSel.value || 'ALL';
-      kelasSel.innerHTML = `<option value="ALL">Semua Kelas (${availClasses.join(', ')})</option>` +
+      kelasSel.innerHTML = `<option value="ALL">Semua Kelas (${availClasses.map(c => escapeHtml(c)).join(', ')})</option>` +
         availClasses.map(c => `<option value="${escapeHtml(c)}">Kelas ${escapeHtml(c)}</option>`).join('');
       kelasSel.value = (prevKelas === 'ALL' || availClasses.includes(prevKelas)) ? prevKelas : 'ALL';
 
@@ -6266,7 +6326,7 @@
         tbody.innerHTML = '<tr><td colspan="10" class="px-4 py-8 text-center text-[#111827]">Belum ada data siswa.</td></tr>';
       } else {
         tbody.innerHTML = rows.map((r, idx) => {
-          const safeKey = escapeHtml(r.key).replace(/'/g, "\\'");
+          const safeKey = escapeHtml(String(r.key || '').replace(/[\r\n]/g, '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
           const isSasAsliLow = r.sasAsli !== '' && r.sasAsli < r.kkm;
           const isSasLow = r.nilaiSas !== '' && r.nilaiSas < r.kkm;
           const isAkhirLow = r.nilaiAkhir !== '' && r.nilaiAkhir < r.kkm;
@@ -7118,7 +7178,9 @@
         a.remove();
         showToast(`Mengunduh ${outName}...`);
       } else if (item.driveUrl) {
-        window.open(item.driveUrl, '_blank', 'noopener');
+        const u = agSafeUrl(item.driveUrl, false);
+        if (u) window.open(u, '_blank', 'noopener,noreferrer');
+        else showToast('Tautan Google Drive tidak valid.');
       } else {
         showToast('Data file PDF tidak tersedia.');
       }
@@ -7325,7 +7387,7 @@
       tbody.innerHTML = students.map((st, idx) => {
         const key = `${mapel}|${kelas}|${st.nis}`;
         const r = store.resultsByKey[key];
-        const safeKey = escapeHtml(key).replace(/'/g, "\\'");
+        const safeKey = escapeHtml(String(key || '').replace(/[\r\n]/g, '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
         return `<tr class="hover:bg-[#AEE2FF]/35 transition-colors">
           <td class="fz-cell fz-no px-2 py-2 text-center tabular-nums">${idx + 1}</td>
           <td class="fz-cell fz-nis px-2 py-2 font-mono whitespace-nowrap tabular-nums">${escapeHtml(st.nis)}</td>
@@ -7496,9 +7558,9 @@
             <p class="text-[11px] text-[#111827] leading-relaxed">${escapeHtml(d.ringkasan)}</p>
           </div>
           <div class="flex items-center gap-2 pt-2 border-t border-black/6">
-            <button type="button" onclick="previewAdminDoc('${d.id}')" class="flex-1 py-1.5 rounded-xl bg-[#3B3E8C] hover:bg-[#9FA1FF] text-white text-xs font-bold">Preview</button>
-            <button type="button" onclick="downloadAdminDoc('${d.id}')" class="flex-1 py-1.5 rounded-xl bg-[#9FA1FF] hover:bg-[#B5BAFF] text-white text-xs font-bold">Unduh</button>
-            <button type="button" onclick="deleteAdminDoc('${d.id}')" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">Hapus</button>
+            <button type="button" onclick="previewAdminDoc('${escapeHtml(agSafeId(d.id))}')" class="flex-1 py-1.5 rounded-xl bg-[#3B3E8C] hover:bg-[#9FA1FF] text-white text-xs font-bold">Preview</button>
+            <button type="button" onclick="downloadAdminDoc('${escapeHtml(agSafeId(d.id))}')" class="flex-1 py-1.5 rounded-xl bg-[#9FA1FF] hover:bg-[#B5BAFF] text-white text-xs font-bold">Unduh</button>
+            <button type="button" onclick="deleteAdminDoc('${escapeHtml(agSafeId(d.id))}')" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">Hapus</button>
           </div>
         </div>
       `).join('');
@@ -7540,7 +7602,7 @@
       const d = state.adminDocs.find(x => x.id === id);
       if (!d) return;
       if (d.dataUrl) triggerDownload(d.dataUrl, d.namaFile);
-      else if (d.driveUrl) window.open(d.driveUrl, '_blank', 'noopener');
+      else if (d.driveUrl) { const u = agSafeUrl(d.driveUrl, false); if (u) window.open(u, '_blank', 'noopener,noreferrer'); else showToast('Tautan Google Drive tidak valid.'); }
       else showToast('File ini belum memiliki tautan Google Drive atau data unduhan.');
     }
 
@@ -10427,7 +10489,6 @@
     // ============================================================
     // AUTH WAVE TRANSITION (Local Login <-> Register Gate)
     // ============================================================
-    const AG_AUTH_ACCOUNTS_KEY = 'ag_auth_accounts_v1';
     const AG_AUTH_SESSION_KEY = 'ag_auth_session_v1';
     const AG_AUTH_TOKEN_KEY = 'ag_auth_session_token_v1';
 
@@ -10453,37 +10514,6 @@
     }
     let agAuthSweepTimer = null;
     let agAuthFocusTimer = null;
-
-    async function agHashSecret(text) {
-      const val = String(text || '');
-      try {
-        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode('ag_v1::' + val));
-          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-      } catch (_) {}
-      // Lightweight fallback for restricted file:// environments
-      let h = 2166136261;
-      for (let i = 0; i < val.length; i++) {
-        h ^= val.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return 'fb_' + (h >>> 0).toString(16);
-    }
-
-    function agLoadAccounts() {
-      try {
-        const raw = localStorage.getItem(AG_AUTH_ACCOUNTS_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function agSaveAccounts(list) {
-      try { localStorage.setItem(AG_AUTH_ACCOUNTS_KEY, JSON.stringify(list)); } catch (_) {}
-    }
 
     function agGetSession() {
       try {
@@ -10608,6 +10638,7 @@
     let agUserDriveDbFileId = null;
     let agDriveAutoSaveTimer = null;
     let agDriveSyncBusy = false;
+    let agDriveHasUnsyncedChanges = false;
 
     function agHasValidGoogleToken() {
       return !!(agGoogleAccessToken && Date.now() < agGoogleTokenExpiresAt - 30000);
@@ -10622,6 +10653,11 @@
       if (res.status === 401) {
         agGoogleAccessToken = null;
         agGoogleTokenExpiresAt = 0;
+        if (typeof agSetSession === 'function') agSetSession(null);
+        if (typeof agOpenAuthOverlay === 'function') agOpenAuthOverlay('login');
+        if (typeof agShowAuthMessage === 'function') {
+          agShowAuthMessage('agLoginMsg', 'Sesi Google berakhir. Silakan masuk kembali agar perubahan tersimpan ke Drive.', 'error');
+        }
         throw new Error('Sesi Google Drive berakhir. Silakan Masuk dengan Google kembali.');
       }
       if (!res.ok) {
@@ -10634,7 +10670,8 @@
     async function agDriveFindOrCreateFolder(folderName, parentId) {
       const safeName = String(folderName || GOOGLE_DRIVE_FOLDER_NAME).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
       let q = `name = '${safeName}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
-      if (parentId) q += ` and '${parentId}' in parents`;
+      const safeParentId = parentId ? String(parentId).replace(/[^A-Za-z0-9_-]/g, '') : '';
+      if (safeParentId) q += ` and '${safeParentId}' in parents`;
       const data = await agDriveFetchJson(
         'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(q) + '&fields=files(id,name)&pageSize=5',
         { headers: agDriveHeaders() }
@@ -10686,6 +10723,7 @@
           body: multipartBody
         });
         if (saved && saved.id) agUserDriveDbFileId = saved.id;
+        agDriveHasUnsyncedChanges = false;
         return true;
       } catch (err) {
         console.warn('[AG Drive Auto-Save]', err);
@@ -10697,16 +10735,42 @@
 
     function agScheduleDriveAutoSave() {
       if (!agHasValidGoogleToken()) return;
+      agDriveHasUnsyncedChanges = true;
       clearTimeout(agDriveAutoSaveTimer);
       agDriveAutoSaveTimer = setTimeout(() => { agDriveSaveStateNow(); }, 1800);
+    }
+
+    function agResetLocalStateToDefault() {
+      try { localStorage.removeItem(STORAGE_KEY); if (typeof LS_API_TOKEN_KEY !== 'undefined') localStorage.removeItem(LS_API_TOKEN_KEY); } catch (_) {}
+      if (typeof getDefaultState === 'function') {
+        state = getDefaultState();
+      }
+      if (typeof checkedNisSet !== 'undefined' && checkedNisSet && typeof checkedNisSet.clear === 'function') checkedNisSet.clear();
+      if (typeof checkedTaskIds !== 'undefined' && checkedTaskIds && typeof checkedTaskIds.clear === 'function') checkedTaskIds.clear();
+      if (typeof pendingTaskFile !== 'undefined') pendingTaskFile = null;
+      agDriveHasUnsyncedChanges = false;
+      if (typeof applyWebBrand === 'function') {
+        try { applyWebBrand(); } catch (_) {}
+      }
+      if (typeof syncSidebarProfileCard === 'function') {
+        try { syncSidebarProfileCard(); } catch (_) {}
+      }
+      if (typeof renderAll === 'function') {
+        try { renderAll(); } catch (_) {}
+      }
+      if (typeof renderDashboard === 'function') {
+        try { renderDashboard(); } catch (_) {}
+      }
     }
 
     async function agDriveLoadStateOnSignIn() {
       agUserDriveFolderId = await agDriveFindOrCreateFolder(GOOGLE_DRIVE_FOLDER_NAME);
       const dbFile = await agDriveFindDbFile(agUserDriveFolderId);
       if (!dbFile) {
-        // Akun baru: buat file database pertama di Drive pribadi guru
+        // Akun baru: mulai dari state bersih agar tidak menyalin data sisa akun lain di browser
+        agResetLocalStateToDefault();
         await agDriveSaveStateNow();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
         return { restored: false, created: true };
       }
       agUserDriveDbFileId = dbFile.id;
@@ -10717,7 +10781,24 @@
       if (!res.ok) throw new Error('Gagal membaca file data dari Google Drive pribadi.');
       const remote = await res.json();
       if (remote && typeof remote === 'object') {
-        state = { ...state, ...remote };
+        const baseState = typeof getDefaultState === 'function' ? getDefaultState() : {};
+        const merged = { ...baseState };
+        Object.keys(baseState).forEach((k) => {
+          if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+          if (!Object.prototype.hasOwnProperty.call(remote, k)) return;
+          const val = remote[k];
+          if (val === undefined || val === null) return;
+          const baseVal = baseState[k];
+          if (Array.isArray(baseVal)) {
+            if (Array.isArray(val)) merged[k] = val;
+          } else if (typeof baseVal === 'object' && baseVal !== null) {
+            if (typeof val === 'object' && !Array.isArray(val)) merged[k] = val;
+          } else {
+            merged[k] = val;
+          }
+        });
+        state = merged;
+        agDriveHasUnsyncedChanges = false;
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
         if (typeof applyWebBrand === 'function') applyWebBrand();
         if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
@@ -10834,14 +10915,12 @@
           }
         });
       }
-      agGoogleTokenClient.requestAccessToken({ prompt: '' });
+      agGoogleTokenClient.requestAccessToken({ prompt: 'select_account' });
     }
 
-    // Revoke token on lock/logout
+    // Clear in-memory token on logout WITHOUT revoking app consent grant,
+    // so returning users don't get asked to re-check Google Drive permission every login.
     function agRevokeGoogleSession() {
-      if (agGoogleAccessToken && window.google && google.accounts && google.accounts.oauth2) {
-        try { google.accounts.oauth2.revoke(agGoogleAccessToken, () => {}); } catch (_) {}
-      }
       agGoogleAccessToken = null;
       agGoogleTokenExpiresAt = 0;
       agUserDriveFolderId = null;
@@ -10927,191 +11006,26 @@
       }
 
       if (lockBtn) {
-        lockBtn.addEventListener('click', () => {
+        lockBtn.addEventListener('click', async () => {
+          if (agDriveHasUnsyncedChanges) {
+            if (navigator.onLine && agHasValidGoogleToken()) {
+              clearTimeout(agDriveAutoSaveTimer);
+              await agDriveSaveStateNow();
+            }
+            if (agDriveHasUnsyncedChanges) {
+              const proceed = confirm(
+                'Masih ada perubahan yang belum tersimpan ke Google Drive.\n' +
+                'Jika Anda keluar sekarang, perubahan terakhir di browser ini akan terhapus.\n\n' +
+                'Tetap keluar?'
+              );
+              if (!proceed) return;
+            }
+          }
           agRevokeGoogleSession();
           agSetSession(null);
           agSetSessionToken('');
+          agResetLocalStateToDefault();
           agOpenAuthOverlay('login');
-        });
-      }
-
-      // Register form submission
-      const regForm = document.getElementById('agRegisterForm');
-      if (regForm) {
-        regForm.addEventListener('submit', async e => {
-          e.preventDefault();
-          const email = (document.getElementById('agRegEmail').value || '').trim().toLowerCase();
-          const pw = document.getElementById('agRegPassword').value || '';
-          const regNameEl = document.getElementById('agRegName');
-          const regSchoolEl = document.getElementById('agRegSchool');
-          const fallbackName = email.includes('@')
-            ? email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).trim()
-            : 'Guru';
-          const name = (regNameEl ? regNameEl.value : '').trim() || fallbackName || 'Guru';
-          const school = (regSchoolEl ? regSchoolEl.value : '').trim() || ((typeof state !== 'undefined' && state && state.settings && state.settings.schoolName) || '');
-
-          const emailRe = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}$/i;
-          if (/^[=+\-@]/.test(name) || /<|>|--|'/.test(name)) return agShowAuthMessage('agRegMsg', 'Nama mengandung karakter yang tidak diizinkan.', 'error');
-          if (!emailRe.test(email)) return agShowAuthMessage('agRegMsg', 'Format email tidak valid (contoh: nama@gmail.com).', 'error');
-          const blockedWeak = ['guru@2026', 'guru2026', 'password', 'password123', 'admin123', 'admin@123', '12345678', 'qwerty123'];
-          if (blockedWeak.includes(pw.trim().toLowerCase())) return agShowAuthMessage('agRegMsg', 'Jangan gunakan contoh sandi atau kata sandi yang terlalu umum.', 'error');
-          if (pw.length < 6 || !/[A-Z]/.test(pw) || !/[a-z]/.test(pw) || !/[0-9]/.test(pw) || !/[^A-Za-z0-9]/.test(pw)) {
-            return agShowAuthMessage('agRegMsg', 'Kata sandi wajib kombinasi huruf besar, huruf kecil, angka, dan simbol (min. 6 karakter).', 'error');
-          }
-
-          const regBtn = document.getElementById('agRegSubmitBtn');
-          if (typeof hasExternalApi === 'function' && hasExternalApi()) {
-            try {
-              if (regBtn) { regBtn.disabled = true; regBtn.textContent = 'Mendaftarkan ke server...'; }
-              const res = await callExternalGasApi('authRegister', [name, school, email, pw]);
-              if (!res || !res.ok) {
-                return agShowAuthMessage('agRegMsg', (res && res.error) || 'Gagal mendaftar di server.', 'error');
-              }
-              agSetSessionToken(res.sessionToken || '');
-              agSetSession({ ...(res.user || { email, name, school }), mode: 'server', ts: Date.now() });
-              if (typeof state !== 'undefined' && state && state.settings) {
-                state.settings.teacherName = name;
-                if (school) state.settings.schoolName = school;
-                if (typeof saveState === 'function') saveState();
-              }
-              if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
-              agShowAuthMessage('agRegMsg', 'Akun terdaftar di server Google Sheets. Membuka dashboard...', 'success');
-              setTimeout(async () => {
-                agCloseAuthOverlay();
-                if (typeof window.hydrateFromGas === 'function') {
-                  try { await window.hydrateFromGas(); } catch (_) {}
-                }
-                if (typeof showToast === 'function') showToast('Selamat datang, ' + name + '!', 'success');
-              }, 420);
-              return;
-            } catch (err) {
-              return agShowAuthMessage('agRegMsg', 'Gagal menghubungi server: ' + (err.message || err), 'error');
-            } finally {
-              if (regBtn) { regBtn.disabled = false; regBtn.textContent = 'Daftar & Mulai'; }
-            }
-          }
-
-          // Fallback mode lokal bila API GAS belum dihubungkan
-          const accounts = agLoadAccounts();
-          if (accounts.some(a => a.email === email)) {
-            return agShowAuthMessage('agRegMsg', 'Akun tersebut sudah terdaftar. Silakan pindah ke Masuk.', 'error');
-          }
-          const hash = await agHashSecret(pw);
-          accounts.push({ name, school, email, hash, createdAt: new Date().toISOString() });
-          agSaveAccounts(accounts);
-          if (typeof state !== 'undefined' && state && state.settings) {
-            state.settings.teacherName = name;
-            if (school) state.settings.schoolName = school;
-            if (typeof saveState === 'function') saveState();
-          }
-          if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
-          agSetSession({ email, name, school, mode: 'local', ts: Date.now() });
-          agShowAuthMessage('agRegMsg', 'Akun lokal dibuat. Membuka dashboard...', 'success');
-          setTimeout(() => {
-            agCloseAuthOverlay();
-            if (typeof showToast === 'function') showToast('Selamat datang, ' + name + '!', 'success');
-          }, 420);
-        });
-      }
-
-      // Remember email ONLY (never store password in localStorage or code)
-      const AG_REMEMBER_EMAIL_KEY = 'ag_remember_email_v1';
-      function agApplyRememberedEmail() {
-        try {
-          const emailInput = document.getElementById('agLoginEmail');
-          const chk = document.getElementById('agRememberEmail');
-          const saved = (localStorage.getItem(AG_REMEMBER_EMAIL_KEY) || '').trim().toLowerCase();
-          if (saved && emailInput && !emailInput.value) {
-            emailInput.value = saved;
-            if (chk) chk.checked = true;
-          }
-        } catch (_) {}
-      }
-      function agSaveRememberedEmail(email) {
-        try {
-          const chk = document.getElementById('agRememberEmail');
-          if (chk && chk.checked && email) {
-            localStorage.setItem(AG_REMEMBER_EMAIL_KEY, String(email).trim().toLowerCase());
-          } else {
-            localStorage.removeItem(AG_REMEMBER_EMAIL_KEY);
-          }
-        } catch (_) {}
-      }
-      const remChk = document.getElementById('agRememberEmail');
-      if (remChk) {
-        remChk.addEventListener('change', () => {
-          if (!remChk.checked) {
-            try { localStorage.removeItem(AG_REMEMBER_EMAIL_KEY); } catch (_) {}
-          }
-        });
-      }
-      agApplyRememberedEmail();
-
-      // Login form submission
-      const loginForm = document.getElementById('agLoginForm');
-      if (loginForm) {
-        loginForm.addEventListener('submit', async e => {
-          e.preventDefault();
-          const email = (document.getElementById('agLoginEmail').value || '').trim().toLowerCase();
-          const pw = document.getElementById('agLoginPassword').value || '';
-          const emailRe = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}$/i;
-          if (!email || !pw) return agShowAuthMessage('agLoginMsg', 'Lengkapi email dan kata sandi.', 'error');
-          if (!emailRe.test(email)) return agShowAuthMessage('agLoginMsg', 'Masukkan alamat email yang valid.', 'error');
-          const loginBtn = document.getElementById('agLoginSubmitBtn');
-          if (typeof hasExternalApi === 'function' && hasExternalApi()) {
-            try {
-              if (loginBtn) { loginBtn.disabled = true; loginBtn.textContent = 'Memverifikasi server...'; }
-              const res = await callExternalGasApi('authLogin', [email, pw]);
-              if (!res || !res.ok) {
-                return agShowAuthMessage('agLoginMsg', (res && res.error) || 'Login server gagal.', 'error');
-              }
-              const user = res.user || { email, name: 'Guru', school: '' };
-              agSaveRememberedEmail(email);
-              agSetSessionToken(res.sessionToken || '');
-              agSetSession({ ...user, mode: 'server', ts: Date.now() });
-              if (typeof state !== 'undefined' && state && state.settings) {
-                if (user.name) state.settings.teacherName = user.name;
-                if (user.school) state.settings.schoolName = user.school;
-              }
-              if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
-              agShowAuthMessage('agLoginMsg', 'Login server berhasil. Memuat data...', 'success');
-              setTimeout(async () => {
-                agCloseAuthOverlay();
-                if (typeof window.hydrateFromGas === 'function') {
-                  try { await window.hydrateFromGas(); } catch (_) {}
-                }
-                if (typeof showToast === 'function') showToast('Halo, ' + (user.name || 'Guru') + '!', 'success');
-              }, 340);
-              return;
-            } catch (err) {
-              return agShowAuthMessage('agLoginMsg', 'Gagal menghubungi server: ' + (err.message || err), 'error');
-            } finally {
-              if (loginBtn) { loginBtn.disabled = false; loginBtn.textContent = 'Masuk ke Dashboard'; }
-            }
-          }
-
-          // Fallback mode lokal bila API GAS belum dihubungkan
-          const accounts = agLoadAccounts();
-          if (accounts.length === 0) {
-            return agShowAuthMessage('agLoginMsg', 'Belum ada akun terdaftar. Klik "Daftar Akun" untuk membuat profil baru.', 'error');
-          }
-          const found = accounts.find(a => a.email === email);
-          const hash = await agHashSecret(pw);
-          if (!found || found.hash !== hash) {
-            return agShowAuthMessage('agLoginMsg', 'Email/nama pengguna atau kata sandi tidak cocok.', 'error');
-          }
-          if (typeof state !== 'undefined' && state && state.settings) {
-            if (found.name) state.settings.teacherName = found.name;
-            if (found.school) state.settings.schoolName = found.school;
-          }
-          if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
-          agSaveRememberedEmail(found.email);
-          agSetSession({ email: found.email, name: found.name, school: found.school, mode: 'local', ts: Date.now() });
-          agShowAuthMessage('agLoginMsg', 'Berhasil masuk. Memuat ruang kerja...', 'success');
-          setTimeout(() => {
-            agCloseAuthOverlay();
-            if (typeof showToast === 'function') showToast('Halo, ' + (found.name || 'Guru') + '!', 'success');
-          }, 340);
         });
       }
 
@@ -11139,7 +11053,7 @@
       } else {
         // Strict Google-Only: clear legacy local auth keys and require valid in-memory Google token
         try {
-          ['ag_auth_accounts_v1', 'ag_auth_remember_email_v1', 'ag_auth_session_token_v1'].forEach(k => localStorage.removeItem(k));
+          ['ag_auth_accounts_v1', 'ag_remember_email_v1', 'ag_auth_remember_email_v1', 'ag_auth_session_token_v1'].forEach(k => localStorage.removeItem(k));
         } catch (e) {}
         if (!session || session.mode !== 'google_drive' || !agHasValidGoogleToken()) {
           agSetSession(null);
@@ -11872,14 +11786,15 @@
       if (!_kbcLastGeneratedHtml) return showToast('Buat RPP KBC terlebih dahulu.');
       const win = window.open('', '_blank', 'width=900,height=700');
       if (!win) return showToast('Izinkan pop-up browser untuk mencetak PDF.', 'error');
-      win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>${escapeHtml(_kbcLastGeneratedTitle)}</title><style>@page{size:A4 portrait;margin:30mm;}body,p,div,li,h1,h2,h3,h4,td,th{font-family:"Times New Roman",Times,serif !important;font-size:12pt !important;margin-top:0pt !important;margin-bottom:0pt !important;line-height:1.15 !important;color:#000;}tr{page-break-inside:avoid;break-inside:avoid;}td,th{padding:6pt 7pt 7pt 7pt;}p,li,td{text-align:justify;vertical-align:middle;}th{text-align:center;vertical-align:middle;}table.kbc-noborder td,table.kbc-noborder p{text-align:center;}body{margin:0;padding:0;}table{width:100%;border-collapse:collapse;table-layout:fixed;}table.kbc-noborder,table.kbc-noborder td{border:none !important;}</style></head><body>${_kbcLastGeneratedHtml}</body></html>`);
+      win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline';"><title>${escapeHtml(_kbcLastGeneratedTitle)}</title><style>@page{size:A4 portrait;margin:30mm;}body,p,div,li,h1,h2,h3,h4,td,th{font-family:"Times New Roman",Times,serif !important;font-size:12pt !important;margin-top:0pt !important;margin-bottom:0pt !important;line-height:1.15 !important;color:#000;}tr{page-break-inside:avoid;break-inside:avoid;}td,th{padding:6pt 7pt 7pt 7pt;}p,li,td{text-align:justify;vertical-align:middle;}th{text-align:center;vertical-align:middle;}table.kbc-noborder td,table.kbc-noborder p{text-align:center;}body{margin:0;padding:0;}table{width:100%;border-collapse:collapse;table-layout:fixed;}table.kbc-noborder,table.kbc-noborder td{border:none !important;}</style></head><body>${_kbcLastGeneratedHtml}</body></html>`);
       win.document.close();
       win.focus();
       setTimeout(() => win.print(), 250);
     }
 
     function kbcBuildWordImgTag(dataUrl, alt, maxW, maxH) {
-      if (!dataUrl) return '';
+      const safeSrc = typeof agSafeUrl === 'function' ? agSafeUrl(dataUrl, true) : '';
+      if (!safeSrc) return '';
       const dims = (_kbcImgDims && _kbcImgDims[dataUrl]) ? _kbcImgDims[dataUrl] : null;
       let w = maxW, h = maxH;
       if (dims && dims.w > 0 && dims.h > 0) {
@@ -11887,7 +11802,7 @@
         w = Math.max(12, Math.round(dims.w * ratio));
         h = Math.max(12, Math.round(dims.h * ratio));
       }
-      return `<img src="${dataUrl}" alt="${escapeHtml(alt)}" width="${w}" height="${h}" style="width:${w}px;height:${h}px;display:block;margin:0 auto;border:0;" />`;
+      return `<img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(alt)}" width="${w}" height="${h}" style="width:${w}px;height:${h}px;display:block;margin:0 auto;border:0;" />`;
     }
 
     const _kbcImgDims = {};
