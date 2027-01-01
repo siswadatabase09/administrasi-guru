@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Administrasi Guru — Sistem Terpadu Pembelajaran & Nilai</title>
+  <meta name="description" content="Administrasi Guru adalah aplikasi web gratis bagi guru untuk mengelola absensi harian, penilaian, jurnal mengajar, dan perangkat kelas secara aman di Google Drive pribadi." />
   <meta name="theme-color" content="#D9F9DF" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -827,6 +828,58 @@
     }
 
   
+
+    /* Permanent Sidebar Toggle Pill Button ("Tutup Panel" / "Buka Panel") */
+    .nav-toggle-panel-btn {
+      width: 100%;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.55rem;
+      padding: 0.5rem 0.9rem;
+      margin-bottom: 0.35rem;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1.5px solid #065F46;
+      color: #1F2937;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, padding 0.25s ease, width 0.25s ease;
+    }
+    .nav-toggle-panel-btn:hover {
+      background: #ECFDF5;
+      border-color: #047857;
+      box-shadow: 0 2px 8px rgba(6, 95, 70, 0.12);
+    }
+    aside.glass-rail.nav-collapsed {
+      cursor: default !important;
+    }
+    aside.glass-rail.nav-collapsed .nav-toggle-panel-btn {
+      width: 2.55rem;
+      height: 2.55rem;
+      padding: 0;
+      margin-left: auto;
+      margin-right: auto;
+      justify-content: center;
+    }
+    aside.glass-rail.nav-collapsed .nav-toggle-panel-label,
+    aside.glass-rail.nav-collapsed .nav-header-row,
+    aside.glass-rail.nav-collapsed .nav-search-wrap,
+    aside.glass-rail.nav-collapsed .nav-group-label,
+    aside.glass-rail.nav-collapsed .nav-profile-meta,
+    aside.glass-rail.nav-collapsed .nav-profile-action {
+      display: none !important;
+    }
+    aside.glass-rail.nav-collapsed .nav-profile-card {
+      padding: 6px;
+      justify-content: center;
+      background: transparent;
+      border-color: transparent;
+    }
+
     /* ============================================================
        AUTH WAVE TRANSITION (Login <-> Register Split-Screen Card)
        ============================================================ */
@@ -835,9 +888,13 @@
       inset: 0;
       z-index: 95;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
+      justify-content: flex-start;
+      gap: 20px;
+      padding: 24px 16px 40px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background-color: #D9F9DF;
       background-image:
         radial-gradient(at 10% 12%, rgba(159, 161, 255, 0.58) 0px, transparent 50%),
@@ -848,6 +905,39 @@
       visibility: visible;
       transition: opacity 0.38s ease, visibility 0.38s ease;
     }
+    .ag-public-info {
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 920px;
+      margin-bottom: auto;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 14px 36px -18px rgba(42, 45, 100, 0.2);
+      padding: 22px 24px;
+      color: #111827;
+    }
+    .ag-public-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .ag-public-feature {
+      border-radius: 16px;
+      background: #F8FAFC;
+      border: 1px solid rgba(59, 62, 140, 0.12);
+      padding: 12px;
+    }
+    @media (max-width: 768px) {
+      .ag-public-info { padding: 18px 16px; }
+      .ag-public-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .ag-public-grid { grid-template-columns: 1fr; }
+    }
     .ag-auth-backdrop.is-unlocked {
       opacity: 0;
       visibility: hidden;
@@ -856,9 +946,11 @@
     .ag-auth-card {
       position: relative;
       overflow: hidden;
+      flex-shrink: 0;
       width: 100%;
       max-width: 920px;
       min-height: 556px;
+      margin-top: auto;
       border-radius: 28px;
       background: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.92);
@@ -936,9 +1028,7 @@
       left: 0;
       width: 50%;
       z-index: 10;
-      background: linear-gradient(145deg, #3B3E8C 0%, #585BD1 42%, #7E82F7 75%, #4F52B8 100%);
-      background-size: 200% 200%;
-      animation: agGradientShift 10s ease-in-out infinite;
+      background: transparent;
       color: #FFFFFF;
       transform: translateX(100%);
       transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
@@ -946,11 +1036,33 @@
       align-items: center;
       justify-content: center;
       overflow: visible;
-      box-shadow: -12px 0 36px -12px rgba(42, 45, 100, 0.28);
+      box-shadow: none;
     }
     .ag-auth-card.is-register .ag-auth-wave-overlay {
       transform: translateX(0%);
-      box-shadow: 12px 0 36px -12px rgba(42, 45, 100, 0.28);
+      box-shadow: none;
+    }
+    /* Unified single-element SVG wave backdrop: zero vertical seam possible */
+    .ag-wave-edge {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: calc(100% + 26px);
+      pointer-events: none;
+      z-index: 8;
+      transition: opacity 0.4s ease;
+    }
+    .ag-wave-edge-left {
+      left: -26px;
+      right: 0;
+      opacity: 1;
+      transform-origin: right center;
+    }
+    .ag-wave-edge-right {
+      left: 0;
+      right: -26px;
+      opacity: 0;
+      transform-origin: left center;
     }
     .ag-auth-wave-overlay::before,
     .ag-auth-wave-overlay::after {
@@ -958,43 +1070,27 @@
       position: absolute;
       border-radius: 9999px;
       pointer-events: none;
+      z-index: 9;
     }
     .ag-auth-wave-overlay::before {
-      width: 240px;
-      height: 240px;
-      top: -64px;
-      right: -52px;
-      background: radial-gradient(circle, rgba(174, 226, 255, 0.40) 0%, transparent 70%);
+      width: 220px;
+      height: 220px;
+      top: -40px;
+      right: 12px;
+      background: radial-gradient(circle, rgba(174, 226, 255, 0.28) 0%, transparent 70%);
       animation: agOrbFloatA 7s ease-in-out infinite;
     }
     .ag-auth-wave-overlay::after {
-      width: 260px;
-      height: 260px;
-      bottom: -80px;
-      left: -60px;
-      background: radial-gradient(circle, rgba(217, 249, 223, 0.34) 0%, transparent 72%);
+      width: 220px;
+      height: 220px;
+      bottom: -48px;
+      left: 16px;
+      background: radial-gradient(circle, rgba(217, 249, 223, 0.22) 0%, transparent 72%);
       animation: agOrbFloatB 8.5s ease-in-out infinite;
     }
-    .ag-wave-edge {
-      position: absolute;
-      top: 0;
-      height: 100%;
-      width: 68px;
-      pointer-events: none;
-      z-index: 9;
-      transition: opacity 0.45s ease;
-    }
-    .ag-wave-edge-left {
-      left: -66px;
-      opacity: 1;
-      transform-origin: right center;
-      animation: agWaveBreathe 5.2s ease-in-out infinite;
-    }
-    .ag-wave-edge-right {
-      right: -66px;
-      opacity: 0;
-      transform-origin: left center;
-      animation: agWaveBreathe 5.2s ease-in-out infinite;
+    @media (min-width: 769px) {
+      .ag-auth-panel-login { padding-right: 48px !important; }
+      .ag-auth-panel-register { padding-left: 48px !important; }
     }
     .ag-wave-illust {
       animation: agIllustFloat 4.2s ease-in-out infinite;
@@ -1329,6 +1425,9 @@
       }
     }
 
+    #kbcPreviewOutput p, #kbcPreviewOutput li, #kbcPreviewOutput td { text-align: justify; vertical-align: middle; }
+    #kbcPreviewOutput th { text-align: center; vertical-align: middle; }
+    #kbcPreviewOutput table.kbc-noborder td, #kbcPreviewOutput table.kbc-noborder p { text-align: center; }
   </style>
 </head>
 <body class="btn-anim-on min-h-screen p-2 sm:p-4 lg:p-5">
@@ -1340,7 +1439,7 @@
 
   
   <!-- Auth Wave Transition Overlay (Login <-> Register) -->
-  <div id="authWaveOverlay" class="ag-auth-backdrop is-unlocked" role="dialog" aria-modal="true" aria-labelledby="agLoginTitle">
+  <main id="authWaveOverlay" class="ag-auth-backdrop is-unlocked" aria-labelledby="agLoginTitle">
     <div id="agAuthCard" class="ag-auth-card">
       <!-- Mobile Header & Compact Segmented Toggle -->
       <div class="ag-auth-mobile-header">
@@ -1366,15 +1465,15 @@
           <h2 id="agLoginTitle" class="text-2xl font-extrabold text-[#111827] tracking-tight">Masuk Akun</h2>
         </div>
 
-        <form id="agLoginForm" class="space-y-3.5" novalidate>
+        <form id="agLoginForm" class="space-y-3.5" method="post" autocomplete="on" novalidate>
           <div>
             <label for="agLoginEmail" class="block text-[11px] font-bold text-[#111827] mb-1">Email atau Nama Pengguna</label>
-            <input id="agLoginEmail" type="text" autocomplete="username" placeholder="guru@gmail.com" class="ag-auth-input" required />
+            <input id="agLoginEmail" name="username" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="guru@gmail.com" class="ag-auth-input" required />
           </div>
           <div>
             <label for="agLoginPassword" class="block text-[11px] font-bold text-[#111827] mb-1">Kata Sandi</label>
             <div class="ag-auth-pw-wrap">
-              <input id="agLoginPassword" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" class="ag-auth-input" required />
+              <input id="agLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" class="ag-auth-input" required />
               <button type="button" class="ag-auth-pw-toggle" data-pw-target="agLoginPassword" aria-label="Tampilkan atau sembunyikan kata sandi">
                 <i data-lucide="eye" class="w-4 h-4"></i>
               </button>
@@ -1384,6 +1483,11 @@
               Contoh: <span class="font-extrabold">Guru@2026</span>
             </p>
           </div>
+
+          <label for="agRememberEmail" class="flex items-center gap-2 text-[11px] font-semibold text-[#374151] cursor-pointer select-none pt-0.5">
+            <input id="agRememberEmail" type="checkbox" class="w-3.5 h-3.5 rounded border-gray-300 accent-[#3B3E8C] cursor-pointer" />
+            <span>Ingat email saya di perangkat ini (tanpa password)</span>
+          </label>
 
           <div id="agLoginMsg" class="ag-auth-msg hidden" role="alert"></div>
 
@@ -1404,39 +1508,29 @@
           <div class="flex items-center justify-end pt-1 text-[11px] font-semibold text-[#374151] md:hidden">
             <button type="button" data-auth-switch="register" class="text-[#3B3E8C] font-bold hover:underline">Buat akun baru</button>
           </div>
+
+          <p class="pt-2 text-center text-[10.5px] leading-relaxed text-[#374151]/85">
+            Administrasi Guru mengelola absensi, nilai, dan dokumen kelas langsung di Google Drive pribadi Anda.
+            <a href="https://administrasi-guru-yanuris.netlify.app/privacy.html" class="font-bold text-[#3B3E8C] underline underline-offset-2 hover:text-[#4E51AD]">Kebijakan Privasi</a>
+          </p>
         </form>
       </div>
 
       <!-- Right Column: REGISTER FORM -->
       <div id="agPanelRegister" class="ag-auth-form-panel ag-auth-panel-register" aria-hidden="true" inert>
-        <div class="mb-4">
-          <div class="inline-flex items-center gap-2 mb-2">
-            <span class="w-8 h-8 rounded-xl bg-[#D9F9DF] text-[#111827] flex items-center justify-center">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
-            </span>
-            <span class="text-[11px] font-extrabold tracking-wide uppercase text-[#3B3E8C]">Registrasi Lokal</span>
-          </div>
+        <div class="mb-6">
           <h2 class="text-2xl font-extrabold text-[#111827] tracking-tight">Buat Akun Guru</h2>
-          <p class="text-xs font-medium text-[#374151] mt-1">Profil otomatis terpasang pada kartu sidebar aplikasi.</p>
         </div>
 
-        <form id="agRegisterForm" class="space-y-3" novalidate>
-          <div>
-            <label for="agRegName" class="block text-[11px] font-bold text-[#111827] mb-1">Nama Lengkap Guru</label>
-            <input id="agRegName" type="text" autocomplete="name" placeholder="Contoh: Budi Santoso, S.Pd." class="ag-auth-input" required />
-          </div>
-          <div>
-            <label for="agRegSchool" class="block text-[11px] font-bold text-[#111827] mb-1">Nama Sekolah / Instansi</label>
-            <input id="agRegSchool" type="text" placeholder="Contoh: SMP Negeri 1" class="ag-auth-input" />
-          </div>
+        <form id="agRegisterForm" class="space-y-3.5" method="post" autocomplete="on" novalidate>
           <div>
             <label for="agRegEmail" class="block text-[11px] font-bold text-[#111827] mb-1">Email atau Nama Pengguna</label>
-            <input id="agRegEmail" type="text" autocomplete="username" placeholder="guru@gmail.com" class="ag-auth-input" required />
+            <input id="agRegEmail" name="username" type="email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="guru@gmail.com" class="ag-auth-input" required />
           </div>
           <div>
             <label for="agRegPassword" class="block text-[11px] font-bold text-[#111827] mb-1">Kata Sandi (min. 6 karakter)</label>
             <div class="ag-auth-pw-wrap">
-              <input id="agRegPassword" type="password" autocomplete="new-password" placeholder="Buat kata sandi" class="ag-auth-input" required minlength="6" />
+              <input id="agRegPassword" name="password" type="password" autocomplete="new-password" placeholder="Buat kata sandi" class="ag-auth-input" required minlength="6" />
               <button type="button" class="ag-auth-pw-toggle" data-pw-target="agRegPassword" aria-label="Tampilkan atau sembunyikan kata sandi">
                 <i data-lucide="eye" class="w-4 h-4"></i>
               </button>
@@ -1455,22 +1549,36 @@
 
       <!-- Organic Liquid SVG Wave Curtain Overlay -->
       <div id="agWaveOverlay" class="ag-auth-wave-overlay" aria-live="polite">
-        <!-- Left Curved Wave Edge (visible in Login mode) -->
-        <svg class="ag-wave-edge ag-wave-edge-left" viewBox="0 0 68 600" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M68,0 L30,0 C4,95 60,190 22,295 C-10,385 56,485 22,600 L68,600 Z" fill="#3B3E8C">
+        <!-- Unified Full-Panel Wave Backdrop (Login mode: gentle 26px left wave + full right panel in ONE path) -->
+        <svg class="ag-wave-edge ag-wave-edge-left" viewBox="0 0 486 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="agWaveGradLeft" x1="0" y1="0" x2="0.15" y2="1">
+              <stop offset="0%" stop-color="#3B3E8C"/>
+              <stop offset="52%" stop-color="#585BD1"/>
+              <stop offset="100%" stop-color="#7E82F7"/>
+            </linearGradient>
+          </defs>
+          <path d="M486,0 L16,0 C2,110 28,210 12,310 C0,400 26,495 14,600 L486,600 Z" fill="url(#agWaveGradLeft)">
             <animate attributeName="d" dur="6.5s" repeatCount="indefinite"
-              values="M68,0 L30,0 C4,95 60,190 22,295 C-10,385 56,485 22,600 L68,600 Z;
-                      M68,0 L22,0 C56,110 -8,215 36,310 C64,395 6,490 32,600 L68,600 Z;
-                      M68,0 L30,0 C4,95 60,190 22,295 C-10,385 56,485 22,600 L68,600 Z" />
+              values="M486,0 L16,0 C2,110 28,210 12,310 C0,400 26,495 14,600 L486,600 Z;
+                      M486,0 L12,0 C26,115 0,220 18,315 C28,405 2,495 16,600 L486,600 Z;
+                      M486,0 L16,0 C2,110 28,210 12,310 C0,400 26,495 14,600 L486,600 Z" />
           </path>
         </svg>
-        <!-- Right Curved Wave Edge (visible in Register mode) -->
-        <svg class="ag-wave-edge ag-wave-edge-right" viewBox="0 0 68 600" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,0 L38,0 C64,95 8,190 46,295 C78,385 12,485 46,600 L0,600 Z" fill="#7E82F7">
+        <!-- Unified Full-Panel Wave Backdrop (Register mode: full left panel + gentle 26px right wave in ONE path) -->
+        <svg class="ag-wave-edge ag-wave-edge-right" viewBox="0 0 486 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="agWaveGradRight" x1="0" y1="0" x2="0.15" y2="1">
+              <stop offset="0%" stop-color="#3B3E8C"/>
+              <stop offset="52%" stop-color="#585BD1"/>
+              <stop offset="100%" stop-color="#7E82F7"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L470,0 C484,110 458,210 474,310 C486,400 460,495 472,600 L0,600 Z" fill="url(#agWaveGradRight)">
             <animate attributeName="d" dur="6.5s" repeatCount="indefinite"
-              values="M0,0 L38,0 C64,95 8,190 46,295 C78,385 12,485 46,600 L0,600 Z;
-                      M0,0 L46,0 C12,110 76,215 32,310 C4,395 62,490 36,600 L0,600 Z;
-                      M0,0 L38,0 C64,95 8,190 46,295 C78,385 12,485 46,600 L0,600 Z" />
+              values="M0,0 L470,0 C484,110 458,210 474,310 C486,400 460,495 472,600 L0,600 Z;
+                      M0,0 L474,0 C460,115 486,220 468,315 C458,405 484,495 470,600 L0,600 Z;
+                      M0,0 L470,0 C484,110 458,210 474,310 C486,400 460,495 472,600 L0,600 Z" />
           </path>
         </svg>
 
@@ -1509,7 +1617,54 @@
         </div>
       </div>
     </div>
-  </div>
+
+    <section class="ag-public-info" aria-label="Informasi Aplikasi Administrasi Guru">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-[#3B3E8C]/10">
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#111827]">Administrasi Guru — Sistem Terpadu Pembelajaran &amp; Nilai</h1>
+          <p class="text-xs text-[#374151] mt-1 leading-relaxed">
+            Aplikasi web untuk membantu guru mengelola administrasi kelas secara rapi, cepat, dan aman tanpa server perantara.
+            Seluruh data pembelajaran tersimpan langsung di Google Drive pribadi masing-masing pengguna.
+          </p>
+        </div>
+        <a href="https://administrasi-guru-yanuris.netlify.app/privacy.html" class="inline-flex items-center justify-center shrink-0 px-3.5 py-2 rounded-xl bg-[#3B3E8C] text-white text-xs font-bold hover:bg-[#4E51AD] transition-colors">
+          Kebijakan Privasi
+        </a>
+      </div>
+
+      <div class="ag-public-grid">
+        <div class="ag-public-feature">
+          <p class="text-xs font-extrabold text-[#3B3E8C]">Absensi Harian</p>
+          <p class="text-[11px] text-[#374151] mt-1 leading-snug">Catat kehadiran siswa per kelas dan lihat rekap persentase otomatis.</p>
+        </div>
+        <div class="ag-public-feature">
+          <p class="text-xs font-extrabold text-[#3B3E8C]">Nilai &amp; Rapor</p>
+          <p class="text-[11px] text-[#374151] mt-1 leading-snug">Kelola nilai formatif, sumatif, dan olah rapor secara terstruktur.</p>
+        </div>
+        <div class="ag-public-feature">
+          <p class="text-xs font-extrabold text-[#3B3E8C]">Jurnal &amp; Perangkat</p>
+          <p class="text-[11px] text-[#374151] mt-1 leading-snug">Simpan jurnal mengajar, jadwal, dan catatan kelas dalam satu tempat.</p>
+        </div>
+        <div class="ag-public-feature">
+          <p class="text-xs font-extrabold text-[#3B3E8C]">Google Drive Pribadi</p>
+          <p class="text-[11px] text-[#374151] mt-1 leading-snug">Data dicadangkan otomatis di folder khusus milik Anda sendiri.</p>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-[#3B3E8C]/10 flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-[11px] text-[#374151] leading-relaxed">
+        <p>
+          <strong class="text-[#111827]">Transparansi Data Google:</strong>
+          Administrasi Guru hanya meminta izin <code>drive.file</code> untuk membuat dan membaca file datanya sendiri
+          (<code>administrasi_guru_data.json</code>), serta mematuhi kebijakan <em>Google API Services User Data Policy</em> (Limited Use).
+          Data tidak pernah dijual atau dibagikan kepada pihak ketiga.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 shrink-0 font-bold">
+          <a href="https://administrasi-guru-yanuris.netlify.app/privacy.html" class="text-[#3B3E8C] hover:underline">Kebijakan Privasi &amp; Ketentuan</a>
+          <a href="mailto:siswadatabase09@gmail.com" class="text-[#374151] hover:text-[#111827] hover:underline">siswadatabase09@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Initial Skeleton Shimmer Overlay -->
   <div id="skeletonOverlay" class="fixed inset-0 z-50 bg-[#D9F9DF] p-4 lg:p-6 flex items-center justify-center transition-opacity duration-300">
@@ -1544,11 +1699,13 @@
           <img id="headerLogoImg" src="" alt="Logo Web" class="w-full h-full object-cover hidden" />
           <i id="headerLogoIcon" data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
         </div>
-        <div>
+        <div class="min-w-0">
           <span id="headerWebName" class="font-extrabold text-base tracking-tight text-[#111827] block leading-tight">Administrasi Guru</span>
-          <span id="todayLabel" class="text-[11px] font-medium text-[#111827] block">Memuat tanggal...</span>
+          <span id="headerTeacherName" class="text-[12px] font-bold text-[#3B3E8C] block leading-snug hidden"></span>
+          <span id="headerSchoolName" class="text-[11px] font-medium text-[#374151] block leading-snug hidden"></span>
         </div>
       </div>
+      <span id="todayLabel" class="text-[11px] font-medium text-[#374151] block shrink-0">Memuat tanggal...</span>
     </header>
 
     <!-- Body Grid: Floating Icon Rail + Active View -->
@@ -1556,7 +1713,11 @@
 
       <!-- Left Floating Icon Rail -->
       <aside id="navSidebarRail" class="glass-rail flex flex-col gap-1 p-2.5 rounded-2xl shrink-0 md:w-64">
-        <div class="nav-header-row flex items-center justify-between px-2.5 pt-1 pb-2.5 mb-1 border-b border-black/8" title="Klik untuk membuka/menutup Menu Navigasi">
+        <button id="btnToggleNavPanel" type="button" class="nav-toggle-panel-btn hidden md:flex" title="Tutup Panel" aria-label="Tutup panel navigasi" aria-expanded="true">
+          <i id="btnToggleNavPanelIcon" data-lucide="panel-left-close" class="w-4 h-4 shrink-0 text-[#374151]"></i>
+          <span id="btnToggleNavPanelLabel" class="nav-toggle-panel-label">Tutup Panel</span>
+        </button>
+        <div class="nav-header-row flex items-center justify-between px-2.5 pt-1 pb-2.5 mb-1 border-b border-black/8">
           <span class="nav-header-title text-[11px] font-extrabold uppercase tracking-wider text-[#3B3E8C] whitespace-nowrap">Menu Navigasi</span>
           <span id="railActiveLabel" class="text-[11px] font-bold text-[#374151] whitespace-nowrap">Dashboard</span>
           <span class="nav-collapse-indicator" aria-hidden="true">
@@ -1626,10 +1787,22 @@
           <div class="nav-group-block" data-nav-group="workspace">
             <div class="nav-group-label">Workspace</div>
 
-            <button type="button" data-tab="administrasi" data-nav-keywords="administrasi guru modul ajar rpp prota prosem dokumen" class="nav-menu-item nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="5. Administrasi Guru">
-              <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i>
-              <span>Administrasi Guru</span>
-            </button>
+            <!-- 5. Administrasi Guru (with collapsible sub-tabs) -->
+            <div class="nav-menu-item rounded-xl overflow-hidden" data-nav-keywords="administrasi guru modul ajar rpp kbc otomatis prota prosem dokumen">
+              <button type="button" data-tab="administrasi" data-has-sub="true" data-sub-menu="subMenuAdministrasi" data-sub-chevron="adminSubChevron" class="nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 text-xs font-bold transition-all" title="5. Administrasi Guru">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i>
+                  <span class="truncate">Administrasi Guru</span>
+                </span>
+                <span id="adminSubChevron" class="nav-chevron text-[11px] font-bold leading-none select-none">&#9662;</span>
+              </button>
+              <div id="subMenuAdministrasi" class="sub-closed flex flex-col gap-0.5 mt-1 pb-1">
+                <div class="sub-grid-inner">
+                  <button type="button" data-sub-parent="administrasi" data-sub-target="adminArsipAnchor" class="nav-sub-item active">Arsip &amp; Ekstrak File</button>
+                  <button type="button" data-sub-parent="administrasi" data-sub-target="adminRppKbcAnchor" class="nav-sub-item">RPP KBC Otomatis</button>
+                </div>
+              </div>
+            </div>
 
             <button type="button" data-tab="pengolahan" data-nav-keywords="sistem pengolahan nilai bobot kkm predikat" class="nav-menu-item nav-rail-btn w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold whitespace-nowrap transition-all" title="6. Sistem Pengolahan Nilai">
               <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
@@ -1703,8 +1876,8 @@
             <button type="button" data-tab="pengaturan" class="p-1.5 rounded-lg text-[#111827]/55 hover:text-[#111827] hover:bg-black/5 transition" title="Buka Pengaturan" aria-label="Buka Pengaturan Profil">
               <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
             </button>
-            <button id="btnLockApp" type="button" class="p-1.5 rounded-lg text-[#111827]/55 hover:text-rose-600 hover:bg-rose-50 transition" title="Kunci Layar / Keluar" aria-label="Kunci Layar dan Buka Login">
-              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <button id="btnLockApp" type="button" class="w-7 h-7 rounded-full bg-[#E53935] hover:bg-[#C62828] text-white flex items-center justify-center shadow-sm transition shrink-0" title="Keluar / Log Out" aria-label="Keluar dan Buka Login">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
             </button>
           </div>
         </div>
@@ -2358,7 +2531,8 @@
 
         <!-- TAB 5: ADMINISTRASI GURU -->
         <section id="tab-administrasi" class="tab-panel hidden spring-swap space-y-4">
-          <div class="bento-card rounded-3xl p-5 space-y-4">
+          <!-- Sub-Tab 1: Arsip & Ekstrak File (existing) -->
+          <div id="adminSubTabArsip" class="bento-card rounded-3xl p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-black/6 pb-3">
               <div>
                 <h3 class="text-base font-extrabold text-[#111827]">Administrasi Guru Otomatis (ZIP, RAR &amp; PDF)</h3>
@@ -2388,6 +2562,276 @@
             <div id="adminProcessStatus" class="hidden text-xs px-4 py-2.5 rounded-2xl bg-[#9FA1FF]/15 border border-[#9FA1FF]/30 text-[#111827] font-bold"></div>
 
             <div id="adminDocsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- Sub-Tab 2: RPP KBC Otomatis -->
+          <div id="adminSubTabRppKbc" class="hidden space-y-4">
+            <!-- Header Card -->
+            <div class="bento-card rounded-3xl p-5 space-y-2 border border-[#9FA1FF]/45">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-extrabold text-[#111827]">RPP KBC Otomatis (Kurikulum Berbasis Cinta)</h3>
+                  <p class="text-xs text-[#374151]">Menyusun Modul Ajar / RPP berbasis <strong>Panca Cinta</strong>, <strong>8 Dimensi Profil Lulusan (DPL)</strong>, dan alur <strong>Deep Learning</strong> sesuai acuan resmi Kemenag RI.</p>
+                </div>
+                <span id="kbcOverallStatus" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Acuan Wajib Belum Diunggah</span>
+              </div>
+            </div>
+
+            <!-- Bagian 1 & 2: Upload Acuan Wajib & Contoh Opsional -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- WAJIB: File Acuan Dasar KBC -->
+              <div class="bento-card rounded-3xl p-5 space-y-3 border border-rose-200">
+                <div class="flex items-start justify-between gap-2 border-b border-black/6 pb-2.5">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h4 class="text-sm font-extrabold text-[#111827]">1. File Acuan Dasar KBC</h4>
+                      <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">WAJIB</span>
+                    </div>
+                    <p class="text-[11px] text-[#374151] mt-1">Unggah dasar hukum/regulasi (Undang-Undang, maupun panduan dari <strong>Direktorat KSKK Madrasah, Ditjen Pendidikan Islam, Kemenag RI</strong>). Wajib diisi sebelum bisa membuat RPP KBC otomatis.</p>
+                  </div>
+                  <span id="kbcRefStatusBadge" class="shrink-0 px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold">0 file</span>
+                </div>
+
+                <label for="kbcRefUploadInput" class="flex flex-col items-center justify-center border-2 border-dashed border-rose-300 bg-rose-50/40 hover:bg-rose-50 rounded-2xl p-4 cursor-pointer transition text-center">
+                  <i data-lucide="file-text" class="w-5 h-5 text-rose-700 mb-1"></i>
+                  <span class="text-xs font-extrabold text-[#111827]">Pilih File Acuan KBC (PDF, ZIP, atau RAR)</span>
+                  <span class="text-[10px] text-[#374151] mt-0.5">Mendukung banyak file (.pdf, .zip, .rar)</span>
+                  <input id="kbcRefUploadInput" type="file" multiple accept=".pdf,.zip,.rar,application/pdf,application/zip,application/x-rar-compressed,application/vnd.rar" class="hidden" />
+                </label>
+
+                <div id="kbcRefFileList" class="space-y-1.5 text-xs"></div>
+              </div>
+
+              <!-- OPSIONAL: Contoh KBC yang Sudah Jadi -->
+              <div class="bento-card rounded-3xl p-5 space-y-3 border border-[#9FA1FF]/45">
+                <div class="flex items-start justify-between gap-2 border-b border-black/6 pb-2.5">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h4 class="text-sm font-extrabold text-[#111827]">2. Contoh KBC yang Sudah Jadi</h4>
+                      <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">OPSIONAL</span>
+                    </div>
+                    <p class="text-[11px] text-[#374151] mt-1">Unggah contoh perangkat/RPP KBC jadi dalam format <strong>.zip</strong> atau <strong>.rar</strong>. Jika kosong, pembuatan RPP otomatis tetap dapat berjalan.</p>
+                  </div>
+                  <span id="kbcSampleStatusBadge" class="shrink-0 px-2.5 py-1 rounded-full bg-[#AEE2FF]/60 text-[#111827] text-[10px] font-bold">Default</span>
+                </div>
+
+                <label for="kbcSampleUploadInput" class="flex flex-col items-center justify-center border-2 border-dashed border-[#9FA1FF]/60 bg-[#9FA1FF]/5 hover:bg-[#9FA1FF]/10 rounded-2xl p-4 cursor-pointer transition text-center">
+                  <i data-lucide="archive" class="w-5 h-5 text-[#3B3E8C] mb-1"></i>
+                  <span class="text-xs font-extrabold text-[#111827]">Pilih Contoh KBC (ZIP atau RAR)</span>
+                  <span class="text-[10px] text-[#374151] mt-0.5">Opsional — format .zip / .rar</span>
+                  <input id="kbcSampleUploadInput" type="file" multiple accept=".zip,.rar,application/zip,application/x-rar-compressed,application/vnd.rar" class="hidden" />
+                </label>
+
+                <div id="kbcSampleFileList" class="space-y-1.5 text-xs"></div>
+
+              </div>
+            </div>
+
+            <!-- Bagian 3: Identitas Sekolah, Guru, Kepala Sekolah, Logo & TTE -->
+            <div class="bento-card rounded-3xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/6 pb-2.5">
+                <div>
+                  <h4 class="text-sm font-extrabold text-[#111827]">3. Identitas Sekolah, Guru &amp; Pengesahan</h4>
+                </div>
+                <button id="kbcSyncProfileBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#9FA1FF]/15 text-[#3B3E8C] border border-[#9FA1FF]/50 text-[11px] font-bold cursor-pointer">
+                  Ambil Ulang dari Pengaturan
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label for="kbcSchoolName" class="block text-[11px] font-bold text-[#111827] mb-1">Nama Sekolah / Madrasah</label>
+                  <input id="kbcSchoolName" type="text" placeholder="Contoh: MTsS. Pembangunan Nurul Islam" class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-semibold text-[#111827]" />
+                </div>
+                <div>
+                  <label for="kbcTeacherName" class="block text-[11px] font-bold text-[#111827] mb-1">Nama Guru</label>
+                  <input id="kbcTeacherName" type="text" placeholder="Contoh: Budi Santoso, S.Pd." class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-semibold text-[#111827]" />
+                </div>
+                <div>
+                  <label for="kbcPrincipalName" class="block text-[11px] font-bold text-[#111827] mb-1">Nama Kepala Sekolah / Madrasah</label>
+                  <input id="kbcPrincipalName" type="text" placeholder="Masukkan nama kepala sekolah" class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-semibold text-[#111827]" />
+                </div>
+                <div>
+                  <label for="kbcPrincipalNip" class="block text-[11px] font-bold text-[#111827] mb-1">NIP Kepala Sekolah <span class="font-normal text-[#6B7280]">(jika ada)</span></label>
+                  <input id="kbcPrincipalNip" type="text" placeholder="Contoh: 19700612..." class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-semibold text-[#111827]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-1">
+                <!-- Logo Sekolah -->
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#AEE2FF]/35 border border-white/80">
+                  <div class="w-14 h-14 rounded-2xl bg-white border border-black/10 flex items-center justify-center overflow-hidden shrink-0">
+                    <img id="kbcLogoPreviewImg" src="" alt="Logo Sekolah" class="w-full h-full object-contain hidden" />
+                    <i id="kbcLogoPlaceholderIcon" data-lucide="image" class="w-6 h-6 text-[#3B3E8C]/60"></i>
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1">
+                    <p class="text-xs font-extrabold text-[#111827]">Logo Sekolah (JPG / PNG)</p>
+                    <p id="kbcLogoStatus" class="text-[10px] text-[#374151] truncate">Belum diunggah</p>
+                    <div class="flex items-center gap-2">
+                      <label for="kbcLogoInput" class="px-2.5 py-1 rounded-lg bg-[#3B3E8C] hover:bg-[#4E51AD] text-white text-[10px] font-bold cursor-pointer">Unggah Logo</label>
+                      <button id="kbcLogoRemoveBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-[10px] font-bold cursor-pointer">Hapus</button>
+                      <input id="kbcLogoInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="hidden" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tanda Tangan Elektronik Guru -->
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#AEE2FF]/35 border border-white/80">
+                  <div class="w-16 h-14 rounded-2xl bg-white border border-black/10 flex items-center justify-center overflow-hidden shrink-0">
+                    <img id="kbcTtePreviewImg" src="" alt="TTE Guru" class="w-full h-full object-contain hidden" />
+                    <i id="kbcTtePlaceholderIcon" data-lucide="pen-tool" class="w-6 h-6 text-[#3B3E8C]/60"></i>
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1">
+                    <p class="text-xs font-extrabold text-[#111827]">TTE Guru (JPG / PNG)</p>
+                    <p id="kbcTteStatus" class="text-[10px] text-[#374151] truncate">Belum diunggah</p>
+                    <div class="flex items-center gap-2">
+                      <label for="kbcTteInput" class="px-2.5 py-1 rounded-lg bg-[#3B3E8C] hover:bg-[#4E51AD] text-white text-[10px] font-bold cursor-pointer">Unggah TTE</label>
+                      <button id="kbcTteRemoveBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-[10px] font-bold cursor-pointer">Hapus</button>
+                      <input id="kbcTteInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="hidden" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tanda Tangan Elektronik Kepala Sekolah -->
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#AEE2FF]/35 border border-white/80">
+                  <div class="w-16 h-14 rounded-2xl bg-white border border-black/10 flex items-center justify-center overflow-hidden shrink-0">
+                    <img id="kbcTteKepsekPreviewImg" src="" alt="TTE Kepala Sekolah" class="w-full h-full object-contain hidden" />
+                    <i id="kbcTteKepsekPlaceholderIcon" data-lucide="stamp" class="w-6 h-6 text-[#3B3E8C]/60"></i>
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1">
+                    <p class="text-xs font-extrabold text-[#111827]">TTE Kepala Sekolah (JPG / PNG)</p>
+                    <p id="kbcTteKepsekStatus" class="text-[10px] text-[#374151] truncate">Belum diunggah</p>
+                    <div class="flex items-center gap-2">
+                      <label for="kbcTteKepsekInput" class="px-2.5 py-1 rounded-lg bg-[#3B3E8C] hover:bg-[#4E51AD] text-white text-[10px] font-bold cursor-pointer">Unggah TTE</label>
+                      <button id="kbcTteKepsekRemoveBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-[10px] font-bold cursor-pointer">Hapus</button>
+                      <input id="kbcTteKepsekInput" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="hidden" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 4: Pengaturan Pembelajaran, JP Otomatis & Nilai KBC -->
+            <div class="bento-card rounded-3xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/6 pb-2.5">
+                <div>
+                  <h4 class="text-sm font-extrabold text-[#111827]">4. Jadwal, Alokasi JP &amp; Desain KBC</h4>
+                </div>
+                <span id="kbcTotalMenitBadge" class="px-3 py-1 rounded-full bg-[#3B3E8C] text-white text-[11px] font-bold">2 JP × 45 mnt = 90 menit</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="lg:col-span-2">
+                  <label for="kbcJadwalSelect" class="block text-[11px] font-bold text-[#111827] mb-1">Ambil Otomatis per Mata Pelajaran (dari Jadwal Mengajar)</label>
+                  <select id="kbcJadwalSelect" class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-bold text-[#111827]">
+                    <option value="">-- Pilih mata pelajaran atau isi manual --</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="kbcHari" class="block text-[11px] font-bold text-[#111827] mb-1">Hari Mengajar</label>
+                  <select id="kbcHari" class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-bold text-[#111827]">
+                    <option value="Senin">Senin (45 mnt/JP)</option>
+                    <option value="Selasa">Selasa (45 mnt/JP)</option>
+                    <option value="Rabu">Rabu (45 mnt/JP)</option>
+                    <option value="Kamis">Kamis (45 mnt/JP)</option>
+                    <option value="Jumat">Jum'at (35 mnt/JP)</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label for="kbcJp" class="block text-[11px] font-bold text-[#111827] mb-1">Jml JP</label>
+                    <input id="kbcJp" type="number" min="1" max="12" value="2" class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-bold text-center text-[#111827]" />
+                  </div>
+                  <div>
+                    <label for="kbcPertemuan" class="block text-[11px] font-bold text-[#111827] mb-1">Pertemuan</label>
+                    <input id="kbcPertemuan" type="number" min="1" max="10" value="2" class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-bold text-center text-[#111827]" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 lg:col-span-2">
+                  <div>
+                    <label for="kbcFase" class="block text-[11px] font-bold text-[#111827] mb-1">Fase</label>
+                    <input id="kbcFase" type="text" value="D" class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-bold text-center text-[#111827]" />
+                  </div>
+                  <div>
+                    <label for="kbcSemester" class="block text-[11px] font-bold text-[#111827] mb-1">Semester</label>
+                    <select id="kbcSemester" class="w-full px-2 py-2 rounded-xl bg-white border border-black/12 text-xs font-bold text-[#111827]">
+                      <option value="I (Ganjil)">Ganjil</option>
+                      <option value="II (Genap)">Genap</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="lg:col-span-2">
+                  <label for="kbcTahunAjaran" class="block text-[11px] font-bold text-[#111827] mb-1">Tahun Ajaran</label>
+                  <input id="kbcTahunAjaran" type="text" value="2026/2027" class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-semibold text-[#111827]" />
+                </div>
+              </div>
+
+              <!-- Ringkasan Otomatis JP per Mapel, Semester, Tahunan & Kelas Diampu -->
+              <div id="kbcMapelSummaryBox" class="p-3.5 rounded-2xl bg-[#EEF2FF]/80 border border-[#9FA1FF]/55 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[#111827]">Rekap Otomatis Beban Mengajar (per Mata Pelajaran)</span>
+                  <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#111827]">
+                    <label for="kbcMingguEfektif">Minggu Efektif / Semester:</label>
+                    <input id="kbcMingguEfektif" type="number" min="1" max="30" value="18" class="w-16 px-2 py-1 rounded-lg bg-white border border-black/15 text-xs font-extrabold text-center text-[#3B3E8C]" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+                  <div class="p-2.5 rounded-xl bg-white border border-black/8">
+                    <div class="text-[10px] font-bold text-[#6B7280]">Kelas yang Diampu</div>
+                    <div id="kbcSumKelas" class="font-extrabold text-[#111827] mt-0.5 truncate">-</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white border border-black/8">
+                    <div class="text-[10px] font-bold text-[#6B7280]">Total JP / Minggu</div>
+                    <div id="kbcSumJpMinggu" class="font-extrabold text-[#3B3E8C] mt-0.5">0 JP (0 mnt)</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white border border-black/8">
+                    <div class="text-[10px] font-bold text-[#6B7280]">Total JP / Semester</div>
+                    <div id="kbcSumJpSemester" class="font-extrabold text-emerald-700 mt-0.5">0 JP (0 mnt)</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white border border-black/8">
+                    <div class="text-[10px] font-bold text-[#6B7280]">Total JP Seluruh Semester (1 Thn)</div>
+                    <div id="kbcSumJpTahunan" class="font-extrabold text-[#3B3E8C] mt-0.5">0 JP (0 mnt)</div>
+                  </div>
+                </div>
+                <div id="kbcSumDetailChips" class="flex flex-wrap gap-1.5 text-[10px] font-semibold text-[#374151]"></div>
+              </div>
+
+              <!-- Panca Cinta & 8 DPL -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-2xl bg-[#AEE2FF]/35 border border-white/80 space-y-2">
+                  <span class="block text-xs font-extrabold text-[#111827]">Topik Panca Cinta (KBC Kemenag RI)</span>
+                  <div id="kbcPancaCintaChecks" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-[#D9F9DF]/45 border border-white/80 space-y-2">
+                  <span class="block text-xs font-extrabold text-[#111827]">8 Dimensi Profil Lulusan (DPL)</span>
+                  <div id="kbcDplChecks" class="flex flex-wrap gap-1.5"></div>
+                </div>
+              </div>
+
+              <!-- Tombol Aksi -->
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-black/6">
+                <button id="kbcGenerateBtn" type="button" class="px-5 py-2.5 rounded-2xl bg-[#3B3E8C] hover:bg-[#4E51AD] text-white text-xs font-extrabold shadow-sm transition cursor-pointer">
+                  Buat RPP KBC Otomatis
+                </button>
+                <button id="kbcPrintBtn" type="button" class="hidden px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
+                  Cetak / Simpan PDF
+                </button>
+                <button id="kbcDownloadDocBtn" type="button" class="hidden px-4 py-2.5 rounded-2xl bg-[#7B7EFF] hover:bg-[#6A6DFF] text-white text-xs font-extrabold transition cursor-pointer">
+                  Unduh Paket KBC (.zip)
+                </button>
+                <span id="kbcActionHint" class="text-[11px] font-semibold text-rose-700">Unggah minimal 1 file acuan dasar KBC (PDF/ZIP/RAR) untuk mengaktifkan tombol pembuatan.</span>
+              </div>
+            </div>
+
+            <!-- Pratinjau Hasil RPP KBC -->
+            <div id="kbcPreviewCard" class="hidden bento-card rounded-3xl p-5 space-y-3 border border-[#3B3E8C]/25">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/6 pb-2.5">
+                <h4 class="text-sm font-extrabold text-[#111827]">Pratinjau Dokumen RPP / Modul Ajar KBC Otomatis</h4>
+                <span id="kbcPreviewMeta" class="text-[11px] font-bold text-[#3B3E8C]"></span>
+              </div>
+              <div id="kbcPreviewOutput" class="bg-white rounded-2xl border border-black/10 p-[30mm] overflow-x-auto text-black" style="font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.15;text-align:justify;"></div>
+            </div>
           </div>
         </section>
 
@@ -2963,25 +3407,22 @@
           <div class="bento-card rounded-3xl p-5 space-y-3 border border-[#9FA1FF]/45">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/6 pb-2.5">
               <div>
-                <h3 class="text-base font-extrabold text-[#111827]">Koneksi API Google Apps Script (Bebas Banner)</h3>
-                <p class="text-xs text-[#374151]">Hubungkan frontend mandiri ini (GitHub Pages / Vercel) ke deployment <code>Code_API.gs</code>.</p>
+                <h3 class="text-base font-extrabold text-[#111827]">Profil Guru &amp; Sekolah</h3>
+                <p class="text-xs text-[#374151]">Nama guru dan sekolah yang ditampilkan pada kartu sidebar aplikasi.</p>
               </div>
-              <span id="extApiBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Belum Terhubung</span>
+              <button id="saveTeacherProfileBtn" type="button" class="px-4 py-2 rounded-2xl bg-[#3B3E8C] hover:bg-[#4E51AD] text-white text-xs font-extrabold transition-colors cursor-pointer">
+                Simpan Profil
+              </button>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div class="md:col-span-2">
-                <label for="extApiUrlInput" class="block text-[11px] font-bold text-[#111827] mb-1">URL Web App API (<code>https://script.google.com/macros/s/.../exec</code>)</label>
-                <input id="extApiUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfy.../exec" class="w-full text-xs border border-black/10 rounded-xl px-3 py-2 bg-white/95 text-[#111827]" />
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div>
+                <label for="settingsTeacherName" class="block text-[11px] font-bold text-[#111827] mb-1">Nama Lengkap Guru</label>
+                <input id="settingsTeacherName" type="text" autocomplete="name" placeholder="Contoh: Budi Santoso, S.Pd." class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-black/12 text-xs font-semibold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#9FA1FF]/50 focus:border-[#3B3E8C]" />
               </div>
               <div>
-                <label for="extApiTokenInput" class="block text-[11px] font-bold text-[#111827] mb-1">Token API (opsional, <code>API_TOKEN</code>)</label>
-                <input id="extApiTokenInput" type="password" placeholder="••••••••" class="w-full text-xs border border-black/10 rounded-xl px-3 py-2 bg-white/95 text-[#111827]" />
+                <label for="settingsSchoolName" class="block text-[11px] font-bold text-[#111827] mb-1">Nama Sekolah / Instansi</label>
+                <input id="settingsSchoolName" type="text" placeholder="Contoh: SMP Negeri 1" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-black/12 text-xs font-semibold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#9FA1FF]/50 focus:border-[#3B3E8C]" />
               </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="saveExtApiBtn" type="button" class="px-3.5 py-2 rounded-xl bg-[#3B3E8C] hover:bg-[#7B7EFF] text-white text-xs font-bold transition">Simpan &amp; Uji Koneksi</button>
-              <button id="clearExtApiBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold transition">Putuskan</button>
-              <span id="extApiStatus" class="text-[11px] font-semibold text-[#374151]"></span>
             </div>
           </div>
 
@@ -3038,24 +3479,33 @@
 
             <div class="space-y-4">
               <div class="bento-card rounded-3xl p-5 space-y-4">
-                <div class="border-b border-black/6 pb-3">
-                  <h3 class="text-base font-extrabold text-[#111827]">Jadwal Mengajar</h3>
-                  <p class="text-xs text-[#111827]">Menjadi acuan otomatis untuk To-Do List Dashboard dan Absensi Harian.</p>
+                <div class="border-b border-black/6 pb-3 space-y-2">
+                  <div>
+                    <h3 class="text-base font-extrabold text-[#111827]">Jadwal Mengajar</h3>
+                    <p class="text-xs text-[#111827]">Menjadi acuan otomatis untuk To-Do List Dashboard, Absensi Harian, dan <strong>RPP KBC Otomatis</strong>.</p>
+                  </div>
+                  <div class="px-3 py-2 rounded-xl bg-[#D9F9DF]/70 border border-emerald-200 text-[11px] font-bold text-[#065F46]">
+                    Ketentuan JP: 1 JP Hari Senin – Kamis = 45 Menit &nbsp;|&nbsp; 1 JP Hari Jum'at = 35 Menit
+                  </div>
                 </div>
 
-                <form id="addJadwalForm" class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#AEE2FF]/55 p-3 rounded-2xl border border-white/75">
+                <form id="addJadwalForm" class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-[#AEE2FF]/55 p-3 rounded-2xl border border-white/75">
                   <select id="newJadwalHari" class="text-xs border border-black/10 rounded-xl px-2 py-2 bg-white font-semibold">
-                    <option value="Senin">Senin</option>
-                    <option value="Selasa">Selasa</option>
-                    <option value="Rabu">Rabu</option>
-                    <option value="Kamis">Kamis</option>
-                    <option value="Jumat">Jumat</option>
-                    <option value="Sabtu">Sabtu</option>
+                    <option value="Senin">Senin (45m/JP)</option>
+                    <option value="Selasa">Selasa (45m/JP)</option>
+                    <option value="Rabu">Rabu (45m/JP)</option>
+                    <option value="Kamis">Kamis (45m/JP)</option>
+                    <option value="Jumat">Jum'at (35m/JP)</option>
+                    <option value="Sabtu">Sabtu (45m/JP)</option>
                   </select>
-                  <input id="newJadwalJam" type="text" placeholder="07:30-08:50" class="text-xs border border-black/10 rounded-xl px-2 py-2 bg-white" required />
+                  <input id="newJadwalJam" type="text" placeholder="07:30-09:00" class="text-xs border border-black/10 rounded-xl px-2 py-2 bg-white" required />
+                  <input id="newJadwalJp" type="number" min="1" max="12" value="2" title="Jumlah JP" placeholder="JP" class="text-xs border border-black/10 rounded-xl px-2 py-2 bg-white font-bold text-center" required />
                   <select id="newJadwalMapel" class="text-xs border border-black/10 rounded-xl px-2 py-2 bg-white font-semibold"></select>
                   <select id="newJadwalKelas" class="text-xs border border-black/10 rounded-xl px-2 py-2 bg-white font-semibold"></select>
-                  <button type="submit" class="col-span-2 sm:col-span-4 py-2 rounded-xl bg-[#3B3E8C] hover:bg-[#9FA1FF] text-white text-xs font-bold">+ Tambah Jadwal Mengajar</button>
+                  <div id="newJadwalDurasiHint" class="col-span-2 sm:col-span-5 text-[11px] font-bold text-[#3B3E8C] px-1">
+                    Durasi otomatis: 2 JP × 45 menit = 90 menit (Senin–Kamis)
+                  </div>
+                  <button type="submit" class="col-span-2 sm:col-span-5 py-2 rounded-xl bg-[#3B3E8C] hover:bg-[#9FA1FF] text-white text-xs font-bold">+ Tambah Jadwal Mengajar</button>
                 </form>
 
                 <div id="jadwalListContainer" class="space-y-2 max-h-60 overflow-y-auto"></div>
@@ -3418,6 +3868,7 @@
 
       const headerNameEl = document.getElementById('headerWebName');
       if (headerNameEl) headerNameEl.textContent = webName;
+      if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
       const bcBrandEl = document.getElementById('bcBrand');
       if (bcBrandEl) bcBrandEl.textContent = webName;
       document.title = `${webName} — Sistem Terpadu Pembelajaran & Nilai`;
@@ -3853,6 +4304,13 @@
           siswaMutasiAnchor: { elId: 'siswaMutasiPane', label: 'Mutasi Kelas / Naik Kelas' }
         }
       },
+      administrasi: {
+        defaultTarget: 'adminArsipAnchor',
+        items: {
+          adminArsipAnchor: { elId: 'adminSubTabArsip', label: 'Arsip & Ekstrak File' },
+          adminRppKbcAnchor: { elId: 'adminSubTabRppKbc', label: 'RPP KBC Otomatis' }
+        }
+      },
       ljk: {
         defaultTarget: 'ljkScanAnchor',
         items: {
@@ -3998,7 +4456,7 @@
       if (tabName === 'nilai') renderNilai();
       if (tabName === 'siswa') renderSiswa();
       if (tabName === 'rdm') renderRdmTab();
-      if (tabName === 'administrasi') renderAdminDocs();
+      if (tabName === 'administrasi') { renderAdminDocs(); if (typeof initRppKbcSubTab === 'function') initRppKbcSubTab(); }
       if (tabName === 'pengolahan') renderPengolahanNilai();
       if (tabName === 'ljk') renderLjk();
       if (tabName === 'pengaturan') renderPengaturan();
@@ -7106,6 +7564,31 @@
 
     // ==================== PENGATURAN ====================
     function renderPengaturan() {
+      const tNameEl = document.getElementById('settingsTeacherName');
+      const sNameEl = document.getElementById('settingsSchoolName');
+      if (tNameEl) tNameEl.value = (state.settings && state.settings.teacherName) || '';
+      if (sNameEl) sNameEl.value = (state.settings && state.settings.schoolName) || '';
+      const saveProfBtn = document.getElementById('saveTeacherProfileBtn');
+      if (saveProfBtn && !saveProfBtn.dataset.bound) {
+        saveProfBtn.dataset.bound = '1';
+        saveProfBtn.addEventListener('click', () => {
+          const tn = (document.getElementById('settingsTeacherName')?.value || '').trim();
+          const sn = (document.getElementById('settingsSchoolName')?.value || '').trim();
+          if (tn && (/^[=+\-@]/.test(tn) || /<|>|--|'/.test(tn))) {
+            return showToast('Nama guru mengandung karakter yang tidak diizinkan.', 'error');
+          }
+          if (sn && (/^[=+\-@]/.test(sn) || /<|>|--|'/.test(sn))) {
+            return showToast('Nama sekolah mengandung karakter yang tidak diizinkan.', 'error');
+          }
+          if (!state.settings) state.settings = {};
+          state.settings.teacherName = tn;
+          state.settings.schoolName = sn;
+          saveState();
+          if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
+          showToast('Profil guru & sekolah berhasil disimpan.', 'success');
+        });
+      }
+
       document.getElementById('newMapelClassesChecks').innerHTML = ALL_CLASSES.map(c => `
         <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-black/10 text-xs font-semibold cursor-pointer">
           <input type="checkbox" value="${c}" class="new-mapel-cls-cb rounded" checked />
@@ -7142,16 +7625,22 @@
       if (state.schedules.length === 0) {
         jListEl.innerHTML = `<div class="text-xs text-[#111827] italic">Belum ada jadwal mengajar.</div>`;
       } else {
-        jListEl.innerHTML = state.schedules.map(j => `
+        jListEl.innerHTML = state.schedules.map(j => {
+          const jpVal = Number(j.jp) > 0 ? Number(j.jp) : 2;
+          const mntPerJp = getMenitPerJpByHari(j.hari);
+          const totalMnt = Number(j.totalMenit) > 0 ? Number(j.totalMenit) : (jpVal * mntPerJp);
+          const hariLbl = normalizeHariKey(j.hari) === 'jumat' ? "Jum'at" : j.hari;
+          return `
           <div class="p-2.5 rounded-2xl border border-white/75 bg-[#AEE2FF]/55 flex items-center justify-between gap-2 text-xs">
-            <div>
-              <span class="px-2 py-0.5 rounded-lg bg-[#3B3E8C] text-white font-bold">${escapeHtml(j.hari)}</span>
+            <div class="min-w-0">
+              <span class="px-2 py-0.5 rounded-lg bg-[#3B3E8C] text-white font-bold">${escapeHtml(hariLbl)}</span>
               <span class="ml-1.5 font-extrabold text-[#111827]">${escapeHtml(j.mapel)}</span>
               <span class="text-[#111827]">· Kelas ${escapeHtml(j.kelas)} · ${escapeHtml(j.jam)}</span>
+              <span class="ml-1 inline-block px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">${jpVal} JP · ${totalMnt} mnt (${mntPerJp}m/JP)</span>
             </div>
-            <button type="button" data-id="${escapeHtml(j.id)}" onclick="deleteJadwal(this.dataset.id)" class="text-rose-600 hover:text-rose-800 font-bold">Hapus</button>
-          </div>
-        `).join('');
+            <button type="button" data-id="${escapeHtml(j.id)}" onclick="deleteJadwal(this.dataset.id)" class="shrink-0 text-rose-600 hover:text-rose-800 font-bold">Hapus</button>
+          </div>`;
+        }).join('');
       }
 
       document.getElementById('driveFolderNameInput').value = state.driveSettings.folderName || '';
@@ -8355,18 +8844,35 @@
       });
 
       document.getElementById('newJadwalMapel').addEventListener('change', updateJadwalKelasDropdown);
+      const updateNewJadwalDurasiHint = () => {
+        const h = document.getElementById('newJadwalHari')?.value || 'Senin';
+        const jp = Math.max(1, parseInt(document.getElementById('newJadwalJp')?.value || '2', 10) || 2);
+        const mnt = getMenitPerJpByHari(h);
+        const total = jp * mnt;
+        const ket = normalizeHariKey(h) === 'jumat' ? "Jum'at" : 'Senin–Kamis';
+        const hintEl = document.getElementById('newJadwalDurasiHint');
+        if (hintEl) hintEl.textContent = `Durasi otomatis: ${jp} JP × ${mnt} menit = ${total} menit (${ket})`;
+      };
+      document.getElementById('newJadwalHari')?.addEventListener('change', updateNewJadwalDurasiHint);
+      document.getElementById('newJadwalJp')?.addEventListener('input', updateNewJadwalDurasiHint);
+      updateNewJadwalDurasiHint();
+
       document.getElementById('addJadwalForm').addEventListener('submit', e => {
         e.preventDefault();
         const hari = document.getElementById('newJadwalHari').value;
         const jam = document.getElementById('newJadwalJam').value.trim();
+        const jp = Math.max(1, Math.min(12, parseInt(document.getElementById('newJadwalJp')?.value || '2', 10) || 2));
         const mapel = document.getElementById('newJadwalMapel').value;
         const kelas = document.getElementById('newJadwalKelas').value;
         if (!jam || !mapel || !kelas) return;
-        state.schedules.push({ id: 'J' + Date.now(), hari, jam, mapel, kelas });
+        const menitPerJp = getMenitPerJpByHari(hari);
+        const totalMenit = jp * menitPerJp;
+        state.schedules.push({ id: 'J' + Date.now(), hari, jam, jp, menitPerJp, totalMenit, mapel, kelas });
         saveState();
         document.getElementById('newJadwalJam').value = '';
         renderPengaturan();
-        showToast('Jadwal mengajar ditambahkan.');
+        if (typeof renderKbcJadwalOptions === 'function') renderKbcJadwalOptions();
+        showToast(`Jadwal ditambahkan (${jp} JP · ${totalMenit} menit).`);
       });
 
       document.getElementById('saveDriveFolderBtn').addEventListener('click', async function () {
@@ -9723,107 +10229,60 @@
 
   
     /* === Smart Sidebar Navigation: Hover Expand + Click Pin (3 detik tanpa interaksi) === */
-    (function initNavAutoCollapse() {
-      const SIDEBAR_IDLE_MS = 3000;
-      let collapseTimer = null;
-      let isPinned = false;
-      let isHovered = false;
-
+    (function initNavPermanentToggle() {
+      const NAV_PREF_KEY = 'ag_nav_collapsed_v1';
       const getRail = () => document.getElementById('navSidebarRail');
+      const getBtn = () => document.getElementById('btnToggleNavPanel');
       const isDesktop = () => window.matchMedia && window.matchMedia('(min-width: 768px)').matches;
 
-      function clearCollapseTimer() {
-        if (collapseTimer) {
-          clearTimeout(collapseTimer);
-          collapseTimer = null;
+      function readSavedCollapsed() {
+        try { return localStorage.getItem(NAV_PREF_KEY) === '1'; } catch (_) { return false; }
+      }
+      function saveCollapsed(val) {
+        try { localStorage.setItem(NAV_PREF_KEY, val ? '1' : '0'); } catch (_) {}
+      }
+
+      function applyNavState(collapsed) {
+        const rail = getRail();
+        const btn = getBtn();
+        if (!rail) return;
+
+        const effectiveCollapsed = isDesktop() ? Boolean(collapsed) : false;
+        rail.classList.toggle('nav-collapsed', effectiveCollapsed);
+
+        if (btn) {
+          btn.setAttribute('aria-expanded', effectiveCollapsed ? 'false' : 'true');
+          btn.setAttribute('aria-label', effectiveCollapsed ? 'Buka panel navigasi' : 'Tutup panel navigasi');
+          btn.title = effectiveCollapsed ? 'Buka Panel' : 'Tutup Panel';
+          btn.innerHTML = effectiveCollapsed
+            ? '<i data-lucide="panel-left-open" class="w-4 h-4 shrink-0 text-[#374151]"></i><span class="nav-toggle-panel-label">Buka Panel</span>'
+            : '<i data-lucide="panel-left-close" class="w-4 h-4 shrink-0 text-[#374151]"></i><span class="nav-toggle-panel-label">Tutup Panel</span>';
         }
-      }
-
-      function collapseRail() {
-        const rail = getRail();
-        if (!rail || !isDesktop()) return;
-        isPinned = false;
-        rail.classList.add('nav-collapsed');
-      }
-
-      function expandRail() {
-        const rail = getRail();
-        if (!rail || !isDesktop()) return;
-        rail.classList.remove('nav-collapsed');
-      }
-
-      function startPinTimer() {
-        clearCollapseTimer();
-        if (!isDesktop()) return;
-        collapseTimer = setTimeout(() => {
-          if (!isHovered) {
-            collapseRail();
-          } else {
-            // If cursor is still hovering after 3s, unpin so it collapses when cursor leaves
-            isPinned = false;
-          }
-        }, SIDEBAR_IDLE_MS);
+        if (window.lucide) lucide.createIcons();
       }
 
       function attach() {
         const rail = getRail();
+        const btn = getBtn();
         if (!rail) return;
 
-        // Default desktop state: mulai dalam keadaan mengecil (ikon ramping)
-        if (isDesktop()) {
-          rail.classList.add('nav-collapsed');
+        let isCollapsed = readSavedCollapsed();
+        applyNavState(isCollapsed);
+
+        if (btn && !btn.dataset.bound) {
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!isDesktop()) return;
+            isCollapsed = !rail.classList.contains('nav-collapsed');
+            saveCollapsed(isCollapsed);
+            applyNavState(isCollapsed);
+          });
         }
 
-        let hoverLeaveTimer = null;
-        // Hover: membesar saat kursor masuk, mengecil saat kursor keluar (jika tidak sedang di-pin klik)
-        rail.addEventListener('mouseenter', () => {
-          if (!isDesktop()) return;
-          if (hoverLeaveTimer) { clearTimeout(hoverLeaveTimer); hoverLeaveTimer = null; }
-          isHovered = true;
-          clearCollapseTimer();
-          expandRail();
-        });
-        rail.addEventListener('mouseleave', () => {
-          if (!isDesktop()) return;
-          isHovered = false;
-          if (isPinned) {
-            startPinTimer();
-          } else {
-            if (hoverLeaveTimer) clearTimeout(hoverLeaveTimer);
-            hoverLeaveTimer = setTimeout(() => {
-              if (!isHovered && !isPinned) collapseRail();
-            }, 120);
-          }
-        });
-
-        // Klik di dalam navigasi: tahan ukuran asli selama 3 detik tanpa interaksi
-        rail.addEventListener('click', () => {
-          if (!isDesktop()) return;
-          isPinned = true;
-          expandRail();
-          startPinTimer();
-        });
-
-        // Interaksi keyboard/scroll di dalam navigasi saat pinned mereset hitung mundur 3 detik
-        ['focusin', 'keydown', 'wheel'].forEach((evtName) => {
-          rail.addEventListener(evtName, () => {
-            if (!isDesktop() || !isPinned) return;
-            startPinTimer();
-          }, { passive: true });
-        });
-
         window.addEventListener('resize', () => {
-          if (!isDesktop()) {
-            clearCollapseTimer();
-            isPinned = false;
-            isHovered = false;
-            rail.classList.remove('nav-collapsed');
-          } else if (!isHovered && !isPinned) {
-            rail.classList.add('nav-collapsed');
-          }
+          applyNavState(readSavedCollapsed());
         });
-
-        if (window.lucide) lucide.createIcons();
       }
 
       if (document.readyState === 'loading') {
@@ -9904,16 +10363,33 @@
   
     // === Grouped Menu Search & Bottom Profile Card (TERORGANISIR 02/05) ===
     function syncSidebarProfileCard() {
+      const rawTeacher = (typeof state !== 'undefined' && state.settings && (state.settings.teacherName || state.settings.guruNama || state.settings.namaGuru)) || '';
+      const rawSchool = (typeof state !== 'undefined' && state.settings && (state.settings.schoolName || state.settings.namaSekolah)) || '';
+      const teacher = String(rawTeacher).trim() || 'Guru';
+      const school = String(rawSchool).trim() || (typeof state !== 'undefined' && state.settings && (state.settings.subject || state.settings.mapel)) || 'Administrasi Guru';
+
       const nameEl = document.getElementById('sidebarProfileName');
       const subEl = document.getElementById('sidebarProfileSub');
       const avatarEl = document.getElementById('sidebarProfileAvatar');
-      if (!nameEl || !subEl || !avatarEl) return;
-      const teacher = (typeof state !== 'undefined' && state.settings && (state.settings.teacherName || state.settings.guruNama || state.settings.namaGuru)) || 'Guru';
-      const school = (typeof state !== 'undefined' && state.settings && (state.settings.schoolName || state.settings.namaSekolah || state.settings.subject || state.settings.mapel)) || 'Administrasi Guru';
-      nameEl.textContent = teacher;
-      subEl.textContent = school;
-      const initials = String(teacher).trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'GR';
-      avatarEl.textContent = initials;
+      if (nameEl) nameEl.textContent = teacher;
+      if (subEl) subEl.textContent = school;
+      if (avatarEl) {
+        const initials = teacher.split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'GR';
+        avatarEl.textContent = initials;
+      }
+
+      const hTeacherEl = document.getElementById('headerTeacherName');
+      const hSchoolEl = document.getElementById('headerSchoolName');
+      if (hTeacherEl) {
+        const tVal = String(rawTeacher).trim();
+        hTeacherEl.textContent = tVal;
+        hTeacherEl.classList.toggle('hidden', !tVal);
+      }
+      if (hSchoolEl) {
+        const sVal = String(rawSchool).trim();
+        hSchoolEl.textContent = sVal;
+        hSchoolEl.classList.toggle('hidden', !sVal);
+      }
     }
 
     function initGroupedNavSearch() {
@@ -10434,12 +10910,16 @@
       if (regForm) {
         regForm.addEventListener('submit', async e => {
           e.preventDefault();
-          const name = (document.getElementById('agRegName').value || '').trim();
-          const school = (document.getElementById('agRegSchool').value || '').trim();
           const email = (document.getElementById('agRegEmail').value || '').trim().toLowerCase();
           const pw = document.getElementById('agRegPassword').value || '';
+          const regNameEl = document.getElementById('agRegName');
+          const regSchoolEl = document.getElementById('agRegSchool');
+          const fallbackName = email.includes('@')
+            ? email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).trim()
+            : 'Guru';
+          const name = (regNameEl ? regNameEl.value : '').trim() || fallbackName || 'Guru';
+          const school = (regSchoolEl ? regSchoolEl.value : '').trim() || ((typeof state !== 'undefined' && state && state.settings && state.settings.schoolName) || '');
 
-          if (name.length < 2) return agShowAuthMessage('agRegMsg', 'Masukkan nama lengkap guru.', 'error');
           const emailRe = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}$/i;
           if (/^[=+\-@]/.test(name) || /<|>|--|'/.test(name)) return agShowAuthMessage('agRegMsg', 'Nama mengandung karakter yang tidak diizinkan.', 'error');
           if (!emailRe.test(email)) return agShowAuthMessage('agRegMsg', 'Format email tidak valid (contoh: nama@gmail.com).', 'error');
@@ -10504,6 +10984,39 @@
         });
       }
 
+      // Remember email ONLY (never store password in localStorage or code)
+      const AG_REMEMBER_EMAIL_KEY = 'ag_remember_email_v1';
+      function agApplyRememberedEmail() {
+        try {
+          const emailInput = document.getElementById('agLoginEmail');
+          const chk = document.getElementById('agRememberEmail');
+          const saved = (localStorage.getItem(AG_REMEMBER_EMAIL_KEY) || '').trim().toLowerCase();
+          if (saved && emailInput && !emailInput.value) {
+            emailInput.value = saved;
+            if (chk) chk.checked = true;
+          }
+        } catch (_) {}
+      }
+      function agSaveRememberedEmail(email) {
+        try {
+          const chk = document.getElementById('agRememberEmail');
+          if (chk && chk.checked && email) {
+            localStorage.setItem(AG_REMEMBER_EMAIL_KEY, String(email).trim().toLowerCase());
+          } else {
+            localStorage.removeItem(AG_REMEMBER_EMAIL_KEY);
+          }
+        } catch (_) {}
+      }
+      const remChk = document.getElementById('agRememberEmail');
+      if (remChk) {
+        remChk.addEventListener('change', () => {
+          if (!remChk.checked) {
+            try { localStorage.removeItem(AG_REMEMBER_EMAIL_KEY); } catch (_) {}
+          }
+        });
+      }
+      agApplyRememberedEmail();
+
       // Login form submission
       const loginForm = document.getElementById('agLoginForm');
       if (loginForm) {
@@ -10523,6 +11036,7 @@
                 return agShowAuthMessage('agLoginMsg', (res && res.error) || 'Login server gagal.', 'error');
               }
               const user = res.user || { email, name: 'Guru', school: '' };
+              agSaveRememberedEmail(email);
               agSetSessionToken(res.sessionToken || '');
               agSetSession({ ...user, mode: 'server', ts: Date.now() });
               if (typeof state !== 'undefined' && state && state.settings) {
@@ -10561,6 +11075,7 @@
             if (found.school) state.settings.schoolName = found.school;
           }
           if (typeof syncSidebarProfileCard === 'function') syncSidebarProfileCard();
+          agSaveRememberedEmail(found.email);
           agSetSession({ email: found.email, name: found.name, school: found.school, mode: 'local', ts: Date.now() });
           agShowAuthMessage('agLoginMsg', 'Berhasil masuk. Memuat ruang kerja...', 'success');
           setTimeout(() => {
@@ -10603,6 +11118,1431 @@
       setTimeout(syncSidebarProfileCard, 1000);
     });
 
-  </script>
+  
+    // ==================== KETENTUAN JP & RPP KBC OTOMATIS ====================
+    function normalizeHariKey(hari) {
+      return String(hari || '').toLowerCase().replace(/[^a-z]/g, '');
+    }
+
+    function getMenitPerJpByHari(hari) {
+      return normalizeHariKey(hari) === 'jumat' ? 35 : 45;
+    }
+
+    const KBC_PANCA_CINTA = [
+      { id: 'pc1', label: 'Topik 1: Cinta Allah Swt. dan Rasul-Nya', group: 'Sumber Cinta' },
+      { id: 'pc2', label: 'Topik 2: Cinta Ilmu', group: 'Tanda Cinta' },
+      { id: 'pc3', label: 'Topik 3: Cinta Lingkungan', group: 'Tanda Cinta' },
+      { id: 'pc4', label: 'Topik 4: Cinta Diri dan Sesama Manusia', group: 'Tali Cinta' },
+      { id: 'pc5', label: 'Topik 5: Cinta Tanah Air', group: 'Tali Cinta' }
+    ];
+
+    const KBC_DPL_LIST = [
+      'DPL 1: Keimanan & Ketakwaan',
+      'DPL 2: Kewargaan',
+      'DPL 3: Penalaran Kritis',
+      'DPL 4: Kreativitas',
+      'DPL 5: Kolaborasi',
+      'DPL 6: Kemandirian',
+      'DPL 7: Kesehatan',
+      'DPL 8: Komunikasi'
+    ];
+
+    const KBC_MODEL_SYNTAX = {
+      'Discovery Learning': ['Stimulus', 'Identifikasi Masalah', 'Pengumpulan Data', 'Pengolahan Data', 'Pembuktian & Simpulan'],
+      'Problem Based Learning (PBL)': ['Orientasi pada Masalah', 'Mengorganisasi Murid Belajar', 'Penyelidikan Mandiri/Kelompok', 'Mengembangkan & Menyajikan Karya', 'Analisis & Evaluasi Pemecahan Masalah'],
+      'Project Based Learning (PjBL) — FIDS': ['Feel (Menumbuhkan Empati)', 'Imagine (Merancang Gagasan)', 'Do (Aksi & Karya Nyata)', 'Share (Presentasi & Apresiasi)'],
+      'Experiential Learning — ARKA': ['Aktivitas (Pengalaman Langsung)', 'Refleksi (Memaknai Pengalaman)', 'Konsep (Konstruksi Pengetahuan)', 'Aplikasi (Penerapan Nyata)'],
+      'LOK-R': ['Literasi (Membaca/Menyimak Konteks)', 'Orientasi (Mengidentifikasi Konsep)', 'Kolaborasi (Diskusi & Kreasi)', 'Refleksi (Makna & Komitmen Cinta)'],
+      'Cooperative Learning': ['Menyampaikan Tujuan & Motivasi', 'Menyajikan Informasi', 'Mengorganisasi Kelompok', 'Membimbing Kelompok Belajar', 'Evaluasi & Penghargaan'],
+      'Inquiry Learning': ['Orientasi', 'Merumuskan Masalah', 'Mengajukan Hipotesis', 'Mengumpulkan & Menguji Data', 'Merumuskan Kesimpulan']
+    };
+
+    const KBC_IPS_REF_DB = {"7": {"cp": [{"elemen": "Pemahaman Konsep", "deskripsi": "Mata pelajaran IPS diawali dengan pemahaman mendalam terhadap materi meliputi definisi dan konsep yang dikaitkan dengan peristiwa dan fenomena manusia pada bidang sosial, ekonomi, budaya, dan lingkungan. Pemahaman konsep mata pelajaran IPS difokuskan pada materi yang akan digunakan untuk menjawab pertanyaan kunci sehingga perlu direkomendasikan materi ajar yang relevan. Elemen pemahaman konsep mengarahkan murid untuk dapat mendefinisikan, menafsirkan, dan merumuskan konsep atau teori dengan bahasa mereka sendiri. Pada elemen ini, murid tidak hanya hafal secara verbal, tetapi juga memahami konsep dan konteks dari masalah atau fakta yang ditanyakan."}, {"elemen": "Keterampilan Proses", "deskripsi": "Pendekatan keterampilan proses adalah pendekatan yang fokus pada proses belajar, aktivitas, dan kreativitas murid dalam memperoleh pengetahuan, nilai, dan sikap, serta mengaplikasikannya dalam kehidupan sehari-hari. Keterampilan proses dalam mata pelajaran IPS meliputi kegiatan mengamati, menanya, mengumpulkan informasi, mengorganisasikan, menarik kesimpulan, mengomunikasikan, mengevaluasi, merefleksi, dan merencanakan projek lanjutan untuk memahami lebih dalam peristiwa dan fenomena yang terjadi pada kehidupan manusia. Hal ini untuk mempersiapkan murid menjadi warga negara yang berpartisipasi secara cerdas dalam masyarakat yang berkebinekaan global."}], "rows": [{"sem": "I (Ganjil)", "bab": "Bab 1 : Keluarga Awal Kehidupan", "atp": "Peserta didik mampu mendeskripsikan sejarah asal usul keluarga, menumbuhkan rasa syukur dan penghargaan terhadap identitas diri, serta membuat silsilah keluarga sebagai wujud cinta kasih pada leluhur.", "materi": "Sejarah dan Silsilah Keluarga", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Keluarga Awal Kehidupan", "atp": "Peserta didik mampu mendeskripsikan sejarah asal usul keluarga, menumbuhkan rasa syukur dan penghargaan terhadap identitas diri, serta membuat silsilah keluarga sebagai wujud cinta kasih pada leluhur.", "materi": "Lokasi Absolut dan Relatif", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Keluarga Awal Kehidupan", "atp": "Peserta didik mampu menerangkan letak dan luas, mengidentifikasi cuaca dan iklim, serta menganalisis kondisi geologis wilayah Indonesia, untuk menumbuhkan empati dan kesiapsiagaan dalam menghadapi potensi alam.", "materi": "Kondisi Geografis dan Geologis Indonesia", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Keluarga Awal Kehidupan", "atp": "Peserta didik mampu mengidentifikasi komponen peta dan menganalisis fungsi peta, menggunakannya sebagai alat untuk membangun kesadaran kolektif akan konektivitas wilayah.", "materi": "Komponen dan Fungsi Peta", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Keluarga Awal Kehidupan", "atp": "Peserta didik mampu menjelaskan definisi sejarah lisan dan mengidentifikasi jenis-jenis sumber sejarah lisan, serta mengasah keterampilan mendengarkan dengan penuh cinta dan rasa hormat terhadap narasi orang lain.", "materi": "Sejarah Lisan dan Sumbernya", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Keluarga Awal Kehidupan", "atp": "Peserta didik mampu menjelaskan hakikat manusia sebagai makhluk sosial dan makhluk ekonomi yang bermoral, menjadikannya landasan untuk mengembangkan tindakan ekonomi yang berempati dan bertanggung jawab sosial.", "materi": "Manusia sebagai Makhluk Sosial dan Ekonomi", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Keluarga Awal Kehidupan", "atp": "Peserta didik mampu menerangkan hakikat sosialisasi, mengidentifikasi agen-agen sosialisasi, dan menganalisis proses sosialisasi, sebagai langkah membangun komunikasi yang penuh kasih dan saling memahami dalam masyarakat.", "materi": "Proses dan Agen Sosialisasi", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Keluarga Awal Kehidupan", "atp": "Peserta didik mampu menjelaskan nilai dan norma, mengidentifikasi jenis-jenisnya, dan menganalisis peranannya dalam kehidupan, untuk menumbuhkan kesadaran moral dan etika yang adil dalam berinteraksi", "materi": "Nilai dan Norma dalam Masyarakat", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Keluarga Awal Kehidupan", "atp": "Peserta didik mampu menganalisis faktor penyebab terjadinya interaksi antar wilayah dan mengemukakan contohnya, sebagai bentuk penguatan rasa persatuan dan kepedulian antar daerah.", "materi": "Interaksi Antar wilayah", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Keluarga Awal Kehidupan", "atp": "Peserta didik mampu menjelaskan definisi kebutuhan, mengidentifikasi jenis-jenisnya, menganalisis faktor yang memengaruhinya, dan menunjukkan jenis-jenis alat pemuas kebutuhan, dengan menumbuhkan sikap syukur dan pengendalian diri terhadap keinginan yang tidak terbatas.", "materi": "Kebutuhan Manusia dan Alat Pemuasnya", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Keberagaman Lingkungan Sekitar", "atp": "Peserta didik mampu membandingkan persamaan dan perbedaan fenomena lingkungan sekitar sebagai proses geografis, dan menginternalisasi sikap toleransi dan penghargaan terhadap keberagaman alam.", "materi": "Fenomena Lingkungan sebagai Proses Geografis", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Keberagaman Lingkungan Sekitar", "atp": "Peserta didik mampu menjelaskan proses interaksi sosial berdasarkan karakteristik ruang, dan membangun sikap inklusif dan penghargaan terhadap perbedaan interaksi di berbagai latar ruang.", "materi": "Interaksi Sosial Berdasarkan Ruang", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Keberagaman Lingkungan Sekitar", "atp": "Peserta didik mampu membandingkan persamaan dan perbedaan fenomena lingkungan sekitar terkait upaya pelestarian lingkungan, menumbuhkan rasa cinta dan tanggung jawab untuk menjaga kelestarian alam sebagai aset bersama.", "materi": "Upaya Pelestarian Lingkungan", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Keberagaman Lingkungan Sekitar", "atp": "Peserta didik mampu mengidentifikasi kehidupan masyarakat masa Praaksara pada aspek sosial-ekonomi, dan menumbuhkan apresiasi terhadap perjuangan hidup dan nilai-nilai kolektif para leluhur.", "materi": "Kehidupan Masyarakat Masa Praaksara", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Keberagaman Lingkungan Sekitar", "atp": "Peserta didik mampu menganalisis asal muasal bangsa Indonesia dan persebarannya (diaspora), untuk menguatkan rasa bangga dan cinta terhadap akar budaya bangsa.", "materi": "Asal Muasal dan Diaspora Bangsa Indonesia", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Keberagaman Lingkungan Sekitar", "atp": "Peserta didik mampu menganalisis konsep dan tujuan pembangunan berkelanjutan, serta mempraktikkan tindakan nyata yang berempati terhadap generasi mendatang.", "materi": "Konsep dan Tujuan Pembangunan Berkelanjutan", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Keberagaman Lingkungan Sekitar", "atp": "Peserta didik mampu menganalisis masalah kelangkaan sumber daya dan kebutuhan manusia yang tidak terbatas, menumbuhkan sikap peduli dan bijaksana dalam pemanfaatan sumber daya.", "materi": "Kelangkaan Sumber Daya", "jp": 6}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Keberagaman Lingkungan Sekitar", "atp": "Peserta didik mampu membuat langkah pencegahan kelangkaan sumber daya dan mengevaluasi masalah pokok ekonomi, mengarahkan pada solusi yang adil dan berkelanjutan bagi semua.", "materi": "Pencegahan Kelangkaan dan Masalah Pokok Ekonomi", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 3 : Potensi Ekonomi Lingkungan", "atp": "Menjelaskan potensi sumber daya alam di Indonesia dan menganalisis penyebab perubahannya, serta menumbuhkan kesadaran ekologis dan kepedulian terhadap keberlangsungan alam.", "materi": "Potensi dan Perubahan Sumber Daya Alam", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 3 : Potensi Ekonomi Lingkungan", "atp": "Menguraikan aktivitas kehidupan masyarakat pada masa Hindu-Buddha di Indonesia, serta mengambil nilai-nilai luhur dan kearifan dari peradaban masa lalu untuk dikontekstualisasikan.", "materi": "Kehidupan Masyarakat Masa Hindu-Buddha", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 3 : Potensi Ekonomi Lingkungan", "atp": "Menguraikan aktivitas kehidupan masyarakat pada masa Islam di Indonesia, serta mengambil nilai-nilai moral dan persaudaraan dari peradaban masa lalu.", "materi": "Kehidupan Masyarakat Masa Islam", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 3 : Potensi Ekonomi Lingkungan", "atp": "Mengidentifikasi kegiatan ekonomi (produksi, distribusi, konsumsi), menumbuhkan etika berusaha yang jujur dan adil untuk kemakmuran bersama.", "materi": "Kegiatan Ekonomi", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 3 : Potensi Ekonomi Lingkungan", "atp": "Mengidentifikasi pelaku ekonomi dan peran mereka dalam perekonomian, serta menganalisis peran tersebut dalam perspektif gotong royong dan kontribusi positif terhadap kesejahteraan.", "materi": "Pelaku dan Peran Ekonomi", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 3 : Potensi Ekonomi Lingkungan", "atp": "Menganalisis peran masyarakat dalam rantai ekonomi melalui konsep permintaan, penawaran, harga, dan pasar, untuk mendorong transaksi yang saling menguntungkan dan penuh amanah.", "materi": "Permintaan, Penawaran, Harga, dan Pasar", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 3 : Potensi Ekonomi Lingkungan", "atp": "Menjelaskan konsep status, peran sosial, diferensiasi, dan stratifikasi sosial dalam masyarakat, dan menumbuhkan sikap menghargai harkat dan martabat setiap individu tanpa memandang lapisan sosial.", "materi": "Struktur Sosial (Status, Peran, Diferensiasi, Stratifikasi)", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 4 : Pemberdayaan Masyarakat", "atp": "Peserta didik mampu menganalisis pengaruh faktor geografis (isolasi, iklim, letak) terhadap keragaman sosial budaya di Indonesia, serta menguatkan semangat persatuan dalam keberagaman (Bhinneka Tunggal Ika).", "materi": "Pengaruh Faktor Geografis pada Keragaman Budaya", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 4 : Pemberdayaan Masyarakat", "atp": "Peserta didik mampu mengidentifikasi jenis-jenis keragaman budaya dan tujuh unsur kebudayaan universal, menumbuhkan rasa cinta dan penghargaan yang mendalam terhadap warisan budaya.", "materi": "Jenis Keragaman dan Unsur Universal Kebudayaan", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 4 : Pemberdayaan Masyarakat", "atp": "Peserta didik mampu mengidentifikasi sejarah lokal dan menganalisis peran, sifat, serta nilai-nilai keteladanan dari tokoh lokal (Contoh: Sultan Nuku), untuk meneladani sifat kepahlawanan dan pengorbanan.", "materi": "Sejarah dan Keteladanan Tokoh Lokal (Sultan Nuku)", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 4 : Pemberdayaan Masyarakat", "atp": "Peserta didik mampu mengidentifikasi sejarah lokal dan menganalisis peran, sifat, serta nilai-nilai keteladanan dari tokoh lokal lainnya, untuk memperkaya inspirasi akan nilai-nilai kebajikan lokal.", "materi": "Sejarah dan Keteladanan Tokoh Lokal Lainnya", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 4 : Pemberdayaan Masyarakat", "atp": "Peserta didik mampu mengidentifikasi dan menganalisis permasalahan kehidupan sosial budaya (eksploitasi pembangunan, kesenjangan sosial, kemiskinan), serta memunculkan empati dan keinginan untuk berpihak pada keadilan sosial.", "materi": "Permasalahan Sosial Budaya (Kemiskinan, Kesenjangan)", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 4 : Pemberdayaan Masyarakat", "atp": "Peserta didik mampu mengidentifikasi dan menganalisis permasalahan kehidupan sosial budaya (eksploitasi pembangunan, kesenjangan sosial, kemiskinan), serta memunculkan empati dan keinginan untuk berpihak pada keadilan sosial.", "materi": "Permasalahan Sosial Budaya (Gender, Kenakalan Remaja)", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 4 : Pemberdayaan Masyarakat", "atp": "Peserta didik mampu menjelaskan konsep dasar pemberdayaan masyarakat melalui literasi keuangan, menumbuhkan kemandirian dan tanggung jawab dalam mengelola sumber daya secara bijak.", "materi": "Pemberdayaan Masyarakat dan Literasi Keuangan", "jp": 6}, {"sem": "II (Genap)", "bab": "Bab 4 : Pemberdayaan Masyarakat", "atp": "Peserta didik mampu menganalisis peran komunitas dalam kehidupan masyarakat dan pembangunan berkelanjutan, serta mempromosikan kolaborasi yang didasari rasa cinta dan kepedulian untuk masa depan bersama.", "materi": "Peran Komunitas dalam Pembangunan", "jp": 6}]}, "8": {"cp": [{"elemen": "Pemahaman Konsep", "deskripsi": "Mata pelajaran IPS diawali dengan pemahaman mendalam terhadap materi meliputi definisi dan konsep yang dikaitkan dengan peristiwa dan fenomena manusia pada bidang sosial, ekonomi, budaya, dan lingkungan. Pemahaman konsep mata pelajaran IPS difokuskan pada materi yang akan digunakan untuk menjawab pertanyaan kunci sehingga perlu direkomendasikan materi ajar yang relevan. Elemen pemahaman konsep mengarahkan murid untuk dapat mendefinisikan, menafsirkan, dan merumuskan konsep atau teori dengan bahasa mereka sendiri. Pada elemen ini, murid tidak hanya hafal secara verbal, tetapi juga memahami konsep dan konteks dari masalah atau fakta yang ditanyakan."}, {"elemen": "Keterampilan Proses", "deskripsi": "Pendekatan keterampilan proses adalah pendekatan yang fokus pada proses belajar, aktivitas, dan kreativitas murid dalam memperoleh pengetahuan, nilai, dan sikap, serta mengaplikasikannya dalam kehidupan sehari-hari. Keterampilan proses dalam mata pelajaran IPS meliputi kegiatan mengamati, menanya, mengumpulkan informasi, mengorganisasikan, menarik kesimpulan, mengomunikasikan, mengevaluasi, merefleksi, dan merencanakan projek lanjutan untuk memahami lebih dalam peristiwa dan fenomena yang terjadi pada kehidupan manusia. Hal ini untuk mempersiapkan murid menjadi warga negara yang berpartisipasi secara cerdas dalam masyarakat yang berkebinekaan global."}], "rows": [{"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik mampu merasakan keajaiban dan menghargai luas serta letak wilayah Indonesia, menumbuhkan kepedulian terhadap letak geologis, dan memahami keterhubungan antara cuaca dan iklim Indonesia dengan kehidupan.", "materi": "Proses Geografis dan Keragaman Alam", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik mampu mengapresiasi keindahan keragaman sosial budaya, memahami peran faktor geografis, dan menghargai setiap jenis keragaman sosial budaya sebagai kekayaan bersama.", "materi": "Proses Geografis dan Keragaman Sosial Budaya", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik mampu mengenali dengan rasa syukur potensi sumber daya hutan, tambang, dan kemaritiman di Indonesia sebagai anugerah yang perlu dijaga.", "materi": "Potensi Sumber Daya Alam di Indonesia", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik mampu menganalisis pemanfaatan sumber daya alam di Indonesia dengan jiwa tanggung jawab serta mempertimbangkan dampaknya dengan hati nurani.", "materi": "Pemanfaatan Sumber Daya Alam", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik mampu menghargai dan memahami kualitas sumber daya manusia di Indonesia sebagai kekuatan utama bangsa.", "materi": "Kualitas Sumber Daya Manusia Indonesia", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik mampu merancang upaya dengan semangat kolaborasi untuk meningkatkan kualitas sumber daya manusia di Indonesia demi masa depan yang lebih baik.", "materi": "Meningkatkan Kualitas Sumber Daya Manusia Indonesia", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik mampu mendeskripsikan pengertian dan jenis lembaga sosial sebagai wadah kepedulian dan interaksi harmonis.", "materi": "Lembaga Sosial", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik mampu menganalisis peranan lembaga sosial dalam pemanfaatan sumber daya alam dengan asas keadilan dan kelestarian.", "materi": "Peran Lembaga Sosial dalam Pemanfaatan Sumber Daya Alam", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik mampu menganalisis peranan lembaga sosial dalam pemanfaatan sumber daya manusia dengan prinsip kasih sayang dan pemerataan kesempatan.", "materi": "Peran Lembaga Sosial dalam Pemanfaatan Sumber Daya Manusia", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik dapat mengidentifikasi perdagangan Nusantara pada awal Masehi dengan rasa kagum terhadap konektivitas dan saling percaya di masa lampau.", "materi": "Perdagangan Nusantara Awal Masehi", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 1: Kondisi Geografis dan Pelestarian Sumber Daya", "atp": "Peserta didik mampu menjelaskan masuknya Hindu-Buddha dan menghayati kebudayaan pengaruh Hindu-Buddha di Indonesia sebagai warisan peradaban yang berharga.", "materi": "Perkembangan Kehidupan pada Masa Kerajaan Hindu-Buddha", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 2: Kemajemukan Masyarakat Indonesia", "atp": "Menganalisis dengan empati pengaruh proses geografis terhadap keragaman aktivitas ekonomi masyarakat.", "materi": "Pengaruh Proses Geografis terhadap Aktivitas Ekonomi", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2: Kemajemukan Masyarakat Indonesia", "atp": "Menganalisis pemanfaatan lingkungan sekitar dalam aktivitas ekonomi secara bijak, berkelanjutan, dan penuh rasa syukur.", "materi": "Pemanfaatan Lingkungan Sekitar dalam Aktivitas Ekonomi", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2: Kemajemukan Masyarakat Indonesia", "atp": "Mendeskripsikan proses, tujuan, dan manfaat perdagangan antarpulau sebagai wujud interaksi ekonomi yang saling menguntungkan dan menguatkan persaudaraan.", "materi": "Perdagangan Antar pulau", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2: Kemajemukan Masyarakat Indonesia", "atp": "Menganalisis faktor-faktor yang memengaruhi dinamika kependudukan dan dampaknya bagi pembangunan dengan pandangan yang penuh kepedulian.", "materi": "Dinamika Kependudukan", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2: Kemajemukan Masyarakat Indonesia", "atp": "Mendeskripsikan keragaman masyarakat Indonesia (agama, budaya, suku, pekerjaan) dan menganalisis manfaatnya sebagai kekuatan cinta dan persatuan bangsa.", "materi": "Keragaman Masyarakat Indonesia", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2: Kemajemukan Masyarakat Indonesia", "atp": "Menganalisis bentuk, proses, dan dampak mobilitas sosial yang terjadi di masyarakat dengan penghargaan terhadap perjuangan setiap individu.", "materi": "Mobilitas Sosial", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2: Kemajemukan Masyarakat Indonesia", "atp": "Mengidentifikasi berbagai teori dan bukti awal masuknya Islam ke Indonesia dengan sikap terbuka terhadap nilai-nilai perdamaian dan kebaikan.", "materi": "Awal Masuknya Islam ke Indonesia", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2: Kemajemukan Masyarakat Indonesia", "atp": "Mendeskripsikan cara dan saluran penyebaran agama Islam di Indonesia yang mengedepankan kedamaian, toleransi, dan kearifan lokal.", "materi": "Cara Penyebaran Agama Islam", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2: Kemajemukan Masyarakat Indonesia", "atp": "Menganalisis proses interaksi dan akulturasi budaya sebagai pengaruh masuknya Islam di Indonesia, menghayati indahnya peleburan budaya dengan rasa saling menghormati.", "materi": "Interaksi dan Akulturasi Budaya Islam", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2: Kemajemukan Masyarakat Indonesia", "atp": "Mengidentifikasi dan mendeskripsikan perkembangan kerajaan-kerajaan Islam di Indonesia sebagai teladan kepemimpinan yang adil dan beradab.", "materi": "Perkembangan Kerajaan-Kerajaan Islam", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik dapat menghubungkan kondisi geografis Indonesia dan menganalisis faktor penyebab penjelajahan samudra sebagai proses pertemuan budaya yang saling memengaruhi.", "materi": "Kondisi Geografis dan Penjelajahan Samudra", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik mampu mendeskripsikan kedatangan bangsa Barat, menganalisis perlawanan dengan semangat perjuangan dan cinta tanah air, serta menghubungkan kolonialisme dengan perubahan kondisi masyarakat yang patut direfleksikan.", "materi": "Kehidupan Masa Kolonialisme dan Imperialisme", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik dapat menganalisis perubahan kehidupan masyarakat akibat penjajahan dari berbagai aspek dengan rasa empati terhadap penderitaan masa lalu.", "materi": "Perubahan Masyarakat Akibat Kolonialisme dan Imperialisme", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik mampu mendeskripsikan penyebab, menganalisis organisasi pergerakan nasional, dan upaya pergerakan pada zaman pendudukan Jepang dengan jiwa patriotisme dan gotong royong.", "materi": "Proses Pergerakan Kemerdekaan", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik dapat menganalisis persiapan dan pelaksanaan kemerdekaan Indonesia sebagai puncak perjuangan dan karunia kemerdekaan yang harus disyukuri.", "materi": "Kemerdekaan Indonesia", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik dapat menganalisis hubungan kondisi geografis Indonesia dengan pemerataan pembangunan dengan semangat keadilan dan kepedulian terhadap seluruh wilayah.", "materi": "Kondisi Geografis dan Pemerataan Ekonomi", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik dapat mendeskripsikan lembaga keuangan dan menganalisis manfaatnya untuk kesejahteraan yang merata dan berkeadilan.", "materi": "Lembaga Keuangan untuk Kesejahteraan Rakyat", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik dapat menganalisis manfaat lembaga keuangan untuk meningkatkan kesejahteraan masyarakat dengan prinsip tolong-menolong.", "materi": "Manfaat Lembaga Keuangan", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik mampu merancang aktivitas penyelesaian konflik dan upaya meningkatkan integrasi sosial dengan pendekatan hati dan kasih sayang.", "materi": "Terjadinya Konflik Sosial", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik dapat menganalisis dampak dan solusi penyelesaian konflik sosial dengan bijaksana dan mengutamakan rekonsiliasi.", "materi": "Dampak dan Penanganan Konflik Sosial", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3: Nasionalisme dan Jati Diri Bangsa", "atp": "Peserta didik dapat mendeskripsikan dan menganalisis faktor pendorong integrasi sosial sebagai perekat cinta dan persaudaraan bangsa.", "materi": "Integrasi Sosial", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4: Pembangunan Perekonomian Indonesia", "atp": "Menganalisis kegiatan dan tantangan ekonomi pada masa awal kemerdekaan dengan semangat juang dan pengorbanan.", "materi": "Ekonomi Masa Awal Kemerdekaan", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4: Pembangunan Perekonomian Indonesia", "atp": "Menganalisis kebijakan dan perkembangan ekonomi pada masa Orde Baru dengan pandangan kritis namun konstruktif.", "materi": "Ekonomi Masa Orde Baru", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4: Pembangunan Perekonomian Indonesia", "atp": "Menganalisis kondisi dan kebijakan ekonomi pada masa Reformasi hingga perkembangan ekonomi digital dengan sikap adaptif dan inovatif yang penuh harapan.", "materi": "Ekonomi Masa Reformasi dan Digital", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4: Pembangunan Perekonomian Indonesia", "atp": "Menganalisis kegiatan ekspor-impor, serta faktor pendorong dan penghambat perdagangan internasional sebagai jembatan koneksi ekonomi antar bangsa.", "materi": "Perdagangan Internasional", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4: Pembangunan Perekonomian Indonesia", "atp": "Menganalisis tujuan, manfaat, dan peran Indonesia dalam kerja sama ekonomi antar bangsa dengan semangat persahabatan dan saling menghormati.", "materi": "Kerja Sama Ekonomi Antar Bangsa", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4: Pembangunan Perekonomian Indonesia", "atp": "Menganalisis peran dan dampak IPTEK dalam kegiatan perekonomian di era Revolusi Industri 4.0 dengan kesadaran akan pentingnya etika dan kemanusiaan.", "materi": "Peran IPTEK dalam Perekonomian", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4: Pembangunan Perekonomian Indonesia", "atp": "Menganalisis faktor-faktor yang memengaruhi dinamika penduduk Indonesia dengan penuh kepedulian terhadap kondisi masyarakat.", "materi": "Dinamika Penduduk", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4: Pembangunan Perekonomian Indonesia", "atp": "Menganalisis dampak positif dan negatif dari dinamika penduduk terhadap pembangunan dengan tanggung jawab sosial.", "materi": "Dampak Dinamika Penduduk", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4: Pembangunan Perekonomian Indonesia", "atp": "Merancang strategi untuk mengatasi masalah kependudukan dan meningkatkan kualitas Sumber Daya Manusia (SDM) dengan komitmen untuk memberdayakan setiap individu.", "materi": "Mengatasi Masalah Kependudukan", "jp": 4}]}, "9": {"cp": [{"elemen": "Pemahaman Konsep", "deskripsi": "Mata pelajaran IPS diawali dengan pemahaman mendalam terhadap materi meliputi definisi dan konsep yang dikaitkan dengan peristiwa dan fenomena manusia pada bidang sosial, ekonomi, budaya, dan lingkungan. Pemahaman konsep mata pelajaran IPS difokuskan pada materi yang akan digunakan untuk menjawab pertanyaan kunci sehingga perlu direkomendasikan materi ajar yang relevan. Elemen pemahaman konsep mengarahkan murid untuk dapat mendefinisikan, menafsirkan, dan merumuskan konsep atau teori dengan bahasa mereka sendiri. Pada elemen ini, murid tidak hanya hafal secara verbal, tetapi juga memahami konsep dan konteks dari masalah atau fakta yang ditanyakan."}, {"elemen": "Keterampilan Proses", "deskripsi": "Pendekatan keterampilan proses adalah pendekatan yang fokus pada proses belajar, aktivitas, dan kreativitas murid dalam memperoleh pengetahuan, nilai, dan sikap, serta mengaplikasikannya dalam kehidupan sehari-hari. Keterampilan proses dalam mata pelajaran IPS meliputi kegiatan mengamati, menanya, mengumpulkan informasi, mengorganisasikan, menarik kesimpulan, mengomunikasikan, mengevaluasi, merefleksi, dan merencanakan projek lanjutan untuk memahami lebih dalam peristiwa dan fenomena yang terjadi pada kehidupan manusia. Hal ini untuk mempersiapkan murid menjadi warga negara yang berpartisipasi secara cerdas dalam masyarakat yang berkebinekaan global."}], "rows": [{"sem": "I (Ganjil)", "bab": "Bab 1 : Manusia dan Perubahan", "atp": "Peserta didik mampu menjelaskan konsep perubahan sosial sebagai dinamika kehidupan, menumbuhkan sikap empati untuk memahami berbagai bentuk perubahannya di lingkungan sekitar, dan menyadari bahwa setiap perubahan adalah bagian dari sunnatullah (hukum alam).", "materi": "Konsep dan Bentuk Perubahan Sosial", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Manusia dan Perubahan", "atp": "Peserta didik mampu mengidentifikasi faktor penyebab perubahan sosial (internal dan eksternal) dan menganalisis dampaknya (positif dan negatif) dengan bijak dan penuh tanggung jawab terhadap sesama, serta memupuk semangat kolaborasi dalam menghadapi perubahan.", "materi": "Faktor Penyebab dan Dampak Perubahan Sosial", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Manusia dan Perubahan", "atp": "Peserta didik mampu menjelaskan pengertian dan ciri-ciri modernisasi serta menganalisis proses modernisasi di Indonesia dengan cinta terhadap kemajuan bangsa tanpa kehilangan jati diri.", "materi": "Konsep dan Proses Modernisasi di Indonesia", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Manusia dan Perubahan", "atp": "Peserta didik mampu menganalisis dampak positif dan negatif modernisasi, termasuk fenomena konsumerisme, dengan mengedepankan kontrol diri (self-control) dan rasa syukur agar menjadi pribadi yang mandiri dan berakhlak.", "materi": "Dampak Modernisasi dan Fenomena Konsumerisme", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Manusia dan Perubahan", "atp": "Peserta didik mampu menjelaskan konsep globalisasi dan membedakannya dengan modernisasi melalui analisis berbagai aspeknya dengan pemikiran terbuka dan bijaksana.", "materi": "Konsep Globalisasi dan Perbedaannya dengan Modernisasi", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Manusia dan Perubahan", "atp": "Peserta didik mampu menganalisis dampak positif dan negatif globalisasi, serta merumuskan sikap toleran dan nasionalis untuk menghadapi arus globalisasi dengan kecintaan pada tanah air (Hubbul Wathan wal Bilad).", "materi": "Pengaruh dan Dampak Globalisasi", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Manusia dan Perubahan", "atp": "Peserta didik mampu mengidentifikasi berbagai bentuk kearifan lokal di Nusantara melalui eksplorasi studi kasus sebagai wujud cinta kepada warisan budaya bangsa.", "materi": "Mengenal Kearifan Lokal Nusantara", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Manusia dan Perubahan", "atp": "Peserta didik mampu menganalisis pentingnya pelestarian kearifan lokal dan tantangan di tengah globalisasi dengan menumbuhkan semangat persaudaraan dan tanggung jawab untuk menjaga keutuhan budaya.", "materi": "Pelestarian Kearifan Lokal di Tengah Globalisasi", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Manusia dan Perubahan", "atp": "Peserta didik mampu merancang sebuah proyek kampanye kreatif sebagai solusi untuk melestarikan kearifan lokal di lingkungannya dengan mengembangkan kepekaan sosial (empathy) dan kreativitas.", "materi": "Merancang Proyek Kampanye Pelestarian Kearifan Lokal", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 1 : Manusia dan Perubahan", "atp": "Peserta didik mampu mempresentasikan rancangan atau hasil proyek kampanye pelestarian kearifan lokal secara kolaboratif dan penuh penghargaan terhadap karya sesama.", "materi": "Presentasi Proyek Kampanye", "jp": 2}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Perkembangan Ekonomi Digital", "atp": "Peserta didik mampu menjelaskan peran uang dan lembaga keuangan di tengah kehidupan masyarakat, serta menerapkannya dengan prinsip kejujuran dan kemanfaatan.", "materi": "Uang dan Lembaga Keuangan", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Perkembangan Ekonomi Digital", "atp": "Peserta didik mampu menganalisis karakteristik interaksi masyarakat di era digital serta menerapkan prinsip interaksi yang penuh empati dan etika digital agar tercipta komunikasi yang santun dan bertanggung jawab.", "materi": "Interaksi Masyarakat Abad ke-21 dan Etika Digital", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Perkembangan Ekonomi Digital", "atp": "Peserta didik mampu menganalisis bentuk-bentuk kegiatan ekonomi berbasis perkembangan teknologi digital dengan semangat kewirausahaan dan keikhlasan dalam bertransaksi.", "materi": "Transaksi Ekonomi Digital (E-commerce, Fintech)", "jp": 4}, {"sem": "I (Ganjil)", "bab": "Bab 2 : Perkembangan Ekonomi Digital", "atp": "Peserta didik mampu merancang kolaborasi upaya penguatan literasi finansial di kalangan remaja dengan kepedulian terhadap kesejahteraan bersama dan rasa tanggung jawab.", "materi": "Literasi Finansial dan Proyek Kampanye", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3 : Tantangan Pembangunan Indonesia", "atp": "Peserta didik mampu mendeskripsikan upaya pembangunan dan dampaknya terhadap kehidupan masyarakat pada masa Orde Lama dan Orde Baru dengan semangat belajar dari sejarah untuk membangun masa depan bangsa yang lebih baik.", "materi": "Pembangunan Masa Orde Lama dan Orde Baru", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3 : Tantangan Pembangunan Indonesia", "atp": "Peserta didik mampu mendeskripsikan upaya pembangunan pada masa Reformasi dan menganalisis tolok ukur pembangunan (pertumbuhan ekonomi dan IPM) dengan rasa cinta tanah air dan komitmen untuk berkontribusi positif.", "materi": "Pembangunan Masa Reformasi dan Tolok Ukur Pembangunan", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3 : Tantangan Pembangunan Indonesia", "atp": "Peserta didik mampu menganalisis tantangan pembangunan dan potensi Indonesia menjadi negara maju dengan semangat nasionalisme dan kesadaran akan peran sebagai generasi penerus.", "materi": "Potensi dan Tantangan Indonesia Menuju Negara Maju 2045", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 3 : Tantangan Pembangunan Indonesia", "atp": "Peserta didik mampu merancang dan mempresentasikan kampanye dukungan terhadap pembangunan Indonesia untuk menjadi negara maju sebagai wujud cinta kepada bangsa dan negara (Hubbul Wathan wal Bilad).", "materi": "Proyek Kampanye \"Indonesia Maju 2045\"", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4 : Kerja Sama Dunia", "atp": "Peserta didik mampu menjelaskan keragaman lingkungan alam dan masyarakat dunia serta pentingnya sikap toleransi, saling menghormati, dan mencintai keberagaman sebagai wujud kasih sayang universal.", "materi": "Keragaman Alam dan Masyarakat Dunia", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4 : Kerja Sama Dunia", "atp": "Peserta didik mampu menganalisis perkembangan dan bentuk-bentuk kerja sama internasional, serta keterlibatan Indonesia di dalamnya dengan semangat kekeluargaan dan persaudaraan antar bangsa.", "materi": "Kerja Sama Internasional dan Peran Indonesia", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4 : Kerja Sama Dunia", "atp": "Peserta didik mampu mengidentifikasi isu-isu global yang terkandung dalam Tujuan Pembangunan Berkelanjutan (SDGs) dengan menumbuhkan cinta terhadap alam (Hubbul 'Alam) dan kepedulian terhadap isu kemanusiaan.", "materi": "Isu Global dan Tujuan Pembangunan Berkelanjutan (SDGs)", "jp": 4}, {"sem": "II (Genap)", "bab": "Bab 4 : Kerja Sama Dunia", "atp": "Peserta didik mampu merancang dan mempresentasikan sebuah aksi sederhana sebagai kontribusi positif terhadap isu global dalam konteks lokal sebagai wujud cinta (kasih sayang) yang transformatif.", "materi": "Proyek Aksi Lokal untuk Isu Global", "jp": 4}]}};
+
+    let _kbcInitialized = false;
+    let _kbcLastGeneratedHtml = '';
+    let _kbcLastGeneratedTitle = 'RPP_KBC_Otomatis';
+    let _kbcLastGeneratedData = null;
+    const _kbcRuntimeFiles = { refs: [], samples: [] }; // metadata + File objects for current session
+
+    function getKbcConfig() {
+      if (!state.kbcRppConfig) {
+        state.kbcRppConfig = {
+          refMeta: [],
+          sampleMeta: [],
+          schoolName: '',
+          teacherName: '',
+          principalName: '',
+          principalNip: '',
+          logoDataUrl: '',
+          logoName: '',
+          tteDataUrl: '',
+          tteName: '',
+          tteKepsekDataUrl: '',
+          tteKepsekName: '',
+          selectedPancaCinta: ['pc2', 'pc4'],
+          selectedDpl: ['DPL 1: Keimanan & Ketakwaan', 'DPL 3: Penalaran Kritis', 'DPL 5: Kolaborasi', 'DPL 8: Komunikasi']
+        };
+      }
+      return state.kbcRppConfig;
+    }
+
+    function formatBytesShort(bytes) {
+      const b = Number(bytes) || 0;
+      if (b < 1024) return b + ' B';
+      if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+      return (b / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function switchAdminSubTab(subName) {
+      const btnArsip = document.getElementById('adminSubBtnArsip');
+      const btnRpp = document.getElementById('adminSubBtnRppKbc');
+      const paneArsip = document.getElementById('adminSubTabArsip');
+      const paneRpp = document.getElementById('adminSubTabRppKbc');
+      if (!paneArsip || !paneRpp) return;
+
+      const isRpp = subName === 'rpp-kbc';
+      paneArsip.classList.toggle('hidden', isRpp);
+      paneRpp.classList.toggle('hidden', !isRpp);
+
+      if (btnArsip && btnRpp) {
+        const activeCls = ['bg-[#3B3E8C]', 'text-white', 'shadow-sm'];
+        const idleCls = ['bg-white/80', 'text-[#111827]'];
+        if (isRpp) {
+          btnRpp.classList.add(...activeCls);
+          btnRpp.classList.remove(...idleCls);
+          btnArsip.classList.remove(...activeCls);
+          btnArsip.classList.add(...idleCls);
+          initRppKbcSubTab();
+        } else {
+          btnArsip.classList.add(...activeCls);
+          btnArsip.classList.remove(...idleCls);
+          btnRpp.classList.remove(...activeCls);
+          btnRpp.classList.add(...idleCls);
+        }
+      }
+      if (window.lucide) try { lucide.createIcons(); } catch (e) {}
+    }
+
+    function renderKbcFileLists() {
+      const cfg = getKbcConfig();
+      const refListEl = document.getElementById('kbcRefFileList');
+      const refBadge = document.getElementById('kbcRefStatusBadge');
+      const overallBadge = document.getElementById('kbcOverallStatus');
+      const actionHint = document.getElementById('kbcActionHint');
+      const genBtn = document.getElementById('kbcGenerateBtn');
+
+      const refs = cfg.refMeta || [];
+      if (refListEl) {
+        if (refs.length === 0) {
+          refListEl.innerHTML = `<div class="text-[11px] text-rose-700 italic px-1">Belum ada file acuan dasar yang diunggah.</div>`;
+        } else {
+          refListEl.innerHTML = refs.map((f, idx) => `
+            <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-white border border-black/10">
+              <div class="min-w-0">
+                <span class="font-bold text-[#111827] truncate block">${escapeHtml(f.name)}</span>
+                <span class="text-[10px] text-[#6B7280]">${escapeHtml(formatBytesShort(f.size))} · ${escapeHtml((f.name.split('.').pop() || '').toUpperCase())}</span>
+              </div>
+              <button type="button" data-idx="${idx}" onclick="removeKbcRefFile(Number(this.dataset.idx))" class="shrink-0 text-[10px] font-bold text-rose-600 hover:text-rose-800 cursor-pointer">Hapus</button>
+            </div>
+          `).join('');
+        }
+      }
+
+      const hasRef = refs.length > 0;
+      if (refBadge) {
+        refBadge.textContent = hasRef ? `${refs.length} file siap` : '0 file';
+        refBadge.className = hasRef
+          ? 'shrink-0 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold'
+          : 'shrink-0 px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold';
+      }
+      if (overallBadge) {
+        overallBadge.textContent = hasRef ? 'Siap Membuat RPP KBC Otomatis' : 'Acuan Wajib Belum Diunggah';
+        overallBadge.className = hasRef
+          ? 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold'
+          : 'px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold';
+      }
+      if (actionHint) {
+        actionHint.textContent = hasRef
+          ? 'Acuan wajib lengkap. Klik "Buat RPP KBC Otomatis" untuk menyusun dokumen.'
+          : 'Unggah minimal 1 file acuan dasar KBC (PDF/ZIP/RAR) untuk mengaktifkan tombol pembuatan.';
+        actionHint.className = hasRef ? 'text-[11px] font-semibold text-emerald-700' : 'text-[11px] font-semibold text-rose-700';
+      }
+      if (genBtn) {
+        genBtn.classList.toggle('opacity-60', !hasRef);
+      }
+
+      const sampleListEl = document.getElementById('kbcSampleFileList');
+      const sampleBadge = document.getElementById('kbcSampleStatusBadge');
+      const fallbackEl = document.getElementById('kbcFallbackInfo');
+      const samples = cfg.sampleMeta || [];
+      if (sampleListEl) {
+        if (samples.length === 0) {
+          sampleListEl.innerHTML = '';
+        } else {
+          sampleListEl.innerHTML = samples.map((f, idx) => `
+            <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-white border border-black/10">
+              <div class="min-w-0">
+                <span class="font-bold text-[#111827] truncate block">${escapeHtml(f.name)}</span>
+                <span class="text-[10px] text-[#6B7280]">${escapeHtml(formatBytesShort(f.size))} · ${escapeHtml((f.name.split('.').pop() || '').toUpperCase())}</span>
+              </div>
+              <button type="button" data-idx="${idx}" onclick="removeKbcSampleFile(Number(this.dataset.idx))" class="shrink-0 text-[10px] font-bold text-rose-600 hover:text-rose-800 cursor-pointer">Hapus</button>
+            </div>
+          `).join('');
+        }
+      }
+      if (sampleBadge) {
+        sampleBadge.textContent = samples.length > 0 ? `${samples.length} contoh` : 'Default';
+      }
+      if (fallbackEl) {
+        fallbackEl.classList.toggle('hidden', samples.length > 0);
+      }
+    }
+
+    function removeKbcRefFile(idx) {
+      const cfg = getKbcConfig();
+      cfg.refMeta.splice(idx, 1);
+      if (_kbcRuntimeFiles.refs[idx]) _kbcRuntimeFiles.refs.splice(idx, 1);
+      saveState();
+      renderKbcFileLists();
+    }
+
+    function removeKbcSampleFile(idx) {
+      const cfg = getKbcConfig();
+      cfg.sampleMeta.splice(idx, 1);
+      if (_kbcRuntimeFiles.samples[idx]) _kbcRuntimeFiles.samples.splice(idx, 1);
+      saveState();
+      renderKbcFileLists();
+    }
+
+    function renderKbcImagePreviews() {
+      const cfg = getKbcConfig();
+      kbcCacheImageDims(cfg.logoDataUrl);
+      kbcCacheImageDims(cfg.tteDataUrl);
+      kbcCacheImageDims(cfg.tteKepsekDataUrl);
+      const logoImg = document.getElementById('kbcLogoPreviewImg');
+      const logoIcon = document.getElementById('kbcLogoPlaceholderIcon');
+      const logoStatus = document.getElementById('kbcLogoStatus');
+      const logoRm = document.getElementById('kbcLogoRemoveBtn');
+      if (logoImg && logoIcon) {
+        const hasLogo = !!cfg.logoDataUrl;
+        logoImg.src = hasLogo ? cfg.logoDataUrl : '';
+        logoImg.classList.toggle('hidden', !hasLogo);
+        logoIcon.classList.toggle('hidden', hasLogo);
+        if (logoStatus) logoStatus.textContent = hasLogo ? (cfg.logoName || 'Logo terpasang') : 'Belum diunggah';
+        if (logoRm) logoRm.classList.toggle('hidden', !hasLogo);
+      }
+
+      const tteImg = document.getElementById('kbcTtePreviewImg');
+      const tteIcon = document.getElementById('kbcTtePlaceholderIcon');
+      const tteStatus = document.getElementById('kbcTteStatus');
+      const tteRm = document.getElementById('kbcTteRemoveBtn');
+      if (tteImg && tteIcon) {
+        const hasTte = !!cfg.tteDataUrl;
+        tteImg.src = hasTte ? cfg.tteDataUrl : '';
+        tteImg.classList.toggle('hidden', !hasTte);
+        tteIcon.classList.toggle('hidden', hasTte);
+        if (tteStatus) tteStatus.textContent = hasTte ? (cfg.tteName || 'TTE terpasang') : 'Belum diunggah';
+        if (tteRm) tteRm.classList.toggle('hidden', !hasTte);
+      }
+
+      const tkImg = document.getElementById('kbcTteKepsekPreviewImg');
+      const tkIcon = document.getElementById('kbcTteKepsekPlaceholderIcon');
+      const tkStatus = document.getElementById('kbcTteKepsekStatus');
+      const tkRm = document.getElementById('kbcTteKepsekRemoveBtn');
+      if (tkImg && tkIcon) {
+        const hasTk = !!cfg.tteKepsekDataUrl;
+        tkImg.src = hasTk ? cfg.tteKepsekDataUrl : '';
+        tkImg.classList.toggle('hidden', !hasTk);
+        tkIcon.classList.toggle('hidden', hasTk);
+        if (tkStatus) tkStatus.textContent = hasTk ? (cfg.tteKepsekName || 'TTE Kepsek terpasang') : 'Belum diunggah';
+        if (tkRm) tkRm.classList.toggle('hidden', !hasTk);
+      }
+    }
+
+    function getKbcMapelAggregates() {
+      const schedules = Array.isArray(state.schedules) ? state.schedules : [];
+      const subjects = Array.isArray(state.subjects) ? state.subjects : [];
+      const map = new Map();
+
+      const ensure = (name) => {
+        const key = String(name || '').trim();
+        if (!key) return null;
+        if (!map.has(key)) {
+          map.set(key, { mapel: key, classes: new Set(), schedules: [], jpPerMinggu: 0, menitPerMinggu: 0 });
+        }
+        return map.get(key);
+      };
+
+      subjects.forEach(s => {
+        const entry = ensure(s.name);
+        if (entry && Array.isArray(s.classes)) {
+          s.classes.forEach(c => { if (c) entry.classes.add(String(c).trim()); });
+        }
+      });
+
+      schedules.forEach(j => {
+        const entry = ensure(j.mapel);
+        if (!entry) return;
+        const jpVal = Number(j.jp) > 0 ? Number(j.jp) : 2;
+        const mntPerJp = getMenitPerJpByHari(j.hari);
+        const totalMnt = Number(j.totalMenit) > 0 ? Number(j.totalMenit) : (jpVal * mntPerJp);
+        if (j.kelas) entry.classes.add(String(j.kelas).trim());
+        entry.schedules.push({ hari: j.hari, kelas: j.kelas, jp: jpVal, mntPerJp, totalMnt });
+        entry.jpPerMinggu += jpVal;
+        entry.menitPerMinggu += totalMnt;
+      });
+
+      return Array.from(map.values()).map(item => ({
+        ...item,
+        classesList: Array.from(item.classes).sort()
+      }));
+    }
+
+    function updateKbcMapelSummary() {
+      const selMapel = (document.getElementById('kbcJadwalSelect')?.value || '').trim();
+      const mingguEfektif = Math.max(1, parseInt(document.getElementById('kbcMingguEfektif')?.value || '18', 10) || 18);
+      const sumKelasEl = document.getElementById('kbcSumKelas');
+      const sumMingguEl = document.getElementById('kbcSumJpMinggu');
+      const sumSemEl = document.getElementById('kbcSumJpSemester');
+      const sumThnEl = document.getElementById('kbcSumJpTahunan');
+      const chipsEl = document.getElementById('kbcSumDetailChips');
+
+      const aggs = getKbcMapelAggregates();
+      const found = selMapel ? aggs.find(a => a.mapel === selMapel) : null;
+
+      if (!found) {
+        const manualKelas = '-';
+        const manualJp = Math.max(1, parseInt(document.getElementById('kbcJp')?.value || '2', 10) || 2);
+        const manualHari = document.getElementById('kbcHari')?.value || 'Senin';
+        const manualMnt = manualJp * getMenitPerJpByHari(manualHari);
+        if (sumKelasEl) sumKelasEl.textContent = manualKelas;
+        if (sumMingguEl) sumMingguEl.textContent = `${manualJp} JP (${manualMnt} mnt)`;
+        if (sumSemEl) sumSemEl.textContent = `${manualJp * mingguEfektif} JP (${manualMnt * mingguEfektif} mnt)`;
+        if (sumThnEl) sumThnEl.textContent = `${manualJp * mingguEfektif * 2} JP (${manualMnt * mingguEfektif * 2} mnt)`;
+        if (chipsEl) chipsEl.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-white border border-black/10">Mode manual (${escapeHtml(manualHari)} · ${getMenitPerJpByHari(manualHari)} mnt/JP)</span>`;
+        return;
+      }
+
+      const kelasStr = found.classesList.length ? found.classesList.join(', ') : '-';
+      const jpSem = found.jpPerMinggu * mingguEfektif;
+      const mntSem = found.menitPerMinggu * mingguEfektif;
+      const jpThn = jpSem * 2;
+      const mntThn = mntSem * 2;
+
+      if (sumKelasEl) {
+        sumKelasEl.textContent = kelasStr;
+        sumKelasEl.title = kelasStr;
+      }
+      if (sumMingguEl) sumMingguEl.textContent = `${found.jpPerMinggu} JP (${found.menitPerMinggu} mnt)`;
+      if (sumSemEl) sumSemEl.textContent = `${jpSem} JP (${mntSem} mnt)`;
+      if (sumThnEl) sumThnEl.textContent = `${jpThn} JP (${mntThn} mnt)`;
+      if (chipsEl) {
+        if (!found.schedules.length) {
+          chipsEl.innerHTML = `<span class="px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800">Belum ada jadwal mengajar untuk ${escapeHtml(found.mapel)} di Pengaturan.</span>`;
+        } else {
+          chipsEl.innerHTML = found.schedules.map(s => {
+            const hLbl = normalizeHariKey(s.hari) === 'jumat' ? "Jum'at" : s.hari;
+            return `<span class="px-2 py-0.5 rounded-lg bg-white border border-black/10">${escapeHtml(hLbl)} · Kelas ${escapeHtml(s.kelas)} (${s.jp} JP / ${s.totalMnt} mnt)</span>`;
+          }).join('');
+        }
+      }
+    }
+
+    function renderKbcJadwalOptions() {
+      const sel = document.getElementById('kbcJadwalSelect');
+      if (!sel) return;
+      const aggs = getKbcMapelAggregates();
+      const cur = sel.value;
+      sel.innerHTML = `<option value="">-- Pilih mata pelajaran atau isi manual --</option>` +
+        aggs.map(a => {
+          const kelasLbl = a.classesList.length ? `Kelas ${a.classesList.join(', ')}` : 'Belum ada kelas';
+          return `<option value="${escapeHtml(a.mapel)}">${escapeHtml(a.mapel)} — ${escapeHtml(kelasLbl)} (${a.jpPerMinggu} JP/minggu)</option>`;
+        }).join('');
+      if (cur && aggs.some(a => a.mapel === cur)) sel.value = cur;
+      updateKbcMapelSummary();
+    }
+
+    function updateKbcTotalMenitBadge() {
+      const hari = document.getElementById('kbcHari')?.value || 'Senin';
+      const jp = Math.max(1, parseInt(document.getElementById('kbcJp')?.value || '2', 10) || 2);
+      const pert = Math.max(1, parseInt(document.getElementById('kbcPertemuan')?.value || '1', 10) || 1);
+      const mnt = getMenitPerJpByHari(hari);
+      const perPert = jp * mnt;
+      const badge = document.getElementById('kbcTotalMenitBadge');
+      if (badge) {
+        badge.textContent = `${jp} JP × ${mnt} mnt = ${perPert} mnt/pertemuan (${pert}× = ${perPert * pert} mnt)`;
+      }
+    }
+
+    function syncKbcIdentityFromSettings(forceOverwrite = false) {
+      const cfg = getKbcConfig();
+      const sSchool = (state.settings && state.settings.schoolName) || '';
+      const sTeacher = (state.settings && state.settings.teacherName) || '';
+      const schoolEl = document.getElementById('kbcSchoolName');
+      const teacherEl = document.getElementById('kbcTeacherName');
+      const prinEl = document.getElementById('kbcPrincipalName');
+      const nipEl = document.getElementById('kbcPrincipalNip');
+
+      if (schoolEl) schoolEl.value = forceOverwrite ? sSchool : (cfg.schoolName || sSchool);
+      if (teacherEl) teacherEl.value = forceOverwrite ? sTeacher : (cfg.teacherName || sTeacher);
+      if (prinEl) prinEl.value = cfg.principalName || '';
+      if (nipEl) nipEl.value = cfg.principalNip || '';
+    }
+
+    function renderKbcCheckboxes() {
+      const cfg = getKbcConfig();
+      const pcWrap = document.getElementById('kbcPancaCintaChecks');
+      if (pcWrap) {
+        const selectedPc = Array.isArray(cfg.selectedPancaCinta) ? cfg.selectedPancaCinta : ['pc2', 'pc4'];
+        pcWrap.innerHTML = KBC_PANCA_CINTA.map(p => `
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-black/10 text-[11px] font-semibold cursor-pointer">
+            <input type="checkbox" class="kbc-pc-cb rounded" value="${escapeHtml(p.id)}" ${selectedPc.includes(p.id) ? 'checked' : ''} />
+            <span>${escapeHtml(p.label)}</span>
+          </label>
+        `).join('');
+      }
+      const dplWrap = document.getElementById('kbcDplChecks');
+      if (dplWrap) {
+        const selectedDpl = Array.isArray(cfg.selectedDpl) ? cfg.selectedDpl : [];
+        dplWrap.innerHTML = KBC_DPL_LIST.map(d => `
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white border border-black/10 text-[11px] font-semibold cursor-pointer">
+            <input type="checkbox" class="kbc-dpl-cb rounded" value="${escapeHtml(d)}" ${selectedDpl.includes(d) ? 'checked' : ''} />
+            <span>${escapeHtml(d)}</span>
+          </label>
+        `).join('');
+      }
+    }
+
+    function saveKbcTextFieldsToState() {
+      const cfg = getKbcConfig();
+      cfg.schoolName = (document.getElementById('kbcSchoolName')?.value || '').trim();
+      cfg.teacherName = (document.getElementById('kbcTeacherName')?.value || '').trim();
+      cfg.principalName = (document.getElementById('kbcPrincipalName')?.value || '').trim();
+      cfg.principalNip = (document.getElementById('kbcPrincipalNip')?.value || '').trim();
+      cfg.selectedPancaCinta = Array.from(document.querySelectorAll('.kbc-pc-cb:checked')).map(el => el.value);
+      cfg.selectedDpl = Array.from(document.querySelectorAll('.kbc-dpl-cb:checked')).map(el => el.value);
+      saveState();
+    }
+
+    function readKbcImageFile(file, targetKey, nameKey, label) {
+      if (!file) return;
+      const okType = /^image\/(jpeg|png)$/i.test(file.type) || /\.(jpe?g|png)$/i.test(file.name);
+      if (!okType) return showToast(`${label} harus berformat JPG atau PNG.`, 'error');
+      if (file.size > 2 * 1024 * 1024) return showToast(`Ukuran ${label} maksimal 2 MB.`, 'error');
+      const reader = new FileReader();
+      reader.onload = () => {
+        const cfg = getKbcConfig();
+        const dataUrlVal = String(reader.result || '');
+        cfg[targetKey] = dataUrlVal;
+        cfg[nameKey] = file.name;
+        kbcCacheImageDims(dataUrlVal);
+        try {
+          saveState();
+        } catch (err) {
+          showToast('Penyimpanan lokal penuh, gambar dipakai untuk sesi ini.', 'warning');
+        }
+        renderKbcImagePreviews();
+        showToast(`${label} berhasil diunggah.`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function buildKbcRppDocumentHtml(data) {
+      const {
+        schoolName, teacherName, principalName, principalNip,
+        logoDataUrl, tteDataUrl, tteKepsekDataUrl, mapel, kelas, fase, semester, tahunAjaran,
+        bab, materiPokok, model, cpText, hari, jp, pertemuan, menitPerJp,
+        selectedPcIds, selectedDpl, refFiles, sampleFiles
+      } = data;
+
+      const totalMenitPerPert = jp * menitPerJp;
+      const awalMenit = Math.max(10, Math.round(totalMenitPerPert * 0.15));
+      const penutupMenit = Math.max(10, Math.round(totalMenitPerPert * 0.15));
+      const intiMenit = Math.max(15, totalMenitPerPert - awalMenit - penutupMenit);
+      const hariDisplay = normalizeHariKey(hari) === 'jumat' ? "Jum'at" : hari;
+
+      const pcRows = KBC_PANCA_CINTA.map(p => {
+        const checked = selectedPcIds.includes(p.id);
+        return `<div>${checked ? '&#9745;' : '&#9744;'} <strong>${escapeHtml(p.label)}</strong> <em>(${escapeHtml(p.group)})</em></div>`;
+      }).join('');
+
+      const dplRows = KBC_DPL_LIST.map(d => {
+        const checked = selectedDpl.includes(d);
+        return `<div>${checked ? '&#9745;' : '&#9744;'} ${escapeHtml(d)}</div>`;
+      }).join('');
+
+      const activePcLabels = KBC_PANCA_CINTA.filter(p => selectedPcIds.includes(p.id)).map(p => p.label.replace(/^Topik \d+:\s*/, ''));
+      const pcSummary = activePcLabels.length ? activePcLabels.join(', ') : 'Cinta Ilmu dan Cinta Diri & Sesama Manusia';
+      const sintaks = KBC_MODEL_SYNTAX[model] || KBC_MODEL_SYNTAX['Discovery Learning'];
+      const acuanSampleLabel = sampleFiles.length > 0
+        ? sampleFiles.map(f => f.name).join(', ')
+        : 'Arsip Administrasi Pembelajaran Rizko Anggit Pinalar.rar (Default)';
+      const acuanRefLabel = refFiles.map(f => f.name).join(', ');
+
+      const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const effectiveCp = cpText || `Pada akhir Fase ${fase}, peserta didik mampu memahami, menganalisis, dan menerapkan konsep ${materiPokok || mapel} secara kritis, kreatif, dan komunikatif dalam kehidupan sehari-hari dengan menumbuhkan nilai ${pcSummary}.`;
+
+      let pertemuanTables = '';
+      for (let i = 1; i <= pertemuan; i++) {
+        const sintaksHtml = sintaks.map((st, si) => `<li><strong>Sintaks ${si + 1} (${escapeHtml(st)}):</strong> Murid mengeksplorasi ${escapeHtml(materiPokok || bab)} secara bermakna (<em>meaningful</em>), berkesadaran (<em>mindful</em>), dan menggembirakan (<em>joyful</em>) dengan menanamkan nilai ${escapeHtml(pcSummary)}.</li>`).join('');
+        pertemuanTables += `
+          <h4 style="margin:14px 0 6px;color:#1e293b;font-size:12px;">Pertemuan Ke-${i} &mdash; ${escapeHtml(model)} (${jp} JP &times; ${menitPerJp} Menit = ${totalMenitPerPert} Menit | Hari ${escapeHtml(hariDisplay)})</h4>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;">
+            <thead>
+              <tr style="background:#3B3E8C;color:#ffffff;">
+                <th style="border:1px solid #cbd5e1;padding:6px;width:16%;">Tahapan</th>
+                <th style="border:1px solid #cbd5e1;padding:6px;width:16%;">Alokasi Waktu</th>
+                <th style="border:1px solid #cbd5e1;padding:6px;">Kegiatan Guru / Proses Memuliakan Murid</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:6px;font-weight:bold;vertical-align:top;">AWAL</td>
+                <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;vertical-align:top;">${awalMenit} Menit</td>
+                <td style="border:1px solid #cbd5e1;padding:6px;vertical-align:top;">
+                  <ul style="margin:0;padding-left:16px;">
+                    <li>Doa pembuka, presensi ramah, dan pengecekan budaya sekolah aman &amp; nyaman (<em>anti-bullying</em>).</li>
+                    <li><strong>Menggembirakan:</strong> Apersepsi kontekstual &amp; pertanyaan pemantik terkait <em>${escapeHtml(materiPokok || bab)}</em>.</li>
+                    <li>Menyampaikan Tujuan Pembelajaran dan kesepakatan kelas berbasis <strong>7 Prinsip Disiplin Positif</strong>.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:6px;font-weight:bold;vertical-align:top;">INTI</td>
+                <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;vertical-align:top;">${intiMenit} Menit</td>
+                <td style="border:1px solid #cbd5e1;padding:6px;vertical-align:top;">
+                  <ol style="margin:0;padding-left:16px;">${sintaksHtml}</ol>
+                </td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:6px;font-weight:bold;vertical-align:top;">PENUTUP</td>
+                <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;vertical-align:top;">${penutupMenit} Menit</td>
+                <td style="border:1px solid #cbd5e1;padding:6px;vertical-align:top;">
+                  <ul style="margin:0;padding-left:16px;">
+                    <li><strong>Refleksi KBC:</strong> Apa nilai kebaikan dan pemahaman baru yang paling bermakna hari ini?</li>
+                    <li><strong>Afirmasi positif</strong> atas usaha dan kolaborasi seluruh murid (<em>dukungan bukan hadiah</em>).</li>
+                    <li>Informasi rencana pertemuan berikutnya dan ditutup <strong>doa kontekstual</strong> penuh rasa syukur.</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>`;
+      }
+
+      const kopLogoHtml = logoDataUrl
+        ? kbcBuildWordImgTag(logoDataUrl, 'Logo Sekolah', 62, 62)
+        : '';
+      const rppSignBlock = buildKbcSignBlockHtml(principalName, principalNip, teacherName, tteKepsekDataUrl, tteDataUrl, todayStr);
+
+      return `
+        <div style="font-family:'Times New Roman',Times,serif;font-size:12pt;color:#000000;line-height:1.15;">
+          <table style="width:100%;border-collapse:collapse;border-bottom:3px double #1e293b;margin-bottom:14px;">
+            <tr>
+              <td style="width:74px;padding:6px 8px 10px 0;vertical-align:middle;">${kopLogoHtml}</td>
+              <td style="text-align:center;padding-bottom:10px;vertical-align:middle;">
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.6px;color:#3B3E8C;">PERENCANAAN PEMBELAJARAN MENDALAM &mdash; KURIKULUM BERBASIS CINTA (KBC)</div>
+                <div style="font-size:17px;font-weight:800;margin-top:2px;">MODUL AJAR / RPP ${escapeHtml(mapel.toUpperCase())}</div>
+                <div style="font-size:12px;font-weight:700;color:#334155;">${escapeHtml(schoolName)} &bull; Tahun Ajaran ${escapeHtml(tahunAjaran)}</div>
+              </td>
+              <td style="width:74px;"></td>
+            </tr>
+          </table>
+
+          <h3 style="font-size:12px;background:#eef2ff;padding:5px 10px;border-left:4px solid #3B3E8C;margin:10px 0 6px;">A. IDENTITAS MODUL</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px;">
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;width:30%;font-weight:bold;background:#f8fafc;">Penyusun</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${escapeHtml(teacherName)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Instansi / Sekolah</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${escapeHtml(schoolName)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Tahun Ajaran</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${escapeHtml(tahunAjaran)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Mata Pelajaran</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${escapeHtml(mapel)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Fase / Kelas / Semester</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${escapeHtml(fase)} / ${escapeHtml(kelas)} / ${escapeHtml(semester)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Bab / Unit</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${escapeHtml(bab)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Materi Pokok</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${escapeHtml(materiPokok)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Alokasi Waktu</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${pertemuan} Pertemuan (${pertemuan} &times; ${jp} JP &times; ${menitPerJp} Menit = <strong>${pertemuan * totalMenitPerPert} Menit</strong>) &bull; Jadwal Hari ${escapeHtml(hariDisplay)}</td></tr>
+          </table>
+
+          <h3 style="font-size:12px;background:#eef2ff;padding:5px 10px;border-left:4px solid #3B3E8C;margin:10px 0 6px;">B. IDENTIFIKASI</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px;">
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;width:30%;font-weight:bold;background:#f8fafc;">Kesiapan Murid</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">Murid memiliki pengetahuan awal dasar yang relevan dengan <em>${escapeHtml(materiPokok || bab)}</em> dan membutuhkan penguatan literasi kontekstual serta ruang ekspresi yang aman dan ramah anak.</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Karakteristik Materi</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">Materi mengintegrasikan aspek kognitif, afektif, dan psikomotorik dengan penguatan nilai kasih sayang, saling menghargai, dan pemaknaan kontekstual.</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">8 Dimensi Profil Lulusan (DPL)</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${dplRows}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Topik Panca Cinta</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${pcRows}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Materi Integrasi KBC</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">Penguatan nilai <strong>${escapeHtml(pcSummary)}</strong> melalui pembiasaan komunikasi penuh empati (<em>Compassionate Communication</em>), kolaborasi saling memuliakan, serta kepedulian terhadap lingkungan belajar.</td></tr>
+          </table>
+
+          <h3 style="font-size:12px;background:#eef2ff;padding:5px 10px;border-left:4px solid #3B3E8C;margin:10px 0 6px;">C. DESAIN PEMBELAJARAN</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px;">
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;width:30%;font-weight:bold;background:#f8fafc;">Capaian Pembelajaran (CP)</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">${escapeHtml(effectiveCp)}</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Tujuan Pembelajaran (TP Holistik)</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">
+              1. Murid mampu memahami dan menjelaskan konsep utama <em>${escapeHtml(materiPokok)}</em> dengan jujur dan antusias <strong>sebagai wujud cinta kepada ilmu</strong>.<br/>
+              2. Murid mampu berkolaborasi secara santun, menganalisis, dan menyajikan karya terkait <em>${escapeHtml(bab)}</em> <strong>sebagai wujud cinta kepada ${escapeHtml(activePcLabels[0] || 'diri dan sesama manusia')}</strong>.
+            </td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Praktik Pedagogis</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">Model: <strong>${escapeHtml(model)}</strong> &bull; Pendekatan: <em>Deep Learning (Mindful, Meaningful, Joyful)</em> &amp; Disiplin Positif.</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Kemitraan &amp; Lingkungan Belajar</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">Ruang kelas ramah anak/madrasah, perpustakaan, serta pemanfaatan media digital interaktif yang aman.</td></tr>
+          </table>
+
+          <h3 style="font-size:12px;background:#eef2ff;padding:5px 10px;border-left:4px solid #3B3E8C;margin:10px 0 6px;">D. PENGALAMAN BELAJAR (ALOKASI OTOMATIS)</h3>
+          ${pertemuanTables}
+
+          <h3 style="font-size:12px;background:#eef2ff;padding:5px 10px;border-left:4px solid #3B3E8C;margin:10px 0 6px;">E. ASESMEN PEMBELAJARAN &amp; RUBRIK</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px;">
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;width:30%;font-weight:bold;background:#f8fafc;">Asesmen Awal (Diagnostik)</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">Tanya jawab cepat &amp; pemetaan kesiapan emosional/kognitif murid di awal Pertemuan Ke-1.</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Asesmen Proses (Formatif)</td><td style="border:1px solid #cbd5e1;padding:5px 8px;"><em>Assessment as/for Learning</em>: observasi sikap Panca Cinta &amp; DPL, LKPD/LKM, umpan balik konstruktif.</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Asesmen Akhir (Sumatif)</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">Tes tertulis/proyek unjuk kerja dengan rubrik skala 1&ndash;4 (Perlu Bimbingan, Cukup, Baik, Sangat Baik).</td></tr>
+            <tr><td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:bold;background:#f8fafc;">Remedial &amp; Pengayaan</td><td style="border:1px solid #cbd5e1;padding:5px 8px;">Pendampingan lembut &amp; terarah bagi murid perlu bimbingan (0&ndash;55 / 0&ndash;40%); proyek pengayaan bagi murid Sangat Baik.</td></tr>
+          </table>
+
+          <h4 style="font-size:11px;margin:8px 0 4px;">Lampiran Ringkas &mdash; Rubrik Penilaian Sikap Panca Cinta &amp; Kinerja (Skala 1&ndash;4)</h4>
+          <table style="width:100%;border-collapse:collapse;font-size:10px;margin-bottom:14px;">
+            <tr style="background:#f1f5f9;">
+              <th style="border:1px solid #cbd5e1;padding:5px;">Aspek</th>
+              <th style="border:1px solid #cbd5e1;padding:5px;">Sangat Baik (4)</th>
+              <th style="border:1px solid #cbd5e1;padding:5px;">Baik (3)</th>
+              <th style="border:1px solid #cbd5e1;padding:5px;">Cukup (2)</th>
+              <th style="border:1px solid #cbd5e1;padding:5px;">Perlu Bimbingan (1)</th>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1;padding:5px;font-weight:bold;">Pemahaman &amp; Karya</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;">Sangat tepat, kreatif, utuh</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;">Tepat &amp; terstruktur</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;">Cukup sesuai, perlu arahan</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;">Memerlukan bimbingan intensif</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1;padding:5px;font-weight:bold;">Sikap Panca Cinta</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;">Teladan konsisten &amp; menginspirasi</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;">Tampak konsisten di kelas</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;">Mulai tampak dengan pengingat</td>
+              <td style="border:1px solid #cbd5e1;padding:5px;">Perlu pendampingan disiplin positif</td>
+            </tr>
+          </table>
+
+          ${rppSignBlock}
+
+        </div>`;
+    }
+
+    function collectKbcPayloadFromForm() {
+      const cfg = getKbcConfig();
+      const selMapel = (document.getElementById('kbcJadwalSelect')?.value || '').trim();
+      const schoolName = (document.getElementById('kbcSchoolName')?.value || '').trim() || (state.settings && state.settings.schoolName) || 'Nama Sekolah / Madrasah';
+      const teacherName = (document.getElementById('kbcTeacherName')?.value || '').trim() || (state.settings && state.settings.teacherName) || 'Guru Mata Pelajaran';
+      const principalName = (document.getElementById('kbcPrincipalName')?.value || '').trim();
+      const principalNip = (document.getElementById('kbcPrincipalNip')?.value || '').trim();
+      const aggMatch = selMapel ? getKbcMapelAggregates().find(a => a.mapel === selMapel) : null;
+      const mapel = (aggMatch && aggMatch.mapel) || selMapel || 'Mata Pelajaran';
+      const kelas = (aggMatch && aggMatch.classesList.length ? aggMatch.classesList.join(', ') : '') || 'VII';
+      const fase = (document.getElementById('kbcFase')?.value || '').trim() || 'D';
+      const semester = document.getElementById('kbcSemester')?.value || 'I (Ganjil)';
+      const tahunAjaran = (document.getElementById('kbcTahunAjaran')?.value || '').trim() || '2026/2027';
+      const bab = 'Bab 1';
+      const materiPokok = mapel;
+      const model = 'Discovery Learning';
+      const cpText = '';
+      const hari = document.getElementById('kbcHari')?.value || 'Senin';
+      const jp = Math.max(1, parseInt(document.getElementById('kbcJp')?.value || '2', 10) || 2);
+      const pertemuan = Math.max(1, Math.min(10, parseInt(document.getElementById('kbcPertemuan')?.value || '2', 10) || 2));
+      const menitPerJp = getMenitPerJpByHari(hari);
+      const mingguEfektif = Math.max(1, parseInt(document.getElementById('kbcMingguEfektif')?.value || '18', 10) || 18);
+
+      return {
+        schoolName, teacherName, principalName, principalNip,
+        logoDataUrl: cfg.logoDataUrl || '',
+        tteDataUrl: cfg.tteDataUrl || '',
+        tteKepsekDataUrl: cfg.tteKepsekDataUrl || '',
+        mapel, kelas, fase, semester, tahunAjaran,
+        bab, materiPokok, model, cpText, hari, jp, pertemuan, menitPerJp,
+        mingguEfektif,
+        jpMingguText: document.getElementById('kbcSumJpMinggu')?.textContent || '',
+        jpSemesterText: document.getElementById('kbcSumJpSemester')?.textContent || '',
+        jpTahunanText: document.getElementById('kbcSumJpTahunan')?.textContent || '',
+        kelasDiampuText: document.getElementById('kbcSumKelas')?.textContent || kelas,
+        selectedPcIds: Array.from(document.querySelectorAll('.kbc-pc-cb:checked')).map(el => el.value),
+        selectedDpl: Array.from(document.querySelectorAll('.kbc-dpl-cb:checked')).map(el => el.value),
+        refFiles: cfg.refMeta || [],
+        sampleFiles: cfg.sampleMeta || []
+      };
+    }
+
+    function generateKbcRppNow() {
+      const cfg = getKbcConfig();
+      if (!cfg.refMeta || cfg.refMeta.length === 0) {
+        showToast('Unggah minimal 1 file acuan dasar KBC (PDF/ZIP/RAR) terlebih dahulu!', 'error');
+        document.getElementById('kbcRefUploadInput')?.focus();
+        return;
+      }
+
+      saveKbcTextFieldsToState();
+
+      const schoolName = (document.getElementById('kbcSchoolName')?.value || '').trim() || (state.settings && state.settings.schoolName) || 'Nama Sekolah / Madrasah';
+      const teacherName = (document.getElementById('kbcTeacherName')?.value || '').trim() || (state.settings && state.settings.teacherName) || 'Guru Mata Pelajaran';
+      const principalName = (document.getElementById('kbcPrincipalName')?.value || '').trim();
+      const principalNip = (document.getElementById('kbcPrincipalNip')?.value || '').trim();
+      const selMapelGen = (document.getElementById('kbcJadwalSelect')?.value || '').trim();
+      const aggMatchGen = selMapelGen ? getKbcMapelAggregates().find(a => a.mapel === selMapelGen) : null;
+      const mapel = (aggMatchGen && aggMatchGen.mapel) || selMapelGen || 'Mata Pelajaran';
+      const kelas = (aggMatchGen && aggMatchGen.classesList.length ? aggMatchGen.classesList.join(', ') : '') || 'VII';
+      const fase = (document.getElementById('kbcFase')?.value || '').trim() || 'D';
+      const semester = document.getElementById('kbcSemester')?.value || 'I (Ganjil)';
+      const tahunAjaran = (document.getElementById('kbcTahunAjaran')?.value || '').trim() || '2026/2027';
+      const bab = 'Bab 1';
+      const materiPokok = mapel;
+      const model = 'Discovery Learning';
+      const cpText = '';
+      const hari = document.getElementById('kbcHari')?.value || 'Senin';
+      const jp = Math.max(1, parseInt(document.getElementById('kbcJp')?.value || '2', 10) || 2);
+      const pertemuan = Math.max(1, Math.min(10, parseInt(document.getElementById('kbcPertemuan')?.value || '2', 10) || 2));
+      const menitPerJp = getMenitPerJpByHari(hari);
+
+      const payloadData = {
+        schoolName, teacherName, principalName, principalNip,
+        logoDataUrl: cfg.logoDataUrl || '',
+        tteDataUrl: cfg.tteDataUrl || '',
+        tteKepsekDataUrl: cfg.tteKepsekDataUrl || '',
+        mapel, kelas, fase, semester, tahunAjaran,
+        bab, materiPokok, model, cpText, hari, jp, pertemuan, menitPerJp,
+        selectedPcIds: cfg.selectedPancaCinta || [],
+        selectedDpl: cfg.selectedDpl || [],
+        mingguEfektif: Math.max(1, parseInt(document.getElementById('kbcMingguEfektif')?.value || '18', 10) || 18),
+        jpMingguText: document.getElementById('kbcSumJpMinggu')?.textContent || '',
+        jpSemesterText: document.getElementById('kbcSumJpSemester')?.textContent || '',
+        jpTahunanText: document.getElementById('kbcSumJpTahunan')?.textContent || '',
+        kelasDiampuText: document.getElementById('kbcSumKelas')?.textContent || kelas,
+        refFiles: cfg.refMeta || [],
+        sampleFiles: cfg.sampleMeta || []
+      };
+      const docHtml = buildKbcRppDocumentHtml(payloadData);
+
+      _kbcLastGeneratedData = payloadData;
+      _kbcLastGeneratedHtml = docHtml;
+      _kbcLastGeneratedTitle = `Paket_KBC_${mapel}_${kelas}`.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+
+      const previewCard = document.getElementById('kbcPreviewCard');
+      const previewOut = document.getElementById('kbcPreviewOutput');
+      const previewMeta = document.getElementById('kbcPreviewMeta');
+      if (previewOut) previewOut.innerHTML = docHtml;
+      if (previewMeta) previewMeta.textContent = `${pertemuan} pertemuan × ${jp} JP × ${menitPerJp} mnt (${normalizeHariKey(hari) === 'jumat' ? "Jum'at" : 'Senin–Kamis'})`;
+      if (previewCard) previewCard.classList.remove('hidden');
+      document.getElementById('kbcPrintBtn')?.classList.remove('hidden');
+      document.getElementById('kbcDownloadDocBtn')?.classList.remove('hidden');
+      previewCard?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('RPP KBC Otomatis berhasil dibuat!');
+    }
+
+    function printKbcRpp() {
+      if (!_kbcLastGeneratedHtml) return showToast('Buat RPP KBC terlebih dahulu.');
+      const win = window.open('', '_blank', 'width=900,height=700');
+      if (!win) return showToast('Izinkan pop-up browser untuk mencetak PDF.', 'error');
+      win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>${escapeHtml(_kbcLastGeneratedTitle)}</title><style>@page{size:A4 portrait;margin:30mm;}body,p,div,li,h1,h2,h3,h4,td,th{font-family:"Times New Roman",Times,serif !important;font-size:12pt !important;margin-top:0pt !important;margin-bottom:0pt !important;line-height:1.15 !important;color:#000;}tr{page-break-inside:avoid;break-inside:avoid;}td,th{padding:6pt 7pt 7pt 7pt;}p,li,td{text-align:justify;vertical-align:middle;}th{text-align:center;vertical-align:middle;}table.kbc-noborder td,table.kbc-noborder p{text-align:center;}body{margin:0;padding:0;}table{width:100%;border-collapse:collapse;table-layout:fixed;}table.kbc-noborder,table.kbc-noborder td{border:none !important;}</style></head><body>${_kbcLastGeneratedHtml}</body></html>`);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 250);
+    }
+
+    function kbcBuildWordImgTag(dataUrl, alt, maxW, maxH) {
+      if (!dataUrl) return '';
+      const dims = (_kbcImgDims && _kbcImgDims[dataUrl]) ? _kbcImgDims[dataUrl] : null;
+      let w = maxW, h = maxH;
+      if (dims && dims.w > 0 && dims.h > 0) {
+        const ratio = Math.min(maxW / dims.w, maxH / dims.h);
+        w = Math.max(12, Math.round(dims.w * ratio));
+        h = Math.max(12, Math.round(dims.h * ratio));
+      }
+      return `<img src="${dataUrl}" alt="${escapeHtml(alt)}" width="${w}" height="${h}" style="width:${w}px;height:${h}px;display:block;margin:0 auto;border:0;" />`;
+    }
+
+    const _kbcImgDims = {};
+    function kbcCacheImageDims(dataUrl) {
+      if (!dataUrl || _kbcImgDims[dataUrl]) return;
+      const im = new Image();
+      im.onload = () => {
+        _kbcImgDims[dataUrl] = { w: im.naturalWidth || 1, h: im.naturalHeight || 1 };
+      };
+      im.src = dataUrl;
+    }
+
+    function wrapKbcDocWord(title, innerHtml, orientation = 'portrait') {
+      const isLand = orientation === 'landscape';
+      const pageSize = isLand ? '297mm 210mm' : '210mm 297mm';
+      const msoOrient = isLand ? 'landscape' : 'portrait';
+      return `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>${escapeHtml(title)}</title>
+<!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>100</w:Zoom>
+  <w:DoNotOptimizeForBrowser/>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+  @page {
+    size: ${pageSize};
+    margin: 30mm 30mm 30mm 30mm;
+    mso-page-orientation: ${msoOrient};
+    mso-header-margin: 12mm;
+    mso-footer-margin: 12mm;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    color: #000000;
+    line-height: normal;
+    margin: 0;
+    padding: 0;
+  }
+  p, div, li, h1, h2, h3, h4, td, th {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 12pt !important;
+    margin-top: 0pt;
+    margin-bottom: 0pt;
+    line-height: normal;
+    mso-line-height-rule: at-least;
+  }
+  p, li, td {
+    text-align: justify;
+  }
+  th {
+    text-align: center;
+    font-weight: bold;
+  }
+  table.kbc-noborder td, table.kbc-noborder p {
+    text-align: center;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #334155;
+    padding: 6pt 7pt 7pt 7pt;
+    mso-padding-alt: 6pt 7pt 7pt 7pt;
+    vertical-align: middle;
+    word-wrap: break-word;
+    line-height: 1.15;
+    mso-line-height-rule: at-least;
+  }
+  table.kbc-noborder, table.kbc-noborder td, table.kbc-noborder th {
+    border: none !important;
+  }
+  img {
+    border: 0;
+  }
+</style>
+</head>
+<body>${innerHtml}</body>
+</html>`;
+    }
+
+    function buildKbcSignBlockHtml(principalName, principalNip, teacherName, tteKepsekDataUrl, tteGuruDataUrl, todayStr) {
+      const kpImg = tteKepsekDataUrl
+        ? kbcBuildWordImgTag(tteKepsekDataUrl, 'TTE Kepala Sekolah', 125, 58)
+        : '&nbsp;';
+      const grImg = tteGuruDataUrl
+        ? kbcBuildWordImgTag(tteGuruDataUrl, 'TTE Guru', 135, 58)
+        : '&nbsp;';
+      return `
+        <table class="kbc-noborder" style="width:100%;border-collapse:collapse;table-layout:fixed;border:none;margin-top:12pt;page-break-inside:avoid;break-inside:avoid;font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.15;">
+          <tr>
+            <td style="border:none;width:50%;text-align:center;vertical-align:top;padding:0 6pt;">
+              <p style="margin:0;line-height:1.15;">Mengetahui,</p>
+              <p style="margin:0;line-height:1.15;">Kepala Sekolah / Madrasah</p>
+            </td>
+            <td style="border:none;width:50%;text-align:center;vertical-align:top;padding:0 6pt;">
+              <p style="margin:0;line-height:1.15;">${escapeHtml(todayStr)}</p>
+              <p style="margin:0;line-height:1.15;">Guru Mata Pelajaran</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="border:none;width:50%;height:62px;text-align:center;vertical-align:middle;padding:2pt 6pt;">${kpImg}</td>
+            <td style="border:none;width:50%;height:62px;text-align:center;vertical-align:middle;padding:2pt 6pt;">${grImg}</td>
+          </tr>
+          <tr>
+            <td style="border:none;width:50%;text-align:center;vertical-align:top;padding:0 6pt;">
+              <p style="margin:0;line-height:1.15;"><strong><u>${escapeHtml(principalName || '........................................')}</u></strong></p>
+              <p style="margin:0;line-height:1.15;">${principalNip ? `NIP. ${escapeHtml(principalNip)}` : 'NIP. -'}</p>
+            </td>
+            <td style="border:none;width:50%;text-align:center;vertical-align:top;padding:0 6pt;">
+              <p style="margin:0;line-height:1.15;"><strong><u>${escapeHtml(teacherName)}</u></strong></p>
+            </td>
+          </tr>
+        </table>`;
+    }
+
+    function buildKbcHeaderAndSign(d, docSubtitle) {
+      const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const logoHtml = d.logoDataUrl
+        ? kbcBuildWordImgTag(d.logoDataUrl, 'Logo Sekolah', 62, 62)
+        : '';
+      const header = `
+        <table class="kbc-noborder" style="width:100%;border-collapse:collapse;table-layout:fixed;border:none;border-bottom:3px double #000000;margin-bottom:10pt;font-family:'Times New Roman',Times,serif;">
+          <tr>
+            <td style="border:none;width:72px;padding:0 6pt 6pt 0;vertical-align:middle;text-align:center;">${logoHtml}</td>
+            <td style="border:none;text-align:center;padding:0 4pt 6pt 4pt;vertical-align:middle;">
+              <p style="margin:0;line-height:1.15;font-weight:bold;font-size:12pt;">KURIKULUM BERBASIS CINTA (KBC) &mdash; KEMENAG RI</p>
+              <p style="margin:0;line-height:1.15;font-weight:bold;font-size:12pt;">${escapeHtml(docSubtitle)}</p>
+              <p style="margin:0;line-height:1.15;font-size:12pt;">${escapeHtml(d.schoolName)} &bull; ${escapeHtml(d.mapel)} Kelas ${escapeHtml(d.kelas)} &bull; TA ${escapeHtml(d.tahunAjaran)}</p>
+            </td>
+            <td style="border:none;width:12px;">&nbsp;</td>
+          </tr>
+        </table>`;
+      const sign = buildKbcSignBlockHtml(d.principalName, d.principalNip, d.teacherName, d.tteKepsekDataUrl, d.tteDataUrl, todayStr);
+      return { header, sign };
+    }
+
+    function buildKbcCompanionDocs(d) {
+      const hariDisp = normalizeHariKey(d.hari) === 'jumat' ? "Jum'at" : d.hari;
+      const totalPerPert = d.jp * d.menitPerJp;
+      const totalAll = totalPerPert * d.pertemuan;
+      const pcNames = KBC_PANCA_CINTA.filter(p => (d.selectedPcIds || []).includes(p.id)).map(p => p.label.replace(/^Topik \d+:\s*/, ''));
+      const pcStr = pcNames.length ? pcNames.join(', ') : 'Cinta Ilmu, Cinta Diri dan Sesama Manusia';
+      const dplStr = (d.selectedDpl || []).length ? d.selectedDpl.join('; ') : 'DPL 1–8 sesuai konteks';
+      const refStr = (d.refFiles || []).map(f => f.name).join(', ');
+      const sampleStr = (d.sampleFiles || []).length
+        ? d.sampleFiles.map(f => f.name).join(', ')
+        : 'Arsip Administrasi Pembelajaran Rizko Anggit Pinalar.rar / IPS.rar (Default)';
+      const slug = `${d.mapel}_${d.kelas}`.replace(/[^a-zA-Z0-9_-]+/g, '_');
+
+      // Detect whether this document is IPS grade 7/8/9 so we pull full authentic reference rows
+      const mapelLow = String(d.mapel || '').toLowerCase();
+      const isIps = /\bips\b|ilmu pengetahuan sosial/.test(mapelLow);
+      const clsStr = String(d.kelas || '').toUpperCase();
+      let gradeKey = '';
+      if (/\b9\b|^9[A-Z\s-]|IX\b/.test(clsStr)) gradeKey = '9';
+      else if (/\b8\b|^8[A-Z\s-]|VIII\b/.test(clsStr)) gradeKey = '8';
+      else if (/\b7\b|^7[A-Z\s-]|VII\b/.test(clsStr)) gradeKey = '7';
+      const refData = (isIps && gradeKey && KBC_IPS_REF_DB[gradeKey]) ? KBC_IPS_REF_DB[gradeKey] : null;
+
+      const cpList = refData && refData.cp.length ? refData.cp : [
+        { elemen: 'Pemahaman Konsep', deskripsi: d.cpText || `Pada akhir Fase ${d.fase}, peserta didik mampu memahami, menganalisis, dan menerapkan ${d.materiPokok || d.mapel} secara kritis, kreatif, dan komunikatif sebagai wujud nilai ${pcStr}.` },
+        { elemen: 'Keterampilan Proses', deskripsi: `Peserta didik mengamati, menanya, mengumpulkan informasi, mengolah informasi, menyimpulkan, dan mengomunikasikan hasil belajar terkait ${d.materiPokok || d.mapel} dengan sikap santun dan kolaboratif.` }
+      ];
+
+      const atpRows = refData && refData.rows.length ? refData.rows : [
+        { sem: d.semester || 'I (Ganjil)', bab: d.bab || 'Bab 1', atp: `Murid mampu memahami dan menjelaskan konsep utama ${d.materiPokok || d.mapel} dengan jujur dan antusias sebagai wujud cinta kepada ilmu.`, materi: d.materiPokok || d.mapel, jp: d.jp },
+        { sem: d.semester || 'I (Ganjil)', bab: d.bab || 'Bab 1', atp: `Murid mampu berkolaborasi secara santun, menganalisis, dan menyajikan karya terkait ${d.bab || d.materiPokok} sebagai wujud cinta kepada ${pcNames[0] || 'diri dan sesama manusia'}.`, materi: `${d.materiPokok || d.mapel} (Analisis & Karya)`, jp: d.jp }
+      ];
+
+      const totalAtpJp = atpRows.reduce((acc, r) => acc + (Number(r.jp) || 2), 0);
+      const totalAtpMnt = totalAtpJp * d.menitPerJp;
+
+      // 01. Analisis Alokasi Waktu
+      const doc1 = buildKbcHeaderAndSign(d, 'ANALISIS ALOKASI WAKTU (KBC)');
+      const html1 = `${doc1.header}
+        <p style="margin:0 0 6pt 0;"><strong>Ketentuan Durasi JP:</strong> 1 JP Senin&ndash;Kamis = 45 Menit | 1 JP Jum'at = 35 Menit.</p>
+        <table>
+          <tr style="background:#eef2ff;"><th>Komponen</th><th>Nilai</th></tr>
+          <tr><td>Mata Pelajaran / Kelas / Fase</td><td>${escapeHtml(d.mapel)} / ${escapeHtml(d.kelas)} / Fase ${escapeHtml(d.fase)}</td></tr>
+          <tr><td>Semester / Tahun Ajaran</td><td>${escapeHtml(d.semester)} / ${escapeHtml(d.tahunAjaran)}</td></tr>
+          <tr><td>Hari Jadwal &amp; Durasi per JP</td><td>${escapeHtml(hariDisp)} (${d.menitPerJp} menit / JP)</td></tr>
+          <tr><td>Kelas yang Diampu</td><td><strong>${escapeHtml(d.kelasDiampuText || d.kelas)}</strong></td></tr>
+          <tr><td>Total JP per Minggu</td><td><strong>${escapeHtml(d.jpMingguText || (d.jp + ' JP'))}</strong></td></tr>
+          <tr><td>Total JP per Semester (${d.mingguEfektif || 18} Minggu Efektif)</td><td><strong>${escapeHtml(d.jpSemesterText || '-')}</strong></td></tr>
+          <tr><td>Total JP Seluruh Semester (1 Tahun)</td><td><strong>${escapeHtml(d.jpTahunanText || '-')}</strong></td></tr>
+          <tr><td>Total JP dari Daftar ATP Acuan</td><td><strong>${totalAtpJp} JP (${totalAtpMnt} menit @ ${d.menitPerJp} mnt/JP)</strong></td></tr>
+        </table>${doc1.sign}`;
+
+      // 02. CP (2 Elemen Resmi seperti IPS.rar)
+      const doc2 = buildKbcHeaderAndSign(d, 'CAPAIAN PEMBELAJARAN (CP) KBC');
+      const cpRowsHtml = cpList.map(c => `<tr><td style="width:24%;font-weight:bold;">${escapeHtml(c.elemen)}</td><td>${escapeHtml(c.deskripsi)}</td></tr>`).join('');
+      const html2 = `${doc2.header}
+        <table>
+          <tr style="background:#eef2ff;"><th style="width:24%;">Elemen</th><th>Deskripsi Capaian Pembelajaran (Terintegrasi KBC: ${escapeHtml(pcStr)})</th></tr>
+          ${cpRowsHtml}
+        </table>${doc2.sign}`;
+
+      // 03. TP Holistik
+      const doc3 = buildKbcHeaderAndSign(d, 'TUJUAN PEMBELAJARAN (TP) HOLISTIK KBC');
+      const tpRowsHtml = atpRows.slice(0, 16).map((r, idx) => `<tr><td style="width:10%;text-align:center;vertical-align:middle;">TP ${idx + 1}</td><td style="width:22%;text-align:left;vertical-align:middle;">${escapeHtml(r.bab)}</td><td style="text-align:justify;vertical-align:middle;">${escapeHtml(r.atp)}</td></tr>`).join('');
+      const html3 = `${doc3.header}
+        <table>
+          <tr style="background:#eef2ff;"><th style="width:10%;">Kode</th><th style="width:22%;">Bab</th><th>Rumusan Tujuan Pembelajaran (Kognitif + Afektif + Psikomotorik KBC)</th></tr>
+          ${tpRowsHtml}
+        </table>${doc3.sign}`;
+
+      // 04. ATP Lengkap (persis struktur Bab | ATP | Materi | Alokasi Waktu di IPS.rar)
+      const doc4 = buildKbcHeaderAndSign(d, 'ALUR TUJUAN PEMBELAJARAN (ATP) KBC');
+      const atpRowsHtml = atpRows.map(r => `<tr><td style="width:22%;text-align:left;vertical-align:middle;">${escapeHtml(r.bab)}</td><td style="text-align:justify;vertical-align:middle;">${escapeHtml(r.atp)}</td><td style="width:24%;text-align:left;vertical-align:middle;">${escapeHtml(r.materi)}</td><td style="width:11%;text-align:center;vertical-align:middle;">${r.jp} JP</td></tr>`).join('');
+      const html4 = `${doc4.header}
+        <table>
+          <tr style="background:#eef2ff;"><th style="width:22%;">Bab</th><th>Alur Tujuan Pembelajaran (Terintegrasi Panca Cinta)</th><th style="width:24%;">Materi</th><th style="width:10%;">Alokasi Waktu</th></tr>
+          ${atpRowsHtml}
+          <tr style="background:#f8fafc;font-weight:bold;"><td colspan="3" style="text-align:right;">Total Alokasi Waktu</td><td style="text-align:center;">${totalAtpJp} JP</td></tr>
+        </table>${doc4.sign}`;
+
+      // 05. KKTP Landscape (3-baris header skala interval persis IPS.rar)
+      const doc5 = buildKbcHeaderAndSign(d, 'KRITERIA KETERCAPAIAN TUJUAN PEMBELAJARAN (KKTP)');
+      const kktpRowsHtml = atpRows.map(r => `<tr>
+        <td style="width:18%;text-align:left;vertical-align:middle;">${escapeHtml(r.bab)}</td>
+        <td style="text-align:justify;vertical-align:middle;">${escapeHtml(r.atp)}</td>
+        <td style="width:10%;text-align:center;"></td>
+        <td style="width:10%;text-align:center;"></td>
+        <td style="width:10%;text-align:center;"></td>
+        <td style="width:10%;text-align:center;">&radic;</td>
+      </tr>`).join('');
+      const html5 = `${doc5.header}
+        <table>
+          <tr style="background:#eef2ff;">
+            <th rowspan="3" style="width:18%;">Bab</th>
+            <th rowspan="3">Alur Tujuan Pembelajaran</th>
+            <th colspan="4">Skala atau Interval Nilai</th>
+          </tr>
+          <tr style="background:#eef2ff;">
+            <th style="width:10%;">0 &ndash; 40%</th>
+            <th style="width:10%;">41 &ndash; 65%</th>
+            <th style="width:10%;">66 &ndash; 85%</th>
+            <th style="width:10%;">86 &ndash; 100%</th>
+          </tr>
+          <tr style="background:#f8fafc;">
+            <th>Belum mencapai, remedial seluruh bagian</th>
+            <th>Belum mencapai ketuntasan, remedial sebagian</th>
+            <th>Sudah mencapai ketuntasan, tidak remedial</th>
+            <th>Sudah mencapai ketuntasan, perlu pengayaan</th>
+          </tr>
+          ${kktpRowsHtml}
+        </table>${doc5.sign}`;
+
+      // 06. PROTA Lengkap (Bab | ATP | Materi | Alokasi Waktu | Semester)
+      const doc6 = buildKbcHeaderAndSign(d, 'PROGRAM TAHUNAN (PROTA) KBC');
+      const protaRowsHtml = atpRows.map(r => `<tr><td style="width:20%;text-align:left;vertical-align:middle;">${escapeHtml(r.bab)}</td><td style="text-align:justify;vertical-align:middle;">${escapeHtml(r.atp)}</td><td style="width:22%;text-align:left;vertical-align:middle;">${escapeHtml(r.materi)}</td><td style="width:10%;text-align:center;vertical-align:middle;">${r.jp} JP</td><td style="width:12%;text-align:center;vertical-align:middle;">${escapeHtml(r.sem)}</td></tr>`).join('');
+      const html6 = `${doc6.header}
+        <table>
+          <tr style="background:#eef2ff;"><th style="width:20%;">Bab</th><th>Alur Tujuan Pembelajaran</th><th style="width:22%;">Materi</th><th style="width:10%;">Alokasi Waktu</th><th style="width:12%;">Semester</th></tr>
+          ${protaRowsHtml}
+          <tr style="background:#f8fafc;font-weight:bold;"><td colspan="3" style="text-align:right;">Total Alokasi Waktu 1 Tahun</td><td style="text-align:center;">${totalAtpJp} JP</td><td></td></tr>
+        </table>${doc6.sign}`;
+
+      // 07. PROSEM Landscape (Matriks 6 Bulan x 5 Minggu per Semester persis IPS.rar)
+      const buildProsemSemester = (semName, months) => {
+        const sRows = atpRows.filter(r => r.sem === semName);
+        if (!sRows.length) return '';
+        const mHdr = months.map(m => `<th colspan="5">${m}</th>`).join('');
+        const wHdr = months.map(() => `<th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>`).join('');
+        let weekIdx = 0;
+        const body = sRows.map(r => {
+          const cells = [];
+          const target = weekIdx % (months.length * 5);
+          for (let k = 0; k < months.length * 5; k++) {
+            cells.push(`<td style="text-align:center;padding:2pt;">${k === target ? r.jp : ''}</td>`);
+          }
+          weekIdx += 1;
+          return `<tr><td style="width:28%;">${escapeHtml(r.materi)}</td><td style="width:5%;text-align:center;">${r.jp}</td>${cells.join('')}</tr>`;
+        }).join('');
+        return `<p style="font-weight:bold;margin:8pt 0 4pt 0;">Semester ${escapeHtml(semName)}</p>
+          <table>
+            <tr style="background:#eef2ff;"><th rowspan="2" style="width:28%;">ATP / Materi Pokok</th><th rowspan="2" style="width:5%;">JP</th>${mHdr}</tr>
+            <tr style="background:#f8fafc;">${wHdr}</tr>
+            ${body}
+          </table>`;
+      };
+      const doc7 = buildKbcHeaderAndSign(d, 'PROGRAM SEMESTER (PROMES) KBC');
+      const html7 = `${doc7.header}${buildProsemSemester('I (Ganjil)', ['Juli','Agustus','September','Oktober','November','Desember'])}${buildProsemSemester('II (Genap)', ['Januari','Februari','Maret','April','Mei','Juni'])}${doc7.sign}`;
+
+      // 09. Jurnal Harian Mengajar Lengkap (Bab | ATP | Materi | Hari / Tanggal | JP)
+      const doc9 = buildKbcHeaderAndSign(d, 'JURNAL HARIAN MENGAJAR KBC');
+      const jurnalRowsHtml = atpRows.map(r => `<tr><td style="width:20%;text-align:left;vertical-align:middle;">${escapeHtml(r.bab)}</td><td style="text-align:justify;vertical-align:middle;">${escapeHtml(r.atp)}</td><td style="width:22%;text-align:left;vertical-align:middle;">${escapeHtml(r.materi)}</td><td style="width:16%;text-align:left;vertical-align:middle;">${escapeHtml(hariDisp)}, ............</td><td style="width:8%;text-align:center;vertical-align:middle;">${r.jp} JP</td></tr>`).join('');
+      const html9 = `${doc9.header}
+        <table>
+          <tr style="background:#eef2ff;"><th style="width:20%;">Bab</th><th>Alur Tujuan Pembelajaran</th><th style="width:22%;">Materi</th><th style="width:16%;">Hari / Tanggal</th><th style="width:8%;">JP</th></tr>
+          ${jurnalRowsHtml}
+        </table>${doc9.sign}`;
+
+      // 10. LKPD & Rubrik Panca Cinta
+      const doc10 = buildKbcHeaderAndSign(d, 'LKPD & RUBRIK SIKAP PANCA CINTA');
+      const html10 = `${doc10.header}
+        <p><strong>Nama Murid:</strong> __________________________ &nbsp;&nbsp; <strong>Kelas:</strong> ${escapeHtml(d.kelas)} &nbsp;&nbsp; <strong>Tanggal:</strong> _______________</p>
+        <p><strong>Petunjuk:</strong> Kerjakan aktivitas berikut dengan jujur, santun, dan saling menghargai sebagai wujud <strong>${escapeHtml(pcStr)}</strong>.</p>
+        <table>
+          <tr style="background:#eef2ff;"><th style="width:8%;">No</th><th style="width:47%;">Aktivitas / Pertanyaan Reflektif</th><th>Jawaban / Hasil Diskusi</th></tr>
+          <tr><td style="text-align:center;">1</td><td>Tuliskan 2 pemahaman utama yang kamu peroleh dari materi <em>${escapeHtml(d.materiPokok)}</em>.</td><td style="height:48px;"></td></tr>
+          <tr><td style="text-align:center;">2</td><td>Bagaimana kamu menerapkan nilai ${escapeHtml(pcStr)} dalam kehidupan sehari-hari?</td><td style="height:48px;"></td></tr>
+          <tr><td style="text-align:center;">3</td><td>Tuliskan 1 pesan baik/apresiasi untuk teman kelompokmu hari ini.</td><td style="height:40px;"></td></tr>
+        </table>
+        <p style="font-weight:bold;margin:8pt 0 4pt 0;">Rubrik Observasi Sikap Panca Cinta (Skala 1&ndash;4)</p>
+        <table>
+          <tr style="background:#f1f5f9;"><th>Indikator</th><th>Sangat Baik (4)</th><th>Baik (3)</th><th>Cukup (2)</th><th>Perlu Bimbingan (1)</th></tr>
+          <tr><td>Empati &amp; Santun</td><td>Konsisten menginspirasi</td><td>Konsisten tampak</td><td>Mulai tampak</td><td>Perlu pendampingan lembut</td></tr>
+          <tr><td>Kolaborasi &amp; Tanggung Jawab</td><td>Aktif &amp; membantu teman</td><td>Bekerja sama baik</td><td>Cukup terlibat</td><td>Perlu bimbingan intensif</td></tr>
+        </table>${doc10.sign}`;
+
+      const readmeTxt = [
+        'PAKET ADMINISTRASI PEMBELAJARAN - KURIKULUM BERBASIS CINTA (KBC)',
+        '================================================================',
+        `Sekolah / Madrasah : ${d.schoolName}`,
+        `Guru Mata Pelajaran: ${d.teacherName}`,
+        `Kepala Sekolah     : ${d.principalName || '-'}`,
+        `NIP Kepala Sekolah : ${d.principalNip || '-'}`,
+        `Mapel / Kelas/ Fase: ${d.mapel} / ${d.kelas} / Fase ${d.fase}`,
+        `Kelas yang Diampu  : ${d.kelasDiampuText || d.kelas}`,
+        `Total JP / Minggu  : ${d.jpMingguText || (d.jp + ' JP')}`,
+        `Total JP / Semester: ${d.jpSemesterText || '-'} (${d.mingguEfektif || 18} minggu efektif)`,
+        `Total JP 1 Tahun   : ${d.jpTahunanText || '-'}`,
+        `Jumlah Baris ATP   : ${atpRows.length} baris (${totalAtpJp} JP)`,
+        `Acuan Dasar Wajib  : ${refStr}`,
+        `Acuan Contoh/Gaya  : ${sampleStr}`,
+        'Format Dokumen     : A4 (margin 30 mm), Times New Roman 12 pt, Spacing 0 pt, Line Single'
+      ].join('\r\n');
+
+      return [
+        { name: `01_Analisis_Alokasi_Waktu_KBC_${slug}.doc`, content: wrapKbcDocWord('Analisis Alokasi Waktu KBC', html1, 'portrait') },
+        { name: `02_Capaian_Pembelajaran_CP_KBC_${slug}.doc`, content: wrapKbcDocWord('Capaian Pembelajaran KBC', html2, 'portrait') },
+        { name: `03_Tujuan_Pembelajaran_TP_KBC_${slug}.doc`, content: wrapKbcDocWord('Tujuan Pembelajaran KBC', html3, 'portrait') },
+        { name: `04_Alur_Tujuan_Pembelajaran_ATP_KBC_${slug}.doc`, content: wrapKbcDocWord('Alur Tujuan Pembelajaran KBC', html4, 'portrait') },
+        { name: `05_KKTP_KBC_${slug}.doc`, content: wrapKbcDocWord('KKTP KBC', html5, 'landscape') },
+        { name: `06_Program_Tahunan_PROTA_KBC_${slug}.doc`, content: wrapKbcDocWord('Program Tahunan KBC', html6, 'portrait') },
+        { name: `07_Program_Semester_PROSEM_KBC_${slug}.doc`, content: wrapKbcDocWord('Program Semester KBC', html7, 'landscape') },
+        { name: `08_Modul_Ajar_RPP_KBC_${slug}.doc`, content: wrapKbcDocWord('Modul Ajar RPP KBC', _kbcLastGeneratedHtml, 'portrait') },
+        { name: `09_Jurnal_Harian_Mengajar_KBC_${slug}.doc`, content: wrapKbcDocWord('Jurnal Harian Mengajar KBC', html9, 'portrait') },
+        { name: `10_LKPD_dan_Rubrik_Panca_Cinta_${slug}.doc`, content: wrapKbcDocWord('LKPD dan Rubrik Panca Cinta', html10, 'portrait') },
+        { name: 'README_Acuan_KBC.txt', content: readmeTxt }
+      ];
+    }
+
+    async function downloadKbcRppWord() {
+      const cfg = getKbcConfig();
+      if (!cfg.refMeta || cfg.refMeta.length === 0) {
+        return showToast('Unggah minimal 1 file acuan dasar KBC (PDF/ZIP/RAR) terlebih dahulu!', 'error');
+      }
+      // ALWAYS refresh payload & filename from LIVE form inputs so ZIP name & content always match selection
+      const liveData = collectKbcPayloadFromForm();
+      _kbcLastGeneratedData = liveData;
+      _kbcLastGeneratedHtml = buildKbcRppDocumentHtml(liveData);
+      _kbcLastGeneratedTitle = `Paket_KBC_${liveData.mapel}_${liveData.kelas}`.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+      if (typeof window.JSZip !== 'function') {
+        showToast('Library JSZip belum siap. Pastikan koneksi internet aktif lalu muat ulang halaman.', 'error');
+        return;
+      }
+      try {
+        const zip = new window.JSZip();
+        const baseData = _kbcLastGeneratedData;
+
+        // Parse multiple classes from comma/semicolon-separated input and group by grade 7, 8, 9
+        const rawClasses = String(baseData.kelas || '')
+          .split(/[,;]+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        const detectGrade = (cls) => {
+          const s = String(cls || '').toUpperCase();
+          if (/\b9\b|^9[A-Z\s-]|IX\b/.test(s)) return '9';
+          if (/\b8\b|^8[A-Z\s-]|VIII\b/.test(s)) return '8';
+          if (/\b7\b|^7[A-Z\s-]|VII\b/.test(s)) return '7';
+          return '';
+        };
+
+        const gradeMap = new Map();
+        rawClasses.forEach(cls => {
+          const g = detectGrade(cls);
+          const key = g ? `Kelas ${g}` : cls;
+          if (!gradeMap.has(key)) gradeMap.set(key, { folder: key, grade: g, classes: [] });
+          if (!gradeMap.get(key).classes.includes(cls)) gradeMap.get(key).classes.push(cls);
+        });
+
+        const kbcModelFolders = [
+          { key: 'Discovery Learning', folder: 'Discovery Learning' },
+          { key: 'Problem Based Learning (PBL)', folder: 'Problem Based Learning (PBL)' },
+          { key: 'Project Based Learning (PjBL) — FIDS', folder: 'PjBL - FIDS (Feel-Imagine-Do-Share)' },
+          { key: 'Experiential Learning — ARKA', folder: 'Experiential Learning - ARKA' },
+          { key: 'LOK-R', folder: 'LOK-R (Literasi-Orientasi-Kolaborasi-Refleksi)' },
+          { key: 'Cooperative Learning', folder: 'Cooperative Learning' },
+          { key: 'Inquiry Learning', folder: 'Inquiry Learning' }
+        ];
+
+        let totalFiles = 0;
+        const readmeLines = [];
+
+        const populateFolderWithAllModels = (targetFolderRef, grpData) => {
+          const baseSlug = `${grpData.mapel}_${grpData.kelas}`.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+          const savedRppHtml = _kbcLastGeneratedHtml;
+          _kbcLastGeneratedHtml = buildKbcRppDocumentHtml({ ...grpData, model: kbcModelFolders[0].key });
+          const grpDocs = buildKbcCompanionDocs(grpData);
+          _kbcLastGeneratedHtml = savedRppHtml;
+
+          let coreCount = 0;
+          grpDocs.forEach(item => {
+            if (item.name === 'README_Acuan_KBC.txt') return;
+            if (item.name.startsWith('08_Modul_Ajar_RPP_KBC_')) return;
+            const prefix = item.name.endsWith('.doc') ? '\ufeff' : '';
+            targetFolderRef.file(item.name, prefix + item.content);
+            totalFiles++;
+            coreCount++;
+          });
+
+          const modelRootRef = targetFolderRef.folder('Model Pembelajaran');
+          kbcModelFolders.forEach(m => {
+            const mFolderRef = modelRootRef.folder(m.folder);
+            const mRppBody = buildKbcRppDocumentHtml({ ...grpData, model: m.key });
+            const mDocHtml = wrapKbcDocWord(`Modul Ajar RPP KBC - ${m.folder}`, mRppBody, 'portrait');
+            mFolderRef.file(`08_Modul_Ajar_RPP_KBC_${baseSlug}.doc`, '\ufeff' + mDocHtml);
+            totalFiles++;
+          });
+
+          return { coreCount, modelCount: kbcModelFolders.length };
+        };
+
+        const modelFolderLines = kbcModelFolders.map(m => `  - Model Pembelajaran/${m.folder}/`);
+
+        if (rawClasses.length > 1 && gradeMap.size >= 1) {
+          // Multi-class: organize into per-grade folders (Kelas 7/, Kelas 8/, Kelas 9/)
+          const sortedGroups = Array.from(gradeMap.values()).sort((a, b) => a.folder.localeCompare(b.folder, 'id'));
+          const allSchedules = Array.isArray(state.schedules) ? state.schedules : [];
+          const minggu = Number(baseData.mingguEfektif) || 18;
+
+          sortedGroups.forEach(grp => {
+            const kelasLabel = grp.classes.join(', ');
+            const matchingSched = allSchedules.filter(j =>
+              String(j.mapel || '').trim().toLowerCase() === String(baseData.mapel || '').trim().toLowerCase() &&
+              grp.classes.some(c => c.toLowerCase() === String(j.kelas || '').trim().toLowerCase())
+            );
+            const gJpMinggu = matchingSched.reduce((acc, j) => acc + (Number(j.jp) > 0 ? Number(j.jp) : 2), 0);
+            const gMntMinggu = matchingSched.reduce((acc, j) => {
+              const jv = Number(j.jp) > 0 ? Number(j.jp) : 2;
+              const mp = getMenitPerJpByHari(j.hari);
+              return acc + (Number(j.totalMenit) > 0 ? Number(j.totalMenit) : jv * mp);
+            }, 0);
+
+            const grpData = {
+              ...baseData,
+              kelas: kelasLabel,
+              kelasDiampuText: kelasLabel,
+              fase: grp.grade ? 'D' : baseData.fase,
+              jpMingguText: matchingSched.length ? `${gJpMinggu} JP (${gMntMinggu} mnt)` : baseData.jpMingguText,
+              jpSemesterText: matchingSched.length ? `${gJpMinggu * minggu} JP (${gMntMinggu * minggu} mnt)` : baseData.jpSemesterText,
+              jpTahunanText: matchingSched.length ? `${gJpMinggu * minggu * 2} JP (${gMntMinggu * minggu * 2} mnt)` : baseData.jpTahunanText
+            };
+
+            const folderRef = zip.folder(grp.folder);
+            const counts = populateFolderWithAllModels(folderRef, grpData);
+            readmeLines.push(`- ${grp.folder}/ (${kelasLabel}): ${counts.coreCount} dokumen inti + ${counts.modelCount} folder Model Pembelajaran`);
+          });
+
+          const masterReadme = [
+            'PAKET ADMINISTRASI PEMBELAJARAN - KURIKULUM BERBASIS CINTA (KBC)',
+            '================================================================',
+            `Sekolah / Madrasah : ${baseData.schoolName}`,
+            `Guru Mata Pelajaran: ${baseData.teacherName}`,
+            `Kepala Sekolah     : ${baseData.principalName || '-'}`,
+            `NIP Kepala Sekolah : ${baseData.principalNip || '-'}`,
+            `Mata Pelajaran     : ${baseData.mapel}`,
+            `Kelas yang Diampu  : ${rawClasses.join(', ')}`,
+            `Total JP / Minggu  : ${baseData.jpMingguText || '-'}`,
+            `Total JP / Semester: ${baseData.jpSemesterText || '-'} (${baseData.mingguEfektif || 18} minggu efektif)`,
+            `Total JP 1 Tahun   : ${baseData.jpTahunanText || '-'}`,
+            "Ketentuan JP       : Senin-Kamis = 45 mnt/JP | Jum'at = 35 mnt/JP",
+            'Format Dokumen     : A4 (margin 30 mm), Times New Roman 12 pt, Spacing 0 pt',
+            '',
+            'Struktur Folder per Tingkat Kelas:',
+            ...readmeLines,
+            '',
+            'Subfolder Model Pembelajaran (di dalam setiap folder kelas):',
+            ...modelFolderLines
+          ].join('\r\n');
+          zip.file('README_Acuan_KBC.txt', masterReadme);
+          totalFiles++;
+        } else {
+          // Single class: 9 core docs at root + Model Pembelajaran/ with 7 model subfolders
+          const counts = populateFolderWithAllModels(zip, baseData);
+          const singleReadme = [
+            'PAKET ADMINISTRASI PEMBELAJARAN - KURIKULUM BERBASIS CINTA (KBC)',
+            '================================================================',
+            `Sekolah / Madrasah : ${baseData.schoolName}`,
+            `Guru Mata Pelajaran: ${baseData.teacherName}`,
+            `Kepala Sekolah     : ${baseData.principalName || '-'}`,
+            `NIP Kepala Sekolah : ${baseData.principalNip || '-'}`,
+            `Mata Pelajaran     : ${baseData.mapel}`,
+            `Kelas / Fase       : ${baseData.kelas} / Fase ${baseData.fase}`,
+            `Total JP / Minggu  : ${baseData.jpMingguText || '-'}`,
+            `Total JP / Semester: ${baseData.jpSemesterText || '-'} (${baseData.mingguEfektif || 18} minggu efektif)`,
+            `Total JP 1 Tahun   : ${baseData.jpTahunanText || '-'}`,
+            "Ketentuan JP       : Senin-Kamis = 45 mnt/JP | Jum'at = 35 mnt/JP",
+            'Format Dokumen     : A4 (margin 30 mm), Times New Roman 12 pt, Spacing 0 pt',
+            '',
+            `Dokumen Inti: ${counts.coreCount} file .doc`,
+            'Subfolder Model Pembelajaran:',
+            ...modelFolderLines
+          ].join('\r\n');
+          zip.file('README_Acuan_KBC.txt', singleReadme);
+          totalFiles++;
+        }
+
+        const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${_kbcLastGeneratedTitle}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          a.remove();
+          URL.revokeObjectURL(url);
+        }, 300);
+        const folderNote = rawClasses.length > 1 ? ` dalam ${gradeMap.size} folder kelas` : '';
+        showToast(`Paket ${_kbcLastGeneratedTitle}.zip (${totalFiles} file${folderNote}) berhasil diunduh!`);
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal membuat file ZIP paket KBC.', 'error');
+      }
+    }
+
+    function initRppKbcSubTab() {
+      syncKbcIdentityFromSettings(false);
+      renderKbcFileLists();
+      renderKbcImagePreviews();
+      renderKbcJadwalOptions();
+      renderKbcCheckboxes();
+      updateKbcTotalMenitBadge();
+
+      if (_kbcInitialized) return;
+      _kbcInitialized = true;
+
+      document.querySelector('[data-sub-target="adminRppKbcAnchor"]')?.addEventListener('click', () => {
+        setTimeout(() => {
+          syncKbcIdentityFromSettings(false);
+          renderKbcFileLists();
+          renderKbcImagePreviews();
+          renderKbcJadwalOptions();
+          renderKbcCheckboxes();
+          updateKbcTotalMenitBadge();
+        }, 20);
+      });
+
+      document.getElementById('kbcRefUploadInput')?.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const cfg = getKbcConfig();
+        let added = 0;
+        for (const f of files) {
+          if (!/\.(pdf|zip|rar)$/i.test(f.name)) continue;
+          cfg.refMeta.push({ name: f.name, size: f.size, addedAt: new Date().toISOString() });
+          _kbcRuntimeFiles.refs.push(f);
+          added++;
+        }
+        e.target.value = '';
+        saveState();
+        renderKbcFileLists();
+        if (added > 0) showToast(`${added} file acuan dasar KBC ditambahkan.`);
+        else showToast('Format file acuan harus PDF, ZIP, atau RAR.', 'error');
+      });
+
+      document.getElementById('kbcSampleUploadInput')?.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const cfg = getKbcConfig();
+        let added = 0;
+        for (const f of files) {
+          if (!/\.(zip|rar)$/i.test(f.name)) continue;
+          cfg.sampleMeta.push({ name: f.name, size: f.size, addedAt: new Date().toISOString() });
+          _kbcRuntimeFiles.samples.push(f);
+          added++;
+        }
+        e.target.value = '';
+        saveState();
+        renderKbcFileLists();
+        if (added > 0) showToast(`${added} contoh KBC ditambahkan.`);
+        else showToast('Format contoh KBC harus ZIP atau RAR.', 'error');
+      });
+
+      document.getElementById('kbcSyncProfileBtn')?.addEventListener('click', () => {
+        syncKbcIdentityFromSettings(true);
+        saveKbcTextFieldsToState();
+        showToast('Nama sekolah & guru diambil dari Pengaturan.');
+      });
+
+      ['kbcSchoolName', 'kbcTeacherName', 'kbcPrincipalName', 'kbcPrincipalNip'].forEach(id => {
+        document.getElementById(id)?.addEventListener('change', saveKbcTextFieldsToState);
+      });
+
+      document.getElementById('kbcLogoInput')?.addEventListener('change', (e) => {
+        readKbcImageFile(e.target.files?.[0], 'logoDataUrl', 'logoName', 'Logo sekolah');
+        e.target.value = '';
+      });
+      document.getElementById('kbcLogoRemoveBtn')?.addEventListener('click', () => {
+        const cfg = getKbcConfig();
+        cfg.logoDataUrl = '';
+        cfg.logoName = '';
+        saveState();
+        renderKbcImagePreviews();
+        showToast('Logo sekolah dihapus.');
+      });
+
+      document.getElementById('kbcTteInput')?.addEventListener('change', (e) => {
+        readKbcImageFile(e.target.files?.[0], 'tteDataUrl', 'tteName', 'Tanda tangan elektronik');
+        e.target.value = '';
+      });
+      document.getElementById('kbcTteRemoveBtn')?.addEventListener('click', () => {
+        const cfg = getKbcConfig();
+        cfg.tteDataUrl = '';
+        cfg.tteName = '';
+        saveState();
+        renderKbcImagePreviews();
+        showToast('Tanda tangan elektronik dihapus.');
+      });
+
+      document.getElementById('kbcTteKepsekInput')?.addEventListener('change', (e) => {
+        readKbcImageFile(e.target.files?.[0], 'tteKepsekDataUrl', 'tteKepsekName', 'TTE Kepala Sekolah');
+        e.target.value = '';
+      });
+      document.getElementById('kbcTteKepsekRemoveBtn')?.addEventListener('click', () => {
+        const cfg = getKbcConfig();
+        cfg.tteKepsekDataUrl = '';
+        cfg.tteKepsekName = '';
+        saveState();
+        renderKbcImagePreviews();
+        showToast('TTE Kepala Sekolah dihapus.');
+      });
+
+      document.getElementById('kbcJadwalSelect')?.addEventListener('change', (e) => {
+        const mapelName = e.target.value;
+        const found = getKbcMapelAggregates().find(a => a.mapel === mapelName);
+        if (!found) {
+          updateKbcMapelSummary();
+          return;
+        }
+        const jpEl = document.getElementById('kbcJp');
+        const hEl = document.getElementById('kbcHari');
+        if (found.schedules.length) {
+          const first = found.schedules[0];
+          const hNorm = normalizeHariKey(first.hari) === 'jumat' ? 'Jumat' : (first.hari || 'Senin');
+          if (hEl) hEl.value = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'].includes(hNorm) ? hNorm : 'Senin';
+          if (jpEl) jpEl.value = String(found.jpPerMinggu > 0 ? found.jpPerMinggu : 2);
+        }
+        updateKbcTotalMenitBadge();
+        updateKbcMapelSummary();
+        const liveAfterSelect = collectKbcPayloadFromForm();
+        _kbcLastGeneratedData = liveAfterSelect;
+        _kbcLastGeneratedHtml = buildKbcRppDocumentHtml(liveAfterSelect);
+        _kbcLastGeneratedTitle = `Paket_KBC_${liveAfterSelect.mapel}_${liveAfterSelect.kelas}`.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+        const pCard = document.getElementById('kbcPreviewCard');
+        const pOut = document.getElementById('kbcPreviewOutput');
+        const pMeta = document.getElementById('kbcPreviewMeta');
+        if (pCard && !pCard.classList.contains('hidden') && pOut) {
+          pOut.innerHTML = _kbcLastGeneratedHtml;
+          if (pMeta) pMeta.textContent = `${liveAfterSelect.mapel} (${liveAfterSelect.kelas}) · ${liveAfterSelect.pertemuan}× ${liveAfterSelect.jp} JP × ${liveAfterSelect.menitPerJp} mnt`;
+        }
+        showToast(`Data ${found.mapel} diambil (${found.jpPerMinggu} JP/minggu, ${found.classesList.length} kelas).`);
+      });
+
+      ['kbcHari', 'kbcJp', 'kbcPertemuan', 'kbcMingguEfektif'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', () => { updateKbcTotalMenitBadge(); updateKbcMapelSummary(); });
+        document.getElementById(id)?.addEventListener('change', () => { updateKbcTotalMenitBadge(); updateKbcMapelSummary(); });
+      });
+
+      document.getElementById('kbcGenerateBtn')?.addEventListener('click', generateKbcRppNow);
+      document.getElementById('kbcPrintBtn')?.addEventListener('click', printKbcRpp);
+      document.getElementById('kbcDownloadDocBtn')?.addEventListener('click', downloadKbcRppWord);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initRppKbcSubTab();
+    });
+
+</script>
 </body>
 </html>
