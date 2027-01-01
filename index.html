@@ -2730,11 +2730,11 @@
                 <div>
                   <label for="kbcHari" class="block text-[11px] font-bold text-[#111827] mb-1">Hari Mengajar</label>
                   <select id="kbcHari" class="w-full px-3 py-2 rounded-xl bg-white border border-black/12 text-xs font-bold text-[#111827]">
-                    <option value="Senin">Senin (45 mnt/JP)</option>
-                    <option value="Selasa">Selasa (45 mnt/JP)</option>
-                    <option value="Rabu">Rabu (45 mnt/JP)</option>
-                    <option value="Kamis">Kamis (45 mnt/JP)</option>
-                    <option value="Jumat">Jum'at (35 mnt/JP)</option>
+                    <option value="Senin">Senin</option>
+                    <option value="Selasa">Selasa</option>
+                    <option value="Rabu">Rabu</option>
+                    <option value="Kamis">Kamis</option>
+                    <option value="Jumat">Jum'at</option>
                   </select>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
@@ -3491,12 +3491,11 @@
 
                 <form id="addJadwalForm" class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-[#AEE2FF]/55 p-3 rounded-2xl border border-white/75">
                   <select id="newJadwalHari" class="text-xs border border-black/10 rounded-xl px-2 py-2 bg-white font-semibold">
-                    <option value="Senin">Senin (45m/JP)</option>
-                    <option value="Selasa">Selasa (45m/JP)</option>
-                    <option value="Rabu">Rabu (45m/JP)</option>
-                    <option value="Kamis">Kamis (45m/JP)</option>
-                    <option value="Jumat">Jum'at (35m/JP)</option>
-                    <option value="Sabtu">Sabtu (45m/JP)</option>
+                    <option value="Senin">Senin</option>
+                    <option value="Selasa">Selasa</option>
+                    <option value="Rabu">Rabu</option>
+                    <option value="Kamis">Kamis</option>
+                    <option value="Jumat">Jum'at</option>
                   </select>
                   <input id="newJadwalJam" type="text" placeholder="07:30-09:00" class="text-xs border border-black/10 rounded-xl px-2 py-2 bg-white" required />
                   <input id="newJadwalJp" type="number" min="1" max="12" value="2" title="Jumlah JP" placeholder="JP" class="text-xs border border-black/10 rounded-xl px-2 py-2 bg-white font-bold text-center" required />
@@ -3806,8 +3805,7 @@
         { id: 'J4', hari: 'Selasa', jam: '09:10 - 10:30', mapel: 'IPS', kelas: '8 B' },
         { id: 'J5', hari: 'Rabu', jam: '07:30 - 08:50', mapel: 'IPS', kelas: '9 A' },
         { id: 'J6', hari: 'Kamis', jam: '07:30 - 08:50', mapel: 'IPS', kelas: '9 B' },
-        { id: 'J7', hari: 'Jumat', jam: '07:30 - 08:50', mapel: 'Bahasa Indonesia', kelas: '7 A' },
-        { id: 'J8', hari: 'Sabtu', jam: '08:00 - 09:20', mapel: 'IPS', kelas: '8 A' }
+        { id: 'J7', hari: 'Jumat', jam: '07:30 - 08:50', mapel: 'Bahasa Indonesia', kelas: '7 A' }
       ];
       const grades = {};
       students.slice(0, 6).forEach((s, idx) => {
